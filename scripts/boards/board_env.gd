@@ -14,28 +14,10 @@ var _anim: Array = []
 var _t := 0.0
 var water_mat: ShaderMaterial
 
-const WATER_SHADER := """
-shader_type spatial;
-render_mode cull_disabled;
-uniform vec4 deep : source_color = vec4(0.25, 0.65, 1.0, 1.0);
-uniform vec4 shallow : source_color = vec4(0.55, 0.9, 1.0, 1.0);
-uniform vec4 foam : source_color = vec4(1.0, 1.0, 1.0, 1.0);
-uniform float alpha = 0.88;
-void vertex() {
-	VERTEX.y += sin(VERTEX.x * 1.6 + TIME * 1.4) * 0.03 + cos(VERTEX.z * 1.3 + TIME * 1.1) * 0.03;
-}
-void fragment() {
-	vec2 w = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xz;
-	float n = sin(w.x * 2.3 + TIME * 1.2) * sin(w.y * 2.1 - TIME * 0.9);
-	float caustic = smoothstep(0.55, 0.95, n);
-	ALBEDO = mix(deep.rgb, shallow.rgb, 0.5 + 0.5 * sin(w.x * 0.4 + w.y * 0.3 + TIME * 0.3));
-	ALBEDO = mix(ALBEDO, foam.rgb, caustic * 0.55);
-	ROUGHNESS = 0.08;
-	METALLIC = 0.0;
-	SPECULAR = 0.7;
-	ALPHA = alpha;
-}
-"""
+## Agua: assets/shaders/water.gdshader (espuma por profundidade) ou water_lite.gdshader
+## (Compatibility/WebGL2: espuma sem textura de profundidade).
+const WATER_SHADER_PATH := "res://assets/shaders/water.gdshader"
+const WATER_LITE_PATH := "res://assets/shaders/water_lite.gdshader"
 
 
 func _ready() -> void:
@@ -99,41 +81,21 @@ func _board_json() -> Dictionary:
 func _make_env(cfg: Dictionary) -> void:
 	var we := WorldEnvironment.new()
 	env = Environment.new()
-	var sky := Sky.new()
-	var sm := ProceduralSkyMaterial.new()
-	sm.sky_top_color = Color(str(cfg.get("sky_top", "#5FB8FF")))
-	sm.sky_horizon_color = Color(str(cfg.get("sky_horizon", "#E8F7FF")))
-	sm.ground_horizon_color = sm.sky_horizon_color
-	sm.ground_bottom_color = Color(str(cfg.get("ground", "#FFFFFF")))
-	sm.sky_curve = 0.12
-	sm.sun_angle_max = 15
-	sky.sky_material = sm
+	var top := Color(str(cfg.get("sky_top", "#5FB8FF")))
+	var hor := Color(str(cfg.get("sky_horizon", "#E8F7FF")))
 	env.background_mode = Environment.BG_SKY
-	env.sky = sky
+	env.sky = Toon.make_sky(top, hor, Color(str(cfg.get("ground", "#FFFFFF"))), cfg)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = float(cfg.get("ambient_energy", 0.45))
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = float(cfg.get("exposure", 0.92))
-	env.tonemap_white = 1.4
-	env.ssao_enabled = true
-	env.ssao_radius = 1.5
-	env.ssao_intensity = 1.6
-	env.glow_enabled = true
-	env.glow_intensity = 0.3
-	env.glow_hdr_threshold = 1.1
-	env.glow_bloom = 0.0
-	env.adjustment_enabled = true
-	env.adjustment_saturation = float(cfg.get("saturation", 1.12))
-	if cfg.has("fog"):
-		env.fog_enabled = true
-		env.fog_light_color = Color(str(cfg["fog"]))
-		env.fog_density = float(cfg.get("fog_density", 0.0015))
-		env.fog_sky_affect = 0.0
-		env.fog_aerial_perspective = 0.4
-	if Game.low_end():
-		env.ssao_enabled = false
-		env.glow_enabled = false
-		env.fog_enabled = false
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	Toon.style_environment(env, cfg)
+	# neblina de profundidade na cor do horizonte (da profundidade ao diorama)
+	env.fog_enabled = true
+	env.fog_light_color = Color(str(cfg.get("fog", hor.to_html())))
+	env.fog_light_energy = 1.0
+	env.fog_density = float(cfg.get("fog_density", 0.0015))
+	env.fog_sky_affect = 0.0
+	env.fog_aerial_perspective = 0.15
 	we.environment = env
 	add_child(we)
 	sun = DirectionalLight3D.new()
@@ -141,13 +103,7 @@ func _make_env(cfg: Dictionary) -> void:
 	sun.rotation_degrees = Vector3(float(sr[0]), float(sr[1]), 0)
 	sun.light_energy = float(cfg.get("sun_energy", 1.15))
 	sun.light_color = Color(str(cfg.get("sun_color", "#FFF6E5")))
-	sun.shadow_enabled = true
-	sun.shadow_blur = 1.5
-	sun.directional_shadow_max_distance = 70
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	if Game.low_end():
-		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-		sun.directional_shadow_max_distance = 40
+	Toon.style_sun(sun, 70.0)
 	add_child(sun)
 
 
@@ -174,14 +130,14 @@ func _center(n: Node3D) -> Vector3:
 
 func _apply_water(n: Node3D) -> void:
 	if water_mat == null:
-		var sh := Shader.new()
-		sh.code = WATER_SHADER
 		water_mat = ShaderMaterial.new()
-		water_mat.shader = sh
+		water_mat.shader = load(WATER_LITE_PATH if Toon.is_compat() else WATER_SHADER_PATH)
 		var cfg: Dictionary = _board_json().get("env", {})
 		if cfg.has("water_deep"):
 			water_mat.set_shader_parameter("deep", Color(str(cfg["water_deep"])))
 			water_mat.set_shader_parameter("shallow", Color(str(cfg.get("water_shallow", cfg["water_deep"]))))
+		water_mat.set_shader_parameter("sky_top", Color(str(cfg.get("sky_top", "#5FB8FF"))))
+		water_mat.set_shader_parameter("sky_horizon", Color(str(cfg.get("sky_horizon", "#E8F7FF"))))
 	for mi in [n] + n.find_children("*", "MeshInstance3D", true, false):
 		if mi is MeshInstance3D:
 			(mi as MeshInstance3D).material_override = water_mat
@@ -205,6 +161,8 @@ func find(name_prefix: String) -> Array:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if env:
+		Toon.sync_sky(env.sky)
 	for a in _anim:
 		var n: Node3D = a["n"]
 		if not is_instance_valid(n):

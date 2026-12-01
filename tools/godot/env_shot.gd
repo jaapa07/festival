@@ -8,7 +8,7 @@ func _initialize() -> void:
 func _run() -> void:
 	await process_frame
 	var a := OS.get_cmdline_user_args()
-	var env := BoardEnv.new()
+	var env: Node3D = load("res://scripts/boards/board_env.gd").new()
 	env.board_id = a[0]
 	root.add_child(env)
 	var cam := Camera3D.new()

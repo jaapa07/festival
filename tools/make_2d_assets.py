@@ -18,23 +18,54 @@ def save(img, name):
     img.save(os.path.join(VFX, name + ".png"))
 
 
-def soft_circle():
-    y, x = np.mgrid[0:S, 0:S]
-    d = np.sqrt((x - S / 2 + 0.5) ** 2 + (y - S / 2 + 0.5) ** 2) / (S / 2)
-    a = np.clip(1 - d, 0, 1) ** 1.6
-    img = np.zeros((S, S, 4), np.uint8)
-    img[..., :3] = 255
-    img[..., 3] = (a * 255).astype(np.uint8)
-    save(Image.fromarray(img), "soft_circle")
+def _grid(size=S):
+    y, x = np.mgrid[0:size, 0:size]
+    return (x - size / 2 + 0.5) / (size / 2), (y - size / 2 + 0.5) / (size / 2)
 
 
-def poly_img(points, blur=0, fill=(255, 255, 255, 255), size=S):
-    im = Image.new("RGBA", (size, size), (255, 255, 255, 0))
-    d = ImageDraw.Draw(im)
-    d.polygon(points, fill=fill)
+def _rgba(alpha, rgb=None):
+    """alpha: matriz 0..1; rgb: matriz HxWx3 0..1 (padrao branco)."""
+    h, w = alpha.shape
+    img = np.zeros((h, w, 4), np.uint8)
+    img[..., :3] = 255 if rgb is None else (np.clip(rgb, 0, 1) * 255).astype(np.uint8)
+    img[..., 3] = (np.clip(alpha, 0, 1) * 255).astype(np.uint8)
+    return Image.fromarray(img)
+
+
+def _ss(draw_fn, size=S, ss=4, blur=0.0):
+    """Desenha em resolucao 4x e reduz (bordas suaves/antisserrilhadas)."""
+    big = Image.new("RGBA", (size * ss, size * ss), (255, 255, 255, 0))
+    draw_fn(ImageDraw.Draw(big), ss)
+    im = big.resize((size, size), Image.LANCZOS)
     if blur:
         im = im.filter(ImageFilter.GaussianBlur(blur))
     return im
+
+
+def _glow_core(img, core=0.18, glow=0.55, glow_alpha=0.55):
+    """Soma um halo radial suave e um nucleo brilhante a um sprite branco."""
+    x, y = _grid(img.size[0])
+    d = np.sqrt(x * x + y * y)
+    halo = np.exp(-(d / glow) ** 2 * 2.2) * glow_alpha
+    a = np.asarray(img, np.float32)[..., 3] / 255.0
+    c = np.exp(-(d / core) ** 2 * 2.0)
+    out = np.maximum(a, halo)
+    out = np.maximum(out, c)
+    return _rgba(out)
+
+
+def soft_circle():
+    x, y = _grid()
+    d = np.sqrt(x * x + y * y)
+    # gaussiana com borda que chega a zero (sem "quadrado" visivel)
+    a = np.exp(-(d ** 2) * 3.2) * np.clip((1 - d) * 4, 0, 1)
+    save(_rgba(a), "soft_circle")
+
+
+def poly_img(points, blur=0, fill=(255, 255, 255, 255), size=S):
+    def fn(d, k):
+        d.polygon([(px * k, py * k) for (px, py) in points], fill=fill)
+    return _ss(fn, size, blur=blur)
 
 
 def star_pts(n, ro, ri, cx=S / 2, cy=S / 2, rot=-math.pi / 2):
@@ -46,51 +77,124 @@ def star_pts(n, ro, ri, cx=S / 2, cy=S / 2, rot=-math.pi / 2):
     return pts
 
 
+def sparkle():
+    # estrela de 4 pontas com raios finos curvados + halo e nucleo
+    x, y = _grid()
+    ax, ay = np.abs(x), np.abs(y)
+    arm = np.clip(1 - (ax ** 0.5 + ay ** 0.5) / 1.0, 0, 1) ** 0.6
+    # raios diagonais menores
+    u, v = (x + y) / math.sqrt(2), (x - y) / math.sqrt(2)
+    arm2 = np.clip(1 - (np.abs(u) ** 0.5 + np.abs(v) ** 0.5) / 0.62, 0, 1) ** 1.2 * 0.6
+    d = np.sqrt(x * x + y * y)
+    halo = np.exp(-(d / 0.42) ** 2 * 2.5) * 0.45
+    core = np.exp(-(d / 0.13) ** 2 * 2.0)
+    a = np.clip(np.maximum.reduce([arm * 2.4, arm2 * 1.4, halo, core]), 0, 1)
+    save(_rgba(a), "sparkle")
+
+
+def star():
+    im = poly_img(star_pts(5, 54, 24), blur=0.6)
+    save(_glow_core(im, core=0.16, glow=0.75, glow_alpha=0.35), "star")
+
+
+def confetti():
+    # 3 formas lado a lado (atlas 3x1): tira, triangulo e estrela/circulo ondulado
+    W = S
+    out = Image.new("RGBA", (W * 3, W), (255, 255, 255, 0))
+    def strip(d, k):
+        d.rounded_rectangle((40 * k, 12 * k, 88 * k, 116 * k), 12 * k, fill=(255, 255, 255, 255))
+    def tri(d, k):
+        d.polygon([(64 * k, 14 * k), (116 * k, 108 * k), (12 * k, 108 * k)], fill=(255, 255, 255, 255))
+    def circ(d, k):
+        d.ellipse((18 * k, 18 * k, 110 * k, 110 * k), fill=(255, 255, 255, 255))
+        d.ellipse((46 * k, 46 * k, 82 * k, 82 * k), fill=(255, 255, 255, 0))
+    for i, fn in enumerate((strip, tri, circ)):
+        im = _ss(fn)
+        # leve sombreado (dobra do papel) para nao ficar chapado
+        arr = np.asarray(im, np.float32) / 255.0
+        x, _y = _grid()
+        shade = 0.82 + 0.18 * np.clip(0.5 + x * 0.8, 0, 1)
+        arr[..., :3] = arr[..., :3] * shade[..., None]
+        out.paste(_rgba(arr[..., 3], arr[..., :3]), (i * W, 0))
+    out.save(os.path.join(VFX, "confetti3.png"))
+    # textura antiga (uma forma) mantida para compatibilidade
+    save(_ss(strip), "confetti")
+
+
+def puff():
+    # nuvenzinha de fumaca: bolhas suaves com miolo mais denso e borda macia
+    x, y = _grid()
+    a = np.zeros_like(x)
+    for (cx, cy, r) in ((0.0, 0.12, 0.52), (-0.36, -0.02, 0.36), (0.38, -0.04, 0.38), (0.02, -0.3, 0.38), (-0.18, 0.32, 0.3), (0.26, 0.3, 0.3)):
+        d = np.sqrt((x - cx) ** 2 + (y - cy) ** 2) / r
+        a = np.maximum(a, np.clip(1 - d, 0, 1) ** 0.7)
+    a = np.clip(a * 1.25, 0, 1)
+    # sombreado: parte de baixo um pouco mais escura
+    shade = 0.86 + 0.14 * np.clip(0.6 - y * 0.6, 0, 1)
+    rgb = np.repeat(shade[..., None], 3, axis=2)
+    im = _rgba(a, rgb).filter(ImageFilter.GaussianBlur(3.5))
+    save(im, "puff")
+
+
+def ring():
+    x, y = _grid()
+    d = np.sqrt(x * x + y * y)
+    a = np.exp(-((d - 0.82) / 0.07) ** 2) + np.exp(-((d - 0.82) / 0.22) ** 2) * 0.35
+    # brilho de bolha no canto
+    hl = np.exp(-(((x + 0.38) / 0.16) ** 2 + ((y + 0.38) / 0.1) ** 2))
+    save(_rgba(np.clip(a + hl * 0.9, 0, 1)), "ring")
+
+
+def spark_trail():
+    # textura do rastro das faiscas: nucleo branco no centro da largura, some ao longo do comprimento
+    h, w = 64, 16
+    yy, xx = np.mgrid[0:h, 0:w]
+    across = np.exp(-(((xx - w / 2 + 0.5) / (w / 2)) ** 2) * 3.0)
+    along = np.clip(1 - yy / (h - 1), 0, 1) ** 0.8
+    save(_rgba(across * along), "spark_trail")
+
+
 def textures():
     soft_circle()
-    save(poly_img(star_pts(5, 60, 26)), "star")
-    sp = poly_img(star_pts(4, 62, 10), blur=1)
-    save(sp, "sparkle")
-    im = Image.new("RGBA", (S, S), (255, 255, 255, 0))
-    ImageDraw.Draw(im).rounded_rectangle((34, 14, 94, 114), 10, fill=(255, 255, 255, 255))
-    save(im, "confetti")
-    # fumaca/poeira
-    im = Image.new("RGBA", (S, S), (255, 255, 255, 0))
-    d = ImageDraw.Draw(im)
-    for (cx, cy, r) in ((64, 70, 34), (40, 60, 24), (88, 60, 26), (64, 44, 26)):
-        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255, 255))
-    save(im.filter(ImageFilter.GaussianBlur(3)), "puff")
-    im = Image.new("RGBA", (S, S), (255, 255, 255, 0))
-    ImageDraw.Draw(im).ellipse((8, 8, 120, 120), outline=(255, 255, 255, 255), width=10)
-    save(im.filter(ImageFilter.GaussianBlur(1)), "ring")
-    im = Image.new("RGBA", (S, S), (255, 255, 255, 0))
-    d = ImageDraw.Draw(im)
-    for a in range(6):
-        ang = a * math.pi / 3
-        d.line((64, 64, 64 + math.cos(ang) * 56, 64 + math.sin(ang) * 56), fill=(255, 255, 255, 255), width=8)
-        for t in (0.55, 0.8):
-            bx, by = 64 + math.cos(ang) * 56 * t, 64 + math.sin(ang) * 56 * t
-            for s in (-1, 1):
-                d.line((bx, by, bx + math.cos(ang + s * 0.8) * 14, by + math.sin(ang + s * 0.8) * 14), fill=(255, 255, 255, 255), width=6)
-    save(im, "snowflake")
-    save(poly_img([(70, 4), (30, 70), (60, 70), (44, 124), (98, 50), (66, 50), (86, 4)]), "bolt")
-    im = Image.new("RGBA", (S, S), (255, 255, 255, 0))
-    ImageDraw.Draw(im).ellipse((44, 20, 84, 108), fill=(255, 255, 255, 255))
-    save(im.filter(ImageFilter.GaussianBlur(2)), "drop")
+    star()
+    sparkle()
+    confetti()
+    puff()
+    ring()
+    spark_trail()
+    def flake(d, k):
+        for a in range(6):
+            ang = a * math.pi / 3
+            d.line((64 * k, 64 * k, (64 + math.cos(ang) * 56) * k, (64 + math.sin(ang) * 56) * k), fill=(255, 255, 255, 255), width=8 * k)
+            for t in (0.55, 0.8):
+                bx, by = 64 + math.cos(ang) * 56 * t, 64 + math.sin(ang) * 56 * t
+                for sg in (-1, 1):
+                    d.line((bx * k, by * k, (bx + math.cos(ang + sg * 0.8) * 14) * k, (by + math.sin(ang + sg * 0.8) * 14) * k), fill=(255, 255, 255, 255), width=6 * k)
+        d.ellipse((52 * k, 52 * k, 76 * k, 76 * k), fill=(255, 255, 255, 255))
+    save(_glow_core(_ss(flake), core=0.1, glow=0.5, glow_alpha=0.25), "snowflake")
+    save(_glow_core(poly_img([(70, 4), (30, 70), (60, 70), (44, 124), (98, 50), (66, 50), (86, 4)]), core=0.12, glow=0.8, glow_alpha=0.3), "bolt")
+    # gota: lagrima suave com brilho
+    def drop(d, k):
+        d.ellipse((38 * k, 50 * k, 90 * k, 112 * k), fill=(255, 255, 255, 255))
+        d.polygon([(64 * k, 8 * k), (40 * k, 70 * k), (88 * k, 70 * k)], fill=(255, 255, 255, 255))
+    im = _ss(drop, blur=0.6)
+    arr = np.asarray(im, np.float32) / 255.0
+    x, y = _grid()
+    hl = np.exp(-(((x + 0.14) / 0.07) ** 2 + ((y - 0.2) / 0.14) ** 2))
+    rgb = np.ones(x.shape + (3,)) * (0.84 + 0.16 * hl[..., None])
+    save(_rgba(arr[..., 3], rgb), "drop")
     # nota musical
-    im = Image.new("RGBA", (S, S), (255, 255, 255, 0))
-    d = ImageDraw.Draw(im)
-    d.ellipse((24, 76, 64, 108), fill=(255, 255, 255, 255))
-    d.rectangle((56, 18, 66, 92), fill=(255, 255, 255, 255))
-    d.polygon([(56, 18), (100, 34), (100, 50), (66, 36)], fill=(255, 255, 255, 255))
-    save(im, "note")
+    def note(d, k):
+        d.ellipse((24 * k, 76 * k, 64 * k, 108 * k), fill=(255, 255, 255, 255))
+        d.rectangle((56 * k, 18 * k, 66 * k, 92 * k), fill=(255, 255, 255, 255))
+        d.polygon([(56 * k, 18 * k), (100 * k, 34 * k), (100 * k, 50 * k), (66 * k, 36 * k)], fill=(255, 255, 255, 255))
+    save(_ss(note), "note")
     # coracao
-    im = Image.new("RGBA", (S, S), (255, 255, 255, 0))
-    d = ImageDraw.Draw(im)
-    d.ellipse((14, 20, 68, 74), fill=(255, 255, 255, 255))
-    d.ellipse((60, 20, 114, 74), fill=(255, 255, 255, 255))
-    d.polygon([(18, 58), (110, 58), (64, 114)], fill=(255, 255, 255, 255))
-    save(im, "heart")
+    def heart(d, k):
+        d.ellipse((14 * k, 20 * k, 68 * k, 74 * k), fill=(255, 255, 255, 255))
+        d.ellipse((60 * k, 20 * k, 114 * k, 74 * k), fill=(255, 255, 255, 255))
+        d.polygon([(18 * k, 58 * k), (110 * k, 58 * k), (64 * k, 114 * k)], fill=(255, 255, 255, 255))
+    save(_glow_core(_ss(heart), core=0.0001, glow=0.75, glow_alpha=0.25), "heart")
     # gradiente para ceu
     h = 256
     grad = np.zeros((h, 4, 4), np.uint8)
@@ -151,6 +255,8 @@ def icons():
 
 
 if __name__ == "__main__":
+    import sys
     textures()
-    icons()
+    if "--vfx" not in sys.argv:
+        icons()
     print("ok")

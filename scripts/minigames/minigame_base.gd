@@ -446,32 +446,24 @@ func load_prop(path: String, parent: Node = null, pos: Vector3 = Vector3.ZERO, o
 func make_environment(top: Color = Color("#5FB8FF"), horizon: Color = Color("#D8F2FF"), ground: Color = Color("#8FD06A"), sun_energy: float = 1.2, ambient: float = 0.6) -> WorldEnvironment:
 	var we := WorldEnvironment.new()
 	var e := Environment.new()
-	var sky := Sky.new()
-	var sm := ProceduralSkyMaterial.new()
-	sm.sky_top_color = top
-	sm.sky_horizon_color = horizon
-	sm.ground_horizon_color = horizon
-	sm.ground_bottom_color = ground
-	sm.sun_angle_max = 20
-	sky.sky_material = sm
 	e.background_mode = Environment.BG_SKY
-	e.sky = sky
+	e.sky = Toon.make_sky(top, horizon, ground)
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	e.ambient_light_energy = ambient
-	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	e.ssao_enabled = true
-	e.ssao_radius = 1.2
-	e.glow_enabled = true
-	e.glow_intensity = 0.4
-	e.adjustment_enabled = true
-	e.adjustment_saturation = 1.12
+	e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	Toon.style_environment(e, {"exposure": 0.92, "saturation": 1.12})
+	# neblina leve de profundidade na cor do horizonte (minigames podem sobrescrever)
+	e.fog_enabled = true
+	e.fog_light_color = horizon
+	e.fog_density = 0.0016
+	e.fog_sky_affect = 0.0
+	e.fog_aerial_perspective = 0.15
 	we.environment = e
 	arena.add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, -40, 0)
-	sun.shadow_enabled = true
 	sun.light_energy = sun_energy
-	sun.directional_shadow_max_distance = 60
+	Toon.style_sun(sun, 60.0)
 	arena.add_child(sun)
 	return we
 

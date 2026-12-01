@@ -31,7 +31,7 @@ func _build() -> void:
 		return
 	model = (load(path) as PackedScene).instantiate()
 	add_child(model)
-	Toon.apply(model, outline, 0.35)
+	Toon.apply(model, outline, 0.35, false, true)
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	anim = model.find_child("AnimationPlayer", true, false)
