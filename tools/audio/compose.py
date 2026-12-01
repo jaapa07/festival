@@ -186,7 +186,7 @@ def decoded_peak(ogg: str) -> float:
 
 def to_ogg(wav: str, ogg: str):
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", wav,
-                    "-c:a", "libvorbis", "-q:a", "5", ogg], check=True)
+                    "-c:a", "libvorbis", "-q:a", "3", ogg], check=True)
 
 
 # ---------------------------------------------------------------------------

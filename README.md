@@ -13,6 +13,11 @@ Documento de requisitos: [`PROMPT_MESTRE.md`](PROMPT_MESTRE.md). Andamento: [`PR
 
 ## Jogar
 
+### No navegador (PC e celular)
+**https://jaapa07.github.io/festival/** — sem instalar nada. No celular, aparecem controles de toque (analógico + botões A/B/X/Pausa). Recomenda-se Chrome, Edge ou Firefox atualizados; o primeiro carregamento baixa ~120 MB.
+
+Publicação: a versão Web fica na branch `gh-pages` (gerada por `godot --headless --path . --export-release "Web" build/web/index.html`). Para ativar, em *Settings → Pages* do repositório escolha *Deploy from a branch* → `gh-pages` / `(root)`.
+
 ### Executável
 - Windows: `build/windows/FestivalDosMundos.exe`
 - Linux: `build/linux/FestivalDosMundos.x86_64`
