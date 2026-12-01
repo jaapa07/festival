@@ -761,6 +761,12 @@ for k, y in enumerate([4.2, -4.2]):
 for k, (x, y, z) in enumerate([(-4.2, -0.6, 1.6), (4.8, 3.0, 2.4), (-9.2, -4.6, 1.4), (9.0, 6.8, 1.8), (0.0, -5.6, 1.4), (-7.0, 8.4, 1.6)]):
     sphere("bob_wisp_%d" % k, (x, y, z), 0.09, (1, 1, 1), mat("wisp", "#C9FFF4", 0.2, emit="#8FFFE8", emit_strength=3.0), 10, 8)
 
+
+# ---------------------------------------------------------------- castelo-relogio na arvore gigante (decorativo, atras do planalto)
+from lib_castle import themed_castle
+ground_disc("castle_tree_isle", (0.0, 15.8, -0.1), 4.4, 1.6, top="#4FB548", side="#7A4E2E")
+themed_castle("castle_floresta", "floresta", (0.0, 15.8, 0.0), s=0.85)
+
 merge_static()
 uv_unwrap_all()
 export_glb(os.path.join(ASSETS, "boards", BID, BID + ".glb"))

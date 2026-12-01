@@ -532,6 +532,11 @@ for k, (x, y, zz, s) in enumerate([(-16, 12, 7, 3.0), (14, 14, 8, 3.4), (22, -20
 # dirigivel do Barao (escuro)
 dirigible("bob_baron_airship", (-15.0, 12.0, 8.0), 1.5, body="#3A2E58", fin="#8A4FFF")
 
+
+# ---------------------------------------------------------------- reforco da grande torre do Barao (torrinhas, contrafortes, aneis)
+from lib_castle import reinforce_tower
+reinforce_tower("btower_plus", (tx, ty), 1.55, 1.0, 6.6, "cidadela", n=4, start=math.pi / 4)
+
 merge_static()
 uv_unwrap_all()
 export_glb(os.path.join(ASSETS, "boards", BID, BID + ".glb"))

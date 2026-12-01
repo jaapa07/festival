@@ -5,6 +5,8 @@ var _t := 0.0
 var _done := false
 var _wheel_angle := 0.0
 
+const OPENING := "res://scenes/cutscenes/opening.tscn"
+
 
 func _ready() -> void:
 	theme = UITheme.build()
@@ -55,4 +57,8 @@ func _process(delta: float) -> void:
 		return
 	if _t > 3.0 or (_t > 0.5 and (Input.is_action_just_pressed("ui_accept") or InputRouter.any_just("a") or InputRouter.any_just("start"))):
 		_done = true
-		Game.goto("res://scenes/menus/title.tscn")
+		# primeira vez: abertura cinematografica; depois de vista, direto ao titulo
+		if bool(Game.settings.get("seen_opening", false)) or not ResourceLoader.exists(OPENING):
+			Game.goto("res://scenes/menus/title.tscn")
+		else:
+			Game.goto(OPENING)

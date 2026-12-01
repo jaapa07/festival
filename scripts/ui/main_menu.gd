@@ -6,7 +6,8 @@ var first: Button
 
 
 func _ready() -> void:
-	var bd := MenuBackdrop.new()
+	var bd := HubBackdrop.new()
+	bd.framing = "menu"
 	bd.characters = ["brasa", "lume", "nina", "quartzo"] as Array[String]
 	add_child(bd)
 	ui = MenuKit.root_control(self)

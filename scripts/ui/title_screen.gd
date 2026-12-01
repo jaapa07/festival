@@ -9,7 +9,8 @@ var _leaving := false
 
 
 func _ready() -> void:
-	var bd := MenuBackdrop.new()
+	var bd := HubBackdrop.new()
+	bd.framing = "title"
 	bd.characters = ["pipa", "salvia", "bento", "tubo"] as Array[String]
 	add_child(bd)
 	_ui = MenuKit.root_control(self)

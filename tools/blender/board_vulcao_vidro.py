@@ -653,6 +653,12 @@ for k, (x, y, z, rot) in enumerate([(PA[0] + 1.0, PA[1] - 1.6, -0.32, 0.4), (PB[
 for k, (x, y, z, c, rot) in enumerate([(-11.3, 0.4, 0.62, "#8A4FFF", 0.5), (10.8, 0.6, 0.62, "#FF6BB5", 2.0), (-3.4, 9.0, 0.0, "#35D6C8", 1.0)]):
     glass_snail("sway_snail_%d" % k, (x, y, z), c, rot)
 
+
+# ---------------------------------------------------------------- fortaleza de vidro (decorativa, no alto do planalto norte)
+from lib_castle import themed_castle
+ground_poly("mesa_north_castle", [(-7.5, 19.0), (7.5, 19.0), (8.0, 27.0), (-8.0, 27.0)], 2.6, 1.8, top="#8A78B5", side=ROCK_DK)
+themed_castle("castle_vulcao", "vulcao", (0.0, 23.4, 2.6), s=0.9)
+
 merge_static()
 uv_unwrap_all()
 export_glb(os.path.join(ASSETS, "boards", BID, BID + ".glb"))

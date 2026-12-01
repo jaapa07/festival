@@ -690,6 +690,12 @@ for k, (x, y, z) in enumerate([(-6.0, 0.0, 5.0), (8.0, 8.0, 6.0), (-12.0, -8.0, 
 # barco ancorado perto das Palmeiras
 sailboat("bob_boat_3", (17.8, -8.0, -0.12), 1.0, hull="#E2338C")
 
+
+# ---------------------------------------------------------------- castelo de areia e conchas (decorativo, ilhota a noroeste)
+from lib_castle import themed_castle
+layered_island("isle_castle", [(-17.6, 12.6), (-14.0, 11.4), (-10.6, 12.6), (-9.8, 16.0), (-11.6, 19.0), (-15.6, 19.4), (-18.0, 16.4)], 0.3, "#F4D9A0", BANDS_B)
+themed_castle("castle_coral", "coral", (-13.9, 15.8, 0.3), s=0.72)
+
 merge_static()
 uv_unwrap_all()
 export_glb(os.path.join(ASSETS, "boards", BID, BID + ".glb"))

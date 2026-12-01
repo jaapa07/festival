@@ -707,6 +707,12 @@ for k, (x, y, r) in enumerate([(-1.6, 0.4, 0.5), (1.7, -0.3, 2.8)]):
 for k, (x, y, z) in enumerate([(-8, -4, 5.5), (9, 6, 6.2), (0, 12, 7.0), (-12, 6, 6.0)]):
     gull("drift_snowbird_%d" % k, (x, y, z), 1.5)
 
+
+# ---------------------------------------------------------------- palacio de gelo (decorativo, sobre a colina norte)
+from lib_castle import themed_castle
+ground_poly("hill_castle", [(-14.5, 17.5), (-1.0, 17.5), (-0.5, 26.5), (-15.0, 26.5)], 1.2, 2.8, top=SNOW, side="#7E92C8")
+themed_castle("castle_aurora", "aurora", (-7.6, 22.0, 1.2), s=0.9)
+
 merge_static()
 uv_unwrap_all()
 export_glb(os.path.join(ASSETS, "boards", BID, BID + ".glb"))

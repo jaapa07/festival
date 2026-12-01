@@ -570,6 +570,14 @@ for k, (x, y) in enumerate([(-1.8, -4.8), (-5.0, 2.0), (3.4, 1.0), (7.0, -4.0), 
 for k, (x, y) in enumerate([(-1.4, 2.6), (4.8, -3.0)]):
     join([crate("floatcrate_%d" % k, (x, y, -0.3), 0.8, rot=k), sphere("floatcrate_f%d" % k, (x, y, 0.15), 0.12, (1, 1, 1), mat("good_#FF4A5A", "#FF4A5A", 0.4), 10, 8)], "bob_crate_%d" % k)
 
+
+# ---------------------------------------------------------------- palacio de toldos sobre barcos (decorativo, doca atras do cais)
+from lib_castle import themed_castle
+ground_poly("castle_basin_rim", rounded_rect_pts(0.0, 17.6, 15.0, 11.6, 3.0), 0.05, 1.5, top="#E9D9B8", side="#B9A88A", bevel=0.08)
+ground_poly("castle_basin_floor", rounded_rect_pts(0.0, 17.8, 12.6, 9.2, 2.4), -0.6, 0.5, top="#5FC9B8", side="#C98A4B", bevel=0.06)
+water_plane("castle_basin", rounded_rect_pts(0.0, 17.8, 12.8, 9.4, 2.4), 0.0, "#1F9FD6")
+themed_castle("castle_mercado", "mercado", (0.0, 17.8, 0.0), s=0.95)
+
 merge_static()
 uv_unwrap_all()
 export_glb(os.path.join(ASSETS, "boards", BID, BID + ".glb"))

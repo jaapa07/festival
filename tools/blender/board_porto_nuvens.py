@@ -185,6 +185,11 @@ for k, (x, y, z) in enumerate([(-4, 10, 4.5), (5, -10, 5.0), (12, 2, 6.0), (-12,
 fence("fence_w", (-12.2, -6.0, 0.0), (-12.2, 6.0, 0.0))
 fence("fence_e", (12.2, -6.0, 0.0), (12.2, 6.0, 0.0))
 
+
+# ---------------------------------------------------------------- castelo-farol de nuvens (decorativo, atras do porto)
+from lib_castle import themed_castle
+themed_castle("castle_porto", "porto", (0.0, 15.8, 0.3), s=0.9)
+
 merge_static()
 uv_unwrap_all()
 export_glb(os.path.join(ASSETS, "boards", BID, BID + ".glb"))

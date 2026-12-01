@@ -1,0 +1,22 @@
+{
+ "id": "castelo_festival",
+ "nodes": {},
+ "env": {
+  "sky_top": "#3E9BFF",
+  "sky_horizon": "#FFE2F0",
+  "ground": "#FFF1E0",
+  "sun": [
+   -38,
+   -30
+  ],
+  "sun_energy": 1.2,
+  "sun_color": "#FFF1DC",
+  "ambient": [
+   "sparkles"
+  ],
+  "ambient_energy": 0.5,
+  "fog": "#FFE6F2",
+  "fog_density": 0.0006,
+  "saturation": 1.15
+ }
+}
