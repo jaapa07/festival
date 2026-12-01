@@ -92,6 +92,10 @@ func _build() -> void:
 	hud = BoardHUD.new()
 	add_child(hud)
 	hud.setup(self)
+	if not Game.headless_sim:
+		var pm := PauseMenu.new()
+		pm.session = self
+		add_child(pm)
 	minigame_layer = Node.new()
 	minigame_layer.name = "MinigameLayer"
 	add_child(minigame_layer)
@@ -231,7 +235,7 @@ func refresh_pawn_slots(except: int = -1) -> void:
 func wait(t: float) -> void:
 	if sim_speed:
 		return
-	await get_tree().create_timer(t / maxf(float(Game.settings.get("ai_speed", 1.0)) if _all_ai() else 1.0, 0.25)).timeout
+	await get_tree().create_timer(t / maxf(float(Game.settings.get("ai_speed", 1.0)) if _all_ai() else 1.0, 0.25), false).timeout
 
 
 func _all_ai() -> bool:
@@ -583,6 +587,8 @@ func _overview(p: PlayerState) -> void:
 	else:
 		while true:
 			await get_tree().process_frame
+			if get_tree().paused:
+				continue
 			if InputRouter.just(p.index, "a") or InputRouter.just(p.index, "b") or Input.is_action_just_pressed("ui_accept"):
 				break
 	hud.hint("")
@@ -616,6 +622,8 @@ func roll(p: PlayerState, spec: Dictionary) -> int:
 			await wait(0.25)
 			while not (InputRouter.just(p.index, "a") or Input.is_action_just_pressed("ui_accept")):
 				await get_tree().process_frame
+				if get_tree().paused:
+					continue
 		hud.hint("")
 		pw.model.play_once("roll_dice", "idle")
 		await wait(0.18)
@@ -705,6 +713,8 @@ func choose_path(p: PlayerState, cur: String, ex: Array, remaining: int) -> Stri
 			var s := 1.0 + (0.25 + sin(t * 8.0) * 0.1 if i == sel else 0.0)
 			arrows[i].scale = Vector3.ONE * s
 		await get_tree().process_frame
+		if get_tree().paused:
+			continue
 		t += get_process_delta_time()
 		if p.is_ai:
 			if t > 0.5 and sel != ai_pick and fmod(t, 0.35) < get_process_delta_time():
@@ -1291,6 +1301,8 @@ func _finale() -> void:
 			await hud.say("confete", "[b]%s[/b]! +1 Cristal!" % " e ".join(names), 1.0)
 	set_state("PODIUM")
 	var places := Economy.final_places(Game.players)
+	if Game.mode == "teams":
+		places = _team_places()
 	var res := {"places": places, "players": [], "board": Game.board_id, "mode": Game.mode}
 	for p in Game.players:
 		res["players"].append(p.to_dict())
@@ -1299,6 +1311,24 @@ func _finale() -> void:
 	match_finished.emit(res)
 	if not Game.headless_sim:
 		Game.goto("res://scenes/menus/results.tscn")
+
+
+## Duplas: cristais somados por dupla, desempate por moedas somadas.
+func _team_places() -> Array[int]:
+	var tc := [0, 0]
+	var tm := [0, 0]
+	for p in Game.players:
+		tc[p.team] += p.crystals
+		tm[p.team] += p.coins
+	var win := -1
+	if tc[0] != tc[1]:
+		win = 0 if tc[0] > tc[1] else 1
+	elif tm[0] != tm[1]:
+		win = 0 if tm[0] > tm[1] else 1
+	var out: Array[int] = []
+	for p in Game.players:
+		out.append(1 if win == -1 or p.team == win else 2)
+	return out
 
 
 func _bonus_winners(k: String) -> Array:

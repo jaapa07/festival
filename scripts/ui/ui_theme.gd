@@ -41,11 +41,12 @@ static func build() -> Theme:
 		return _theme
 	fonts()
 	var t := Theme.new()
+	var hc: bool = Engine.get_main_loop() != null and (Engine.get_main_loop() as SceneTree).root.has_node("Game") and bool((Engine.get_main_loop() as SceneTree).root.get_node("Game").settings.get("high_contrast", false))
 	t.default_font = body_font
 	t.default_font_size = 26
-	t.set_stylebox("panel", "PanelContainer", panel())
-	t.set_stylebox("panel", "Panel", panel())
-	var normal := panel(Color("#FFFFFF"), BROWN, 18, 4, 4)
+	t.set_stylebox("panel", "PanelContainer", panel(Color.WHITE if hc else CREAM, Color.BLACK if hc else BROWN, 22, 7 if hc else 5))
+	t.set_stylebox("panel", "Panel", panel(Color.WHITE if hc else CREAM, Color.BLACK if hc else BROWN, 22, 7 if hc else 5))
+	var normal := panel(Color("#FFFFFF"), Color.BLACK if hc else BROWN, 18, 6 if hc else 4, 4)
 	normal.set_content_margin_all(12)
 	normal.content_margin_left = 22
 	normal.content_margin_right = 22
@@ -56,8 +57,8 @@ static func build() -> Theme:
 	pressed.bg_color = Color("#FFC83D")
 	pressed.shadow_size = 1
 	var focus := normal.duplicate() as StyleBoxFlat
-	focus.bg_color = Color("#FFE7A8")
-	focus.border_color = PINK
+	focus.bg_color = Color("#FFE94A") if hc else Color("#FFE7A8")
+	focus.border_color = Color.BLACK if hc else PINK
 	focus.set_border_width_all(6)
 	var disabled := normal.duplicate() as StyleBoxFlat
 	disabled.bg_color = Color("#E2DCD2")
@@ -75,7 +76,7 @@ static func build() -> Theme:
 		t.set_color("font_disabled_color", cls, Color("#9A8A7A"))
 		t.set_font("font", cls, title_font)
 		t.set_font_size("font_size", cls, 30)
-	t.set_color("font_color", "Label", BROWN)
+	t.set_color("font_color", "Label", Color.BLACK if hc else BROWN)
 	t.set_font("font", "Label", body_font)
 	t.set_color("font_outline_color", "Label", Color.WHITE)
 	var sl := StyleBoxFlat.new()
@@ -92,6 +93,11 @@ static func build() -> Theme:
 	t.set_stylebox("fill", "ProgressBar", sl_fill)
 	_theme = t
 	return t
+
+
+static func rebuild() -> Theme:
+	_theme = null
+	return build()
 
 
 static func label(text: String, size: int = 28, color: Color = BROWN, title: bool = false, outline: int = 0) -> Label:

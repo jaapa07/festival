@@ -1,0 +1,146 @@
+extends Node3D
+## Opcoes: audio, video, acessibilidade, velocidades e remapeamento de teclas.
+
+var ui: Control
+var vb: VBoxContainer
+var _waiting_key: Array = []   # [jogador, acao, botao]
+
+
+func _ready() -> void:
+	var bd := MenuBackdrop.new()
+	bd.characters = [] as Array[String]
+	add_child(bd)
+	ui = MenuKit.root_control(self)
+	_build()
+
+
+func _build() -> void:
+	if vb:
+		vb.get_parent().queue_free()
+	vb = MenuKit.panel(ui, Vector2(80, 30), Vector2(900, 0), UITheme.PURPLE)
+	MenuKit.title(vb, "Opções", 46)
+	var first := _slider("Música", "music_vol")
+	_slider("Efeitos", "sfx_vol")
+	_slider("Vozes", "voice_vol")
+	_slider("Interface", "ui_vol")
+	_toggle("Tela cheia", "fullscreen")
+	_toggle("Reduzir movimento (sem tremidas/câmera lenta)", "reduce_motion")
+	_toggle("Tremer a tela em impactos", "screen_shake")
+	_toggle("Alto contraste na interface", "high_contrast")
+	_cycle("Velocidade do texto", "text_speed", [0.6, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Muito rápida"])
+	_cycle("Velocidade da CPU", "ai_speed", [0.7, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Turbo"])
+	MenuKit.button(vb, "Remapear teclado ▶", _remap_screen, 840)
+	MenuKit.button(vb, "Voltar", func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 840)
+	first.grab_focus.call_deferred()
+
+
+func _slider(label: String, key: String) -> Control:
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 20)
+	vb.add_child(hb)
+	var l := UITheme.label(label, 28, UITheme.BROWN, true)
+	l.custom_minimum_size = Vector2(240, 0)
+	hb.add_child(l)
+	var s := HSlider.new()
+	s.min_value = 0
+	s.max_value = 1
+	s.step = 0.05
+	s.value = float(Game.settings[key])
+	s.custom_minimum_size = Vector2(520, 40)
+	s.focus_mode = Control.FOCUS_ALL
+	s.value_changed.connect(func(v: float) -> void:
+		Game.set_setting(key, v)
+		Audio.ui("ui_move"))
+	hb.add_child(s)
+	var pct := UITheme.label("%d%%" % int(s.value * 100), 24)
+	s.value_changed.connect(func(v: float) -> void: pct.text = "%d%%" % int(v * 100))
+	hb.add_child(pct)
+	return s
+
+
+func _toggle(label: String, key: String) -> Button:
+	var b := MenuKit.button(vb, "", func() -> void: pass, 840)
+	var upd := func() -> void: b.text = "%s: %s" % [label, "Sim" if Game.settings[key] else "Não"]
+	upd.call()
+	b.pressed.connect(func() -> void:
+		Game.set_setting(key, not bool(Game.settings[key]))
+		upd.call())
+	return b
+
+
+func _cycle(label: String, key: String, values: Array, names: Array) -> Button:
+	var b := MenuKit.button(vb, "", func() -> void: pass, 840)
+	var upd := func() -> void:
+		var i := _closest(values, float(Game.settings[key]))
+		b.text = "%s: %s" % [label, names[i]]
+	upd.call()
+	b.pressed.connect(func() -> void:
+		var i := (_closest(values, float(Game.settings[key])) + 1) % values.size()
+		Game.set_setting(key, values[i])
+		upd.call())
+	return b
+
+
+func _closest(values: Array, v: float) -> int:
+	var best := 0
+	for i in values.size():
+		if absf(float(values[i]) - v) < absf(float(values[best]) - v):
+			best = i
+	return best
+
+
+func _remap_screen() -> void:
+	vb.get_parent().queue_free()
+	vb = MenuKit.panel(ui, Vector2(80, 30), Vector2(1200, 0), UITheme.PURPLE)
+	MenuKit.title(vb, "Remapear teclado", 44)
+	vb.add_child(UITheme.label("Escolha uma ação e aperte a nova tecla. Controles de videogame já funcionam automaticamente.", 22))
+	var grid := GridContainer.new()
+	grid.columns = 5
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 6)
+	vb.add_child(grid)
+	var names := {"left": "Esquerda", "right": "Direita", "up": "Cima", "down": "Baixo", "a": "A (confirmar)", "b": "B (voltar)", "x": "X (treinar/item)", "start": "Start (pausa)"}
+	grid.add_child(UITheme.label("", 20))
+	for p in 4:
+		grid.add_child(UITheme.label("Jogador %d" % (p + 1), 24, UITheme.PURPLE, true))
+	var first: Button
+	for a in InputRouter.ACTIONS:
+		grid.add_child(UITheme.label(names[a], 22, UITheme.BROWN, true))
+		for p in 4:
+			var b := Button.new()
+			b.text = InputRouter.key_label(p, a)
+			b.custom_minimum_size = Vector2(220, 46)
+			b.add_theme_font_size_override("font_size", 20)
+			var pp := p
+			var aa: String = a
+			b.pressed.connect(func() -> void:
+				_waiting_key = [pp, aa, b]
+				b.text = "aperte..."
+				Audio.ui("ui_confirm"))
+			grid.add_child(b)
+			if first == null:
+				first = b
+	MenuKit.button(vb, "Restaurar padrão", func() -> void:
+		InputRouter.custom_keys = [{}, {}, {}, {}]
+		InputRouter.rebuild()
+		Save.save_all()
+		_remap_screen(), 600)
+	MenuKit.button(vb, "Voltar", func() -> void: _build(), 600)
+	first.grab_focus.call_deferred()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _waiting_key.is_empty():
+		return
+	if event is InputEventKey and event.pressed:
+		var k := (event as InputEventKey).physical_keycode
+		InputRouter.set_key(int(_waiting_key[0]), str(_waiting_key[1]), k)
+		(_waiting_key[2] as Button).text = OS.get_keycode_string(k)
+		_waiting_key = []
+		Save.save_all()
+		get_viewport().set_input_as_handled()
+
+
+func _process(_d: float) -> void:
+	if _waiting_key.is_empty() and not Transition.covered and MenuKit.back_pressed():
+		Game.goto("res://scenes/menus/main_menu.tscn")

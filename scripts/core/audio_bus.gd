@@ -76,7 +76,7 @@ func play_music(id: String, fade: float = 0.8) -> void:
 	_active = nw
 	if st:
 		if st is AudioStreamOggVorbis:
-			(st as AudioStreamOggVorbis).loop = true
+			(st as AudioStreamOggVorbis).loop = not (id in ["victory", "defeat"])
 		nw.stream = st
 		nw.volume_db = -40.0
 		nw.play()

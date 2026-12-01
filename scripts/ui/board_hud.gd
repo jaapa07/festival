@@ -267,6 +267,8 @@ func say(char_id: String, text: String, auto_time: float = -1.0) -> void:
 	var all_ai := Game.humans().size() == 1 and Game.players[int(Game.humans()[0])].is_ai
 	while true:
 		await get_tree().process_frame
+		if get_tree().paused:
+			continue
 		t += get_process_delta_time()
 		if t > 0.25 and (InputRouter.any_just("a", Game.humans()) or Input.is_action_just_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):
 			if _dialog_text.visible_ratio < 1.0:
@@ -366,6 +368,8 @@ func choose(player_idx: int, title: String, options: Array, ai_pick: int = 0, al
 		if desc_label and sel < descs.size():
 			desc_label.text = str(descs[sel])
 		await get_tree().process_frame
+		if get_tree().paused:
+			continue
 		t += get_process_delta_time()
 		if p and p.is_ai:
 			# a IA "move o cursor" ate a opcao para o jogador acompanhar
@@ -447,12 +451,12 @@ func roulette(title: String, options: Array, result: int, colors: Array = []) ->
 			labels[i].scale = Vector2(1.05, 1.05) if i == cur else Vector2.ONE
 		Audio.sfx("tick", 1.0 + float(k) / total * 0.5, -4.0)
 		var frac := float(k) / total
-		await get_tree().create_timer(0.04 + frac * frac * 0.22).timeout
+		await get_tree().create_timer(0.04 + frac * frac * 0.22, false).timeout
 	Audio.sfx("ding")
 	for f in 4:
 		labels[result].modulate = Color(1.6, 1.6, 1.3) if f % 2 == 0 else Color.WHITE
-		await get_tree().create_timer(0.12).timeout
-	await get_tree().create_timer(0.6).timeout
+		await get_tree().create_timer(0.12, false).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	panel.queue_free()
 	return result
 

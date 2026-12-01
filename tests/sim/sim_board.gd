@@ -20,6 +20,8 @@ func _run() -> void:
 	var board: String = a[0]
 	var n := int(a[1]) if a.size() > 1 else 10
 	var rounds := int(a[2]) if a.size() > 2 else 10
+	var mode: String = a[3] if a.size() > 3 else "classic"
+	var scene: String = {"caravan": "res://scenes/board/caravan.tscn", "baron": "res://scenes/board/baron.tscn"}.get(mode, "res://scenes/board/board.tscn")
 	var game := root.get_node("Game")
 	var save := root.get_node("Save")
 	save.path_override = "user://sim_save_%s.json" % board
@@ -54,7 +56,7 @@ func _run() -> void:
 	for m in n:
 		root.get_node("Rng").reseed(1000 + m)
 		game.board_id = board
-		game.mode = "classic"
+		game.mode = mode
 		game.rounds = rounds
 		game.default_players(0)
 		var chars: Array = root.get_node("Data").playable.duplicate()
@@ -64,7 +66,9 @@ func _run() -> void:
 			game.players[i].ai_level = i % 3
 		game.reset_for_match()
 		save.match_snapshot = {}
-		var b: BoardSession = load("res://scenes/board/board.tscn").instantiate()
+		for i in 4:
+			game.players[i].team = 0 if i < 2 else 1
+		var b: BoardSession = load(scene).instantiate()
 		root.add_child(b)
 		await b.run()
 		var res: Dictionary = game.last_results
@@ -81,6 +85,7 @@ func _run() -> void:
 				var seat: int = b.order.find(i)
 				wins_seat[seat] += 1
 		b.free()
+	print("SIM modo=", mode)
 	print("SIM board=%s partidas=%d tempo=%dms erros=%d cristais_medios=%.2f" % [board, n, Time.get_ticks_msec() - t0, errors, float(total_crystals) / maxf(n * 4, 1)])
 	print("SIM vitorias_por_personagem=", wins_char)
 	print("SIM vitorias_por_ordem_de_turno=", wins_seat)

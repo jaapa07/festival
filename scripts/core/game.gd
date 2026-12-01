@@ -30,7 +30,7 @@ var settings := {
 	"fullscreen": false, "reduce_motion": false, "colorblind": false, "screen_shake": true,
 	"text_speed": 1.0, "ai_speed": 1.0, "language": "pt_BR", "high_contrast": false,
 }
-var unlocks := {"boards": [], "cosmetics": [], "campaign": {}, "music": []}
+var unlocks := {"boards": [], "cosmetics": [], "campaign": {}, "music": [], "characters": []}
 var headless_sim: bool = false   # simulacao automatica (testes)
 
 
@@ -81,6 +81,13 @@ func is_board_unlocked(id: String) -> bool:
 	return bool(Data.boards.get(id, {}).get("unlocked", false)) or id in unlocks["boards"]
 
 
+const LOCKED_CHARS := ["quartzo", "salvia"]
+
+
+func is_char_unlocked(cid: String) -> bool:
+	return not (cid in LOCKED_CHARS) or cid in unlocks.get("characters", [])
+
+
 func unlock(kind: String, id: String) -> bool:
 	if not unlocks.has(kind):
 		unlocks[kind] = []
@@ -100,6 +107,8 @@ func set_setting(key: String, value: Variant) -> void:
 
 func apply_settings() -> void:
 	Audio.apply_volumes()
+	if is_inside_tree():
+		get_tree().root.theme = UITheme.rebuild()
 	if not headless_sim and DisplayServer.get_name() != "headless":
 		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if settings["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != want:
