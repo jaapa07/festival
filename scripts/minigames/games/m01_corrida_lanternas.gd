@@ -83,6 +83,13 @@ func _play_process(delta: float) -> void:
 			av.try_jump()
 		av.drive(dir, delta)
 		av.global_position.x = clampf(av.global_position.x, -TRACK_HALF, TRACK_HALF)
+		# nao deixa sair por tras da largada; quem cair da pista volta para a largada
+		if av.global_position.z > 1.6:
+			av.global_position.z = 1.6
+		if av.global_position.y < -4.0:
+			av.global_position = Vector3(clampf(av.global_position.x, -TRACK_HALF, TRACK_HALF), 0.3, minf(0.8, -scores[idx] + 0.8))
+			av.velocity = Vector3.ZERO
+			stun[idx] = 0.6
 		# colisao com lanternas
 		for pd in pendulums:
 			var bp := _ball_pos(pd)
@@ -139,5 +146,5 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if i in finish_order:
-		return "%dº lugar!" % (finish_order.find(i) + 1)
-	return "%d m" % int(scores[i])
+		return Loc.t("%s lugar!") % Loc.ordinal(finish_order.find(i) + 1)
+	return Loc.t("%d m") % int(scores[i])

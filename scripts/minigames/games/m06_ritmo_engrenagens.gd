@@ -150,7 +150,7 @@ func _expire(i: int) -> void:
 		var t := float(chart[int(k)]["t"])
 		if song_t - t > WIN_GOOD and not (judged[i] as Dictionary).has(k):
 			(judged[i] as Dictionary)[k] = true
-			_feedback(i, "PERDEU", Color("#B0A0C8"))
+			_feedback(i, Loc.t("PERDEU"), Color("#B0A0C8"))
 			combo[i] = 0
 			stats[i][2] += 1
 		if song_t - t > 0.6:
@@ -178,7 +178,7 @@ func _press(i: int) -> void:
 	var av: MinigameAvatar = avatars[i]
 	if best < 0 or bd > WIN_ANY:
 		combo[i] = 0
-		_feedback(i, "ERRO", Color("#FF4A5A"))
+		_feedback(i, Loc.t("ERRO"), Color("#FF4A5A"))
 		Audio.sfx("buzzer", 1.2, -10.0)
 		av.model.play_once("hit", "idle")
 		return
@@ -187,18 +187,18 @@ func _press(i: int) -> void:
 	if bd <= WIN_PERFECT:
 		pts = 3
 		stats[i][0] += 1
-		_feedback(i, "PERFEITO!", Color("#FFE94A"))
+		_feedback(i, Loc.t("PERFEITO!"), Color("#FFE94A"))
 		Audio.sfx("bell", 1.0 + int(chart[best]["sec"]) * 0.12, -4.0)
 		Fx.spawn(arena, "sparkle", targets[i], 0.25)
 	elif bd <= WIN_GOOD:
 		pts = 1
 		stats[i][1] += 1
-		_feedback(i, "BOM", Color("#7DFF9A"))
+		_feedback(i, Loc.t("BOM"), Color("#7DFF9A"))
 		Audio.sfx("gear", 1.1, -6.0)
 	else:
 		combo[i] = 0
 		stats[i][2] += 1
-		_feedback(i, "ERRO", Color("#FF4A5A"))
+		_feedback(i, Loc.t("ERRO"), Color("#FF4A5A"))
 		Audio.sfx("buzzer", 1.2, -10.0)
 		av.model.play_once("hit", "idle")
 	if pts > 0:
@@ -210,7 +210,7 @@ func _press(i: int) -> void:
 			ring.scale = Vector3.ONE * (1.6 if pts == 3 else 1.3)
 		if int(combo[i]) % 8 == 0:
 			av.model.play_once("celebrate", "idle")
-			Kit.popup(arena, "COMBO x2!", targets[i] + Vector3(0, 1.4, 0.4), Color("#FF6BB5"), 64)
+			Kit.popup(arena, Loc.t("COMBO x2!"), targets[i] + Vector3(0, 1.4, 0.4), Color("#FF6BB5"), 64)
 			Audio.sfx("cheer", 1.0, -8.0)
 		else:
 			av.model.play_once("roll_dice", "idle")
@@ -228,9 +228,9 @@ func _feedback(i: int, txt: String, col: Color) -> void:
 
 
 func score_text(i: int) -> String:
-	var s := "%d pts" % int(scores[i])
+	var s := Loc.t("%d pts") % int(scores[i])
 	if int(combo[i]) >= 3:
-		s += "  combo %d" % int(combo[i])
+		s += Loc.t("  combo %d") % int(combo[i])
 	return s
 
 

@@ -27,29 +27,29 @@ func _ready() -> void:
 	Toon.apply(ped)
 	ui = MenuKit.root_control(self)
 	var vb := MenuKit.panel(ui, Vector2(60, 60), Vector2(620, 0), UITheme.PURPLE)
-	MenuKit.title(vb, "Galeria", 46)
+	MenuKit.title(vb, Loc.t("Galeria"), 46)
 	info = UITheme.label("", 26)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.custom_minimum_size = Vector2(580, 120)
 	vb.add_child(info)
-	var first := MenuKit.button(vb, "« Personagem anterior", func() -> void: _change(-1), 580)
-	MenuKit.button(vb, "Próximo personagem »", func() -> void: _change(1), 580)
-	MenuKit.button(vb, "Próxima animação", _next_anim, 580)
-	vb.add_child(UITheme.label("Músicas", 30, UITheme.PURPLE, true))
-	var tracks := [["menu", "Menu"], ["title", "Título"], ["minigame_calmo", "Minigame calmo"], ["minigame_tenso", "Minigame tenso"], ["victory", "Vitória"]]
+	var first := MenuKit.button(vb, Loc.t("« Personagem anterior"), func() -> void: _change(-1), 580)
+	MenuKit.button(vb, Loc.t("Próximo personagem »"), func() -> void: _change(1), 580)
+	MenuKit.button(vb, Loc.t("Próxima animação"), _next_anim, 580)
+	vb.add_child(UITheme.label(Loc.t("Músicas"), 30, UITheme.PURPLE, true))
+	var tracks := [["menu", Loc.t("Menu")], ["title", Loc.t("Título")], ["minigame_calmo", Loc.t("Minigame calmo")], ["minigame_tenso", Loc.t("Minigame tenso")], ["victory", Loc.t("Vitória")]]
 	for bid in Data.board_order:
 		var music: String = str(Data.boards[bid].get("music", ""))
 		if bid in Game.unlocks.get("music", []) or Game.is_board_unlocked(bid):
 			tracks.append([music, Data.board_name(bid)])
 	var mb := MenuKit.button(vb, "", func() -> void: pass, 580)
 	var ti := [0]
-	var upd := func() -> void: mb.text = "Música: " + str(tracks[ti[0]][1])
+	var upd := func() -> void: mb.text = Loc.t("Música: ") + str(tracks[ti[0]][1])
 	upd.call()
 	mb.pressed.connect(func() -> void:
 		ti[0] = (ti[0] + 1) % tracks.size()
 		upd.call()
 		Audio.play_music(str(tracks[ti[0]][0])))
-	MenuKit.button(vb, "Voltar", func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 580)
+	MenuKit.button(vb, Loc.t("Voltar"), func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 580)
 	first.grab_focus.call_deferred()
 	_change(0)
 	Audio.play_music("menu")
@@ -69,7 +69,7 @@ func _change(d: int) -> void:
 	var c: Dictionary = Data.characters[all_chars[idx]]
 	var dice := ""
 	if c.has("dice"):
-		dice = "\nDado pessoal: " + str(c["dice"])
+		dice = Loc.t("\nDado pessoal: ") + str(c["dice"])
 	info.text = "%s\n%s%s" % [c["name"], c["concept"], dice]
 	Audio.voice(all_chars[idx], "alegria")
 
@@ -77,7 +77,7 @@ func _change(d: int) -> void:
 func _next_anim() -> void:
 	anim_idx = (anim_idx + 1) % anims.size()
 	model.play(anims[anim_idx])
-	info.text = info.text.split("\nAnimação")[0] + "\nAnimação: " + anims[anim_idx]
+	info.text = info.text.split(Loc.t("\nAnimação"))[0] + Loc.t("\nAnimação: ") + anims[anim_idx]
 
 
 func _process(delta: float) -> void:

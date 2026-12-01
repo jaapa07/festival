@@ -58,5 +58,10 @@ TouchControls="*res://scripts/ui/touch_controls.gd"
 
 pointing/emulate_mouse_from_touch=true
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://locale/translations.en.translation")
+locale/fallback="pt_BR"
+
 [gui]
 theme/custom_font="res://assets/ui/fonts/nunito-latin-800-normal.woff2"

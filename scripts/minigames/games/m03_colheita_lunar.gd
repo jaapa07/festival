@@ -277,7 +277,7 @@ func _action(i: int) -> void:
 
 
 func score_text(i: int) -> String:
-	var s := "%d pts" % int(scores[i])
+	var s := Loc.t("%d pts") % int(scores[i])
 	if int(carrying[i]) >= 0:
 		s += "  +fruta"
 	return s

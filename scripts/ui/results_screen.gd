@@ -50,7 +50,7 @@ func _build_world(places: Array) -> void:
 		add_child(block)
 		block.position = Vector3(slot_x, heights[pl] / 2.0 - 0.5, 0)
 		var num := Label3D.new()
-		num.text = "%dº" % pl
+		num.text = Loc.ordinal(pl)
 		num.font = load("res://assets/ui/fonts/baloo-2-latin-800-normal.woff2")
 		num.font_size = 120
 		num.outline_size = 24
@@ -77,15 +77,15 @@ func _build_ui(places: Array) -> void:
 	var winner := ""
 	for p in players:
 		if int(places[p.index]) == 1:
-			winner = p.display_name() if winner == "" else winner + " e " + p.display_name()
-	MenuKit.title(vb, "%s venceu!" % winner, 44, UITheme.PINK)
+			winner = p.display_name() if winner == "" else winner + Loc.t(" e ") + p.display_name()
+	MenuKit.title(vb, Loc.t("%s venceu!") % winner, 44, UITheme.PINK)
 	var order: Array = players.duplicate()
 	order.sort_custom(func(a: PlayerState, b: PlayerState) -> bool: return int(places[a.index]) < int(places[b.index]))
 	for p in order:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
 		vb.add_child(row)
-		row.add_child(UITheme.label("%dº" % int(places[p.index]), 34, UITheme.PINK, true))
+		row.add_child(UITheme.label(Loc.ordinal(int(places[p.index])), 34, UITheme.PINK, true))
 		var tr := TextureRect.new()
 		tr.texture = Data.portrait(p.character_id)
 		tr.custom_minimum_size = Vector2(56, 56)
@@ -95,21 +95,21 @@ func _build_ui(places: Array) -> void:
 		var nm := UITheme.label(p.display_name(), 28, UITheme.BROWN, true)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(nm)
-		row.add_child(UITheme.label("%d cristais · %d moedas" % [p.crystals, p.coins], 26))
+		row.add_child(UITheme.label(Loc.t("%d cristais · %d moedas") % [p.crystals, p.coins], 26))
 	var st := UITheme.label("", 20, Color("#7A6A5A"))
 	var lines: Array = []
 	for p in players:
-		lines.append("%s: %d casas, %d minigames vencidos, %d itens" % [p.display_name(), int(p.stats["spaces_moved"]), int(p.stats["minigame_wins"]), int(p.stats["items_used"])])
+		lines.append(Loc.t("%s: %d casas, %d minigames vencidos, %d itens") % [p.display_name(), int(p.stats["spaces_moved"]), int(p.stats["minigame_wins"]), int(p.stats["items_used"])])
 	st.text = "\n".join(lines)
 	vb.add_child(st)
 	var again: Button
 	if not Game.campaign_stage.is_empty():
-		again = MenuKit.button(vb, "Voltar à Campanha", func() -> void: Game.goto("res://scenes/menus/campaign.tscn"), 540)
+		again = MenuKit.button(vb, Loc.t("Voltar à Campanha"), func() -> void: Game.goto("res://scenes/menus/campaign.tscn"), 540)
 	else:
-		again = MenuKit.button(vb, "Jogar de novo", func() -> void:
+		again = MenuKit.button(vb, Loc.t("Jogar de novo"), func() -> void:
 			Game.reset_for_match()
 			Game.goto("res://scenes/menus/party_setup.tscn"), 540)
-	MenuKit.button(vb, "Menu principal", func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 540)
+	MenuKit.button(vb, Loc.t("Menu principal"), func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 540)
 	again.grab_focus.call_deferred()
 
 

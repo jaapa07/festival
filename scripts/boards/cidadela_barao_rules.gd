@@ -53,14 +53,14 @@ func _tune_rain() -> void:
 
 
 func intro_text() -> String:
-	return "Chegamos à [b]Cidadela do Barão[/b]! Aqui os Cristais custam [b]%d moedas[/b] e o Barão Breu aparece a cada %d rodadas com a sua Roleta da Tempestade. No [b]Cofre[/b] do torreão, por %d moedas, dá para roubar um Cristal de um rival!" % [s.crystal_price(), BARON_EVERY, ROB_PRICE]
+	return Loc.t("Chegamos à [b]Cidadela do Barão[/b]! Aqui os Cristais custam [b]%d moedas[/b] e o Barão Breu aparece a cada %d rodadas com a sua Roleta da Tempestade. No [b]Cofre[/b] do torreão, por %d moedas, dá para roubar um Cristal de um rival!") % [s.crystal_price(), BARON_EVERY, ROB_PRICE]
 
 
 # ---------------------------------------------------------------- rodadas e o Barao
 func on_round_start(r: int) -> void:
 	if r % BARON_EVERY == BARON_EVERY - 1:
 		var open: bool = flags.get("portao", false)
-		await s.hud.say("barao", "Hohoho! Na próxima rodada eu volto com a minha [b]Roleta da Tempestade[/b]... e a grade do torreão vai %s!" % ("[b]fechar[/b]" if open else "[b]abrir[/b]"), 1.0)
+		await s.hud.say("barao", Loc.t("Hohoho! Na próxima rodada eu volto com a minha [b]Roleta da Tempestade[/b]... e a grade do torreão vai %s!") % (Loc.t("[b]fechar[/b]") if open else Loc.t("[b]abrir[/b]")), 1.0)
 	if r > 1 and r % BARON_EVERY == 0:
 		await _baron_acts()
 
@@ -81,7 +81,7 @@ func _baron_acts() -> void:
 		Fx.spawn(s.world, "smoke", BARON_SPOT + Vector3(0, 0.8, 0), 1.5)
 		s.cam_rig.shake(0.3)
 		baron.play("celebrate")
-	await s.hud.say("barao", "HOHOHO! A tempestade obedece ao Barão Breu! Hora da [b]Roleta da Tempestade[/b]!", 1.0)
+	await s.hud.say("barao", Loc.t("HOHOHO! A tempestade obedece ao Barão Breu! Hora da [b]Roleta da Tempestade[/b]!"), 1.0)
 	# a grade do torreao muda junto com a acao do Barao
 	flags["portao"] = not bool(flags.get("portao", false))
 	if not Game.headless_sim:
@@ -90,20 +90,20 @@ func _baron_acts() -> void:
 		refresh_visuals(false)
 		await s.wait(1.3)
 		s.cam_rig.look_at_point(BARON_SPOT)
-	await s.hud.say("barao", "E a grade do torreão... %s" % ("[b]ABRIU[/b]! Atalho pelo Salão Sul, se tiverem coragem!" if flags["portao"] else "[b]FECHOU[/b]! Ninguém passa pelo Salão Sul!"), 0.8)
-	var opts := ["Tirar 10 moedas do líder", "Embaralhar 2 jogadores", "Mover o Cristal", "10 moedas para o último"]
+	await s.hud.say("barao", Loc.t("E a grade do torreão... %s") % (Loc.t("[b]ABRIU[/b]! Atalho pelo Salão Sul, se tiverem coragem!") if flags["portao"] else Loc.t("[b]FECHOU[/b]! Ninguém passa pelo Salão Sul!")), 0.8)
+	var opts := [Loc.t("Tirar 10 moedas do líder"), Loc.t("Embaralhar 2 jogadores"), Loc.t("Mover o Cristal"), Loc.t("10 moedas para o último")]
 	var pick := Rng.range_i(0, opts.size() - 1)
-	await s.hud.roulette("Roleta da Tempestade", opts, pick, [Color("#8A4FFF"), Color("#5A5873"), Color("#B07CFF"), Color("#FFC83D")])
+	await s.hud.roulette(Loc.t("Roleta da Tempestade"), opts, pick, [Color("#8A4FFF"), Color("#5A5873"), Color("#B07CFF"), Color("#FFC83D")])
 	match pick:
 		0:
 			var lead := _leader()
-			await s.hud.say("barao", "O líder [b]%s[/b] está rico demais! Me dê 10 moedas!" % lead.display_name(), 0.8)
+			await s.hud.say("barao", Loc.t("O líder [b]%s[/b] está rico demais! Me dê 10 moedas!") % lead.display_name(), 0.8)
 			await s.take_coins(lead, 10)
 		1:
 			var idx: Array = Rng.shuffle(range(Game.players.size()))
 			var a: PlayerState = Game.players[int(idx[0])]
 			var b: PlayerState = Game.players[int(idx[1])]
-			await s.hud.say("barao", "Um redemoinho! [b]%s[/b] e [b]%s[/b], troquem de lugar!" % [a.display_name(), b.display_name()], 0.8)
+			await s.hud.say("barao", Loc.t("Um redemoinho! [b]%s[/b] e [b]%s[/b], troquem de lugar!") % [a.display_name(), b.display_name()], 0.8)
 			await s.swap_positions(a, b)
 		2:
 			var spots: Array = []
@@ -111,14 +111,14 @@ func _baron_acts() -> void:
 				if str(c) != s.crystal_spot and not s.graph.has_tag(str(c), "temp_crystal"):
 					spots.append(str(c))
 			if not spots.is_empty():
-				await s.hud.say("barao", "Esse Cristal estava fácil demais... vou escondê-lo em outro lugar!", 0.8)
+				await s.hud.say("barao", Loc.t("Esse Cristal estava fácil demais... vou escondê-lo em outro lugar!"), 0.8)
 				await s._place_crystal(str(Rng.pick(spots)))
 		3:
 			var last := _lasts()
 			var names := PackedStringArray()
 			for o in last:
 				names.append((o as PlayerState).display_name())
-			await s.hud.say("barao", "Hmpf... até um Barão tem pena de quem está em último. 10 moedas para [b]%s[/b]!" % ", ".join(names), 0.8)
+			await s.hud.say("barao", Loc.t("Hmpf... até um Barão tem pena de quem está em último. 10 moedas para [b]%s[/b]!") % ", ".join(names), 0.8)
 			for o in last:
 				s.give_coins(o, 10)
 	if baron:
@@ -157,19 +157,19 @@ func on_pass(p: PlayerState, nid: String) -> bool:
 	if not s.graph.has_tag(nid, "vault"):
 		return false
 	if p.coins < ROB_PRICE:
-		await s.hud.say("barao", "O Cofre do Barão só abre por %d moedas... e você não tem! Hohoho!" % ROB_PRICE, 0.6)
+		await s.hud.say("barao", Loc.t("O Cofre do Barão só abre por %d moedas... e você não tem! Hohoho!") % ROB_PRICE, 0.6)
 		return false
 	var target := _rob_target(p)
 	var want := p.is_ai and target >= 0 and _ai_wants_rob(p, target)
 	if not Game.headless_sim:
 		s.cam_rig.look_at_point(s.graph.pos(nid))
-	var c: int = await s.hud.choose(p.index, "Cofre do Barão: pagar %d moedas para roubar um rival?" % ROB_PRICE, ["Sim, roubar!", "Não, seguir em frente"], 0 if want else 1, false, [],
-		["Rouba 1 Cristal do rival escolhido (ou %d moedas se ele não tiver Cristal)." % ROB_COINS, ""])
+	var c: int = await s.hud.choose(p.index, Loc.t("Cofre do Barão: pagar %d moedas para roubar um rival?") % ROB_PRICE, [Loc.t("Sim, roubar!"), Loc.t("Não, seguir em frente")], 0 if want else 1, false, [],
+		[Loc.t("Rouba 1 Cristal do rival escolhido (ou %d moedas se ele não tiver Cristal).") % ROB_COINS, ""])
 	if not Game.headless_sim:
 		s.cam_rig.follow(s.pawns[p.index])
 	if c != 0:
 		return false
-	var idx: int = await s._pick_rival(p, "Roubar de quem?", target)
+	var idx: int = await s._pick_rival(p, Loc.t("Roubar de quem?"), target)
 	if idx < 0:
 		return false
 	var o: PlayerState = Game.players[idx]
@@ -188,13 +188,13 @@ func on_pass(p: PlayerState, nid: String) -> bool:
 			Audio.sfx("fanfare_crystal")
 			Fx.spawn(s.world, "crystal_reveal", s.pawns[p.index].global_position + Vector3(0, 1.5, 0))
 			s.pawns[o.index].react("sad")
-		await s.hud.say("barao", "Hohoho! [b]%s[/b] surrupiou um Cristal de [b]%s[/b]! Assim é que se faz!" % [p.display_name(), o.display_name()], 1.0)
+		await s.hud.say("barao", Loc.t("Hohoho! [b]%s[/b] surrupiou um Cristal de [b]%s[/b]! Assim é que se faz!") % [p.display_name(), o.display_name()], 1.0)
 	else:
 		var got := Economy.transfer(o, p, ROB_COINS)
 		if not Game.headless_sim:
 			Audio.sfx("coin_gain")
 			Fx.spawn(s.world, "coin_burst", s.pawns[p.index].global_position + Vector3(0, 1.2, 0))
-		await s.hud.say("barao", "[b]%s[/b] não tinha Cristal... então [b]%s[/b] levou %d moedas dele!" % [o.display_name(), p.display_name(), got], 1.0)
+		await s.hud.say("barao", Loc.t("[b]%s[/b] não tinha Cristal... então [b]%s[/b] levou %d moedas dele!") % [o.display_name(), p.display_name(), got], 1.0)
 	s.hud.refresh()
 	return false
 
@@ -247,19 +247,19 @@ func ai_node_value(p: PlayerState, nid: String) -> float:
 func on_event_space(p: PlayerState) -> void:
 	match Rng.range_i(0, 3):
 		0:
-			await s.hud.say("confete", "Um [b]fantasminha camarada[/b] aparece e entrega 5 moedas a %s. Nem todo mundo aqui é do mal!" % p.display_name(), 1.0)
+			await s.hud.say("confete", Loc.t("Um [b]fantasminha camarada[/b] aparece e entrega 5 moedas a %s. Nem todo mundo aqui é do mal!") % p.display_name(), 1.0)
 			s.give_coins(p, 5)
 		1:
 			if not Game.headless_sim:
 				_strike(s.pawns[p.index].global_position + Vector3(0, 2.5, 0), true)
-			await s.hud.say("confete", "[b]CRÁS![/b] Um relâmpago caiu pertinho de %s, que derrubou 5 moedas!" % p.display_name(), 1.0)
+			await s.hud.say("confete", Loc.t("[b]CRÁS![/b] Um relâmpago caiu pertinho de %s, que derrubou 5 moedas!") % p.display_name(), 1.0)
 			await s.take_coins(p, 5)
 		2:
-			await s.hud.say("confete", "Um [b]corvo mensageiro[/b] traz um pacote para %s!" % p.display_name(), 1.0)
+			await s.hud.say("confete", Loc.t("Um [b]corvo mensageiro[/b] traz um pacote para %s!") % p.display_name(), 1.0)
 			await s._give_random_item(p)
 		3:
 			var amt := mini(4, p.coins)
-			await s.hud.say("barao", "Imposto da Cidadela! %s paga %d moedas ao cofre do banco. Hohoho!" % [p.display_name(), amt], 1.0)
+			await s.hud.say("barao", Loc.t("Imposto da Cidadela! %s paga %d moedas ao cofre do banco. Hohoho!") % [p.display_name(), amt], 1.0)
 			if amt > 0 and not p.shielded:
 				s.bank_pot += amt
 			await s.take_coins(p, amt)

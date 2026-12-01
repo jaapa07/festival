@@ -13,7 +13,7 @@ func setup(session: BoardSession) -> void:
 
 ## Texto da apresentacao da Madame Confete.
 func intro_text() -> String:
-	return "Bem-vindos! Juntem moedas e comprem Cristais de Festival!"
+	return Loc.t("Bem-vindos! Juntem moedas e comprem Cristais de Festival!")
 
 
 ## Chamado no comeco de cada rodada (antes do 1o jogador).
@@ -24,7 +24,7 @@ func on_round_start(_round: int) -> void:
 ## Casa de evento (!). Implementacao padrao: presente da festa.
 func on_event_space(p: PlayerState) -> void:
 	var amount := Rng.range_i(3, 6)
-	await s.hud.say("confete", "Evento surpresa! A festa presenteia [b]%s[/b] com %d moedas!" % [p.display_name(), amount], 1.0)
+	await s.hud.say("confete", Loc.t("Evento surpresa! A festa presenteia [b]%s[/b] com %d moedas!") % [p.display_name(), amount], 1.0)
 	s.give_coins(p, amount)
 
 

@@ -28,6 +28,22 @@ func reload() -> void:
 	var b := _load("res://data/boards.json")
 	boards = b.get("boards", {})
 	board_order = b.get("order", [])
+	# textos dos JSON (em portugues) sao chaves de traducao: localiza no idioma atual.
+	# Game.set_language chama reload() ao trocar de idioma.
+	for dict in [characters, items, minigames, boards]:
+		for id in dict:
+			_localize(dict[id])
+
+
+const TEXT_FIELDS := ["name", "desc", "concept", "controls"]
+
+
+func _localize(entry: Variant) -> void:
+	if not (entry is Dictionary):
+		return
+	for k in TEXT_FIELDS:
+		if entry.has(k) and entry[k] is String:
+			entry[k] = Loc.t(entry[k])
 
 
 func _load(path: String) -> Dictionary:
@@ -40,7 +56,7 @@ func _load(path: String) -> Dictionary:
 
 
 func char_name(id: String) -> String:
-	return str(characters.get(id, {}).get("name", id))
+	return Loc.t(str(characters.get(id, {}).get("name", id)))
 
 
 func char_color(id: String) -> Color:
@@ -52,7 +68,7 @@ func char_dice(id: String) -> Array:
 
 
 func item_name(id: String) -> String:
-	return str(items.get(id, {}).get("name", id))
+	return Loc.t(str(items.get(id, {}).get("name", id)))
 
 
 func item_price(id: String) -> int:
@@ -60,11 +76,22 @@ func item_price(id: String) -> int:
 
 
 func board_name(id: String) -> String:
-	return str(boards.get(id, {}).get("name", id))
+	return Loc.t(str(boards.get(id, {}).get("name", id)))
 
 
+func item_desc(id: String) -> String:
+	return Loc.t(str(items.get(id, {}).get("desc", "")))
+
+
+func board_desc(id: String) -> String:
+	return Loc.t(str(boards.get(id, {}).get("desc", "")))
+
+
+## Dados do minigame com nome/descricao/controles no idioma atual.
 func minigame_info(id: String) -> Dictionary:
-	return minigames.get(id, {})
+	var info: Dictionary = minigames.get(id, {}).duplicate()
+	_localize(info)
+	return info
 
 
 func minigames_of_type(t: String) -> Array:

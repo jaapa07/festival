@@ -18,23 +18,44 @@ func _build() -> void:
 	if vb:
 		vb.get_parent().queue_free()
 	vb = MenuKit.panel(ui, Vector2(80, 30), Vector2(900, 0), UITheme.PURPLE)
-	MenuKit.title(vb, "Opções", 46)
-	var first := _slider("Música", "music_vol")
-	_slider("Efeitos", "sfx_vol")
-	_slider("Vozes", "voice_vol")
-	_slider("Interface", "ui_vol")
-	_toggle("Tela cheia", "fullscreen")
-	_toggle("Reduzir movimento (sem tremidas/câmera lenta)", "reduce_motion")
-	_toggle("Tremer a tela em impactos", "screen_shake")
-	_toggle("Alto contraste na interface", "high_contrast")
-	_toggle("Controles de toque na tela (celular/tablet)", "touch_controls")
-	_cycle("Tamanho da interface", "ui_size", ["auto", "normal", "grande", "enorme"], ["Automático", "Normal", "Grande", "Enorme"])
-	_cycle("Qualidade gráfica", "graphics", ["auto", "baixo", "alto"], ["Automática", "Leve (celular)", "Alta (PC)"])
-	_cycle("Velocidade do texto", "text_speed", [0.6, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Muito rápida"])
-	_cycle("Velocidade da CPU", "ai_speed", [0.7, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Turbo"])
-	MenuKit.button(vb, "Remapear teclado »", _remap_screen, 840)
-	MenuKit.button(vb, "Voltar", func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 840)
-	first.grab_focus.call_deferred()
+	MenuKit.title(vb, Loc.t("Opções"), 46)
+	var first := _slider(Loc.t("Música"), "music_vol")
+	_slider(Loc.t("Efeitos"), "sfx_vol")
+	_slider(Loc.t("Vozes"), "voice_vol")
+	_slider(Loc.t("Interface"), "ui_vol")
+	_toggle(Loc.t("Tela cheia"), "fullscreen")
+	_toggle(Loc.t("Reduzir movimento (sem tremidas/câmera lenta)"), "reduce_motion")
+	_toggle(Loc.t("Tremer a tela em impactos"), "screen_shake")
+	_toggle(Loc.t("Alto contraste na interface"), "high_contrast")
+	_toggle(Loc.t("Controles de toque na tela (celular/tablet)"), "touch_controls")
+	_cycle(Loc.t("Tamanho da interface"), "ui_size", ["auto", "normal", "grande", "enorme"], [Loc.t("Automático"), Loc.t("Normal"), Loc.t("Grande"), Loc.t("Enorme")])
+	_cycle(Loc.t("Qualidade gráfica"), "graphics", ["auto", "baixo", "alto"], [Loc.t("Automática"), Loc.t("Leve (celular)"), Loc.t("Alta (PC)")])
+	_cycle(Loc.t("Velocidade do texto"), "text_speed", [0.6, 1.0, 1.6, 2.5], [Loc.t("Lenta"), Loc.t("Normal"), Loc.t("Rápida"), Loc.t("Muito rápida")])
+	_cycle(Loc.t("Velocidade da CPU"), "ai_speed", [0.7, 1.0, 1.6, 2.5], [Loc.t("Lenta"), Loc.t("Normal"), Loc.t("Rápida"), Loc.t("Turbo")])
+	var lang_btn := _language_button()
+	MenuKit.button(vb, Loc.t("Remapear teclado »"), _remap_screen, 840)
+	MenuKit.button(vb, Loc.t("Voltar"), func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 840)
+	if _focus_language:
+		_focus_language = false
+		lang_btn.grab_focus.call_deferred()
+	else:
+		first.grab_focus.call_deferred()
+
+
+var _focus_language := false
+
+
+## "Idioma / Language": alterna Portugues/English na hora e recarrega a tela.
+func _language_button() -> Button:
+	var b := MenuKit.button(vb, "", func() -> void: pass, 840)
+	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	b.text = "Idioma / Language: %s" % Loc.LANGUAGE_NAMES.get(Loc.current(), "Português")  # i18n: ignore
+	b.pressed.connect(func() -> void:
+		var i := (Loc.LANGUAGES.find(Loc.current()) + 1) % Loc.LANGUAGES.size()
+		Game.set_language(Loc.LANGUAGES[i])
+		_focus_language = true
+		_build())
+	return b
 
 
 func _slider(label: String, key: String) -> Control:
@@ -63,7 +84,7 @@ func _slider(label: String, key: String) -> Control:
 
 func _toggle(label: String, key: String) -> Button:
 	var b := MenuKit.button(vb, "", func() -> void: pass, 840)
-	var upd := func() -> void: b.text = "%s: %s" % [label, "Sim" if Game.settings[key] else "Não"]
+	var upd := func() -> void: b.text = "%s: %s" % [label, Loc.t("Sim") if Game.settings[key] else Loc.t("Não")]
 	upd.call()
 	b.pressed.connect(func() -> void:
 		Game.set_setting(key, not bool(Game.settings[key]))
@@ -97,17 +118,17 @@ func _closest(values: Array, v: Variant) -> int:
 func _remap_screen() -> void:
 	vb.get_parent().queue_free()
 	vb = MenuKit.panel(ui, Vector2(80, 30), Vector2(1200, 0), UITheme.PURPLE)
-	MenuKit.title(vb, "Remapear teclado", 44)
-	vb.add_child(UITheme.label("Escolha uma ação e aperte a nova tecla. Controles de videogame já funcionam automaticamente.", 22))
+	MenuKit.title(vb, Loc.t("Remapear teclado"), 44)
+	vb.add_child(UITheme.label(Loc.t("Escolha uma ação e aperte a nova tecla. Controles de videogame já funcionam automaticamente."), 22))
 	var grid := GridContainer.new()
 	grid.columns = 5
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 6)
 	vb.add_child(grid)
-	var names := {"left": "Esquerda", "right": "Direita", "up": "Cima", "down": "Baixo", "a": "A (confirmar)", "b": "B (voltar)", "x": "X (treinar/item)", "start": "Start (pausa)"}
+	var names := {"left": Loc.t("Esquerda"), "right": Loc.t("Direita"), "up": Loc.t("Cima"), "down": Loc.t("Baixo"), "a": Loc.t("A (confirmar)"), "b": Loc.t("B (voltar)"), "x": Loc.t("X (treinar/item)"), "start": Loc.t("Start (pausa)")}
 	grid.add_child(UITheme.label("", 20))
 	for p in 4:
-		grid.add_child(UITheme.label("Jogador %d" % (p + 1), 24, UITheme.PURPLE, true))
+		grid.add_child(UITheme.label(Loc.t("Jogador %d") % (p + 1), 24, UITheme.PURPLE, true))
 	var first: Button
 	for a in InputRouter.ACTIONS:
 		grid.add_child(UITheme.label(names[a], 22, UITheme.BROWN, true))
@@ -120,17 +141,17 @@ func _remap_screen() -> void:
 			var aa: String = a
 			b.pressed.connect(func() -> void:
 				_waiting_key = [pp, aa, b]
-				b.text = "aperte..."
+				b.text = Loc.t("aperte...")
 				Audio.ui("ui_confirm"))
 			grid.add_child(b)
 			if first == null:
 				first = b
-	MenuKit.button(vb, "Restaurar padrão", func() -> void:
+	MenuKit.button(vb, Loc.t("Restaurar padrão"), func() -> void:
 		InputRouter.custom_keys = [{}, {}, {}, {}]
 		InputRouter.rebuild()
 		Save.save_all()
 		_remap_screen(), 600)
-	MenuKit.button(vb, "Voltar", func() -> void: _build(), 600)
+	MenuKit.button(vb, Loc.t("Voltar"), func() -> void: _build(), 600)
 	first.grab_focus.call_deferred()
 
 

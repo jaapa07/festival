@@ -31,14 +31,14 @@ func _ready() -> void:
 
 func _update_hearts() -> void:
 	if _heart_label:
-		_heart_label.text = "Corações do trio: %d/%d" % [hearts, MAX_HEARTS]
+		_heart_label.text = Loc.t("Corações do trio: %d/%d") % [hearts, MAX_HEARTS]
 
 
 func _opening() -> void:
 	cam_rig.look_at_point(graph.pos(graph.start), true)
 	var b: PlayerState = Game.players[baron_idx]
-	await hud.say("barao", "Hohoho! Hoje [b]%s[/b] me empresta o corpo... e eu vou pegar todos vocês!" % b.display_name())
-	await hud.say("confete", "O trio tem [b]%d corações[/b] em conjunto. Fujam do Barão por %d rodadas para vencer!" % [MAX_HEARTS, Game.rounds])
+	await hud.say("barao", Loc.t("Hohoho! Hoje [b]%s[/b] me empresta o corpo... e eu vou pegar todos vocês!") % b.display_name())
+	await hud.say("confete", Loc.t("O trio tem [b]%d corações[/b] em conjunto. Fujam do Barão por %d rodadas para vencer!") % [MAX_HEARTS, Game.rounds])
 	order = []
 	for p in Game.players:
 		if p.index != baron_idx:
@@ -76,7 +76,7 @@ func _baron_turn() -> void:
 	var b: PlayerState = Game.players[baron_idx]
 	hud.highlight_player(baron_idx)
 	cam_rig.follow(pawns[baron_idx])
-	await hud.banner("Vez do Barão!", Color("#B07CFF"), 0.6)
+	await hud.banner(Loc.t("Vez do Barão!"), Color("#B07CFF"), 0.6)
 	var steps := await roll(b, {"faces": range(1, 11), "count": 1})
 	steps += 3
 	var caught: Array = []
@@ -132,7 +132,7 @@ func _catch(p: PlayerState) -> void:
 		Fx.spawn(world, "lightning", pawns[p.index].global_position + Vector3(0, 2.5, 0))
 		cam_rig.shake(0.3)
 		pawns[p.index].react("sad")
-	await hud.say("barao", "Peguei você, [b]%s[/b]! Hohoho! (corações: %d)" % [p.display_name(), hearts], 0.8)
+	await hud.say("barao", Loc.t("Peguei você, [b]%s[/b]! Hohoho! (corações: %d)") % [p.display_name(), hearts], 0.8)
 	# o fugitivo pego volta para o inicio
 	p.space_id = graph.start
 	pawns[p.index].global_position = graph.pos(graph.start) + Vector3(0, 0.1, 0)
@@ -154,13 +154,13 @@ func minigame_phase() -> void:
 	var pl: Array = res.get("placements", [])
 	if pl.size() == 4 and int(pl[baron_idx]) == 1:
 		hearts -= 1
-		await hud.say("barao", "Vitória do Barão no minigame! O trio perde um coração.", 0.8)
+		await hud.say("barao", Loc.t("Vitória do Barão no minigame! O trio perde um coração."), 0.8)
 	else:
 		if hearts <= 2:
 			hearts += 1
-			await hud.say("confete", "O trio venceu o minigame e recuperou um coração!", 0.8)
+			await hud.say("confete", Loc.t("O trio venceu o minigame e recuperou um coração!"), 0.8)
 		else:
-			await hud.say("confete", "O trio venceu o minigame! O Barão fica atordoado e perde o próximo bônus de passos.", 0.8)
+			await hud.say("confete", Loc.t("O trio venceu o minigame! O Barão fica atordoado e perde o próximo bônus de passos."), 0.8)
 	_update_hearts()
 	await apply_minigame_result("1v3", res, teams)
 
@@ -197,9 +197,9 @@ func _finale() -> void:
 	set_state("PODIUM")
 	var baron_won := hearts <= 0
 	if baron_won:
-		await hud.say("barao", "Os corações acabaram! O Barão Breu vence! Hohoho!")
+		await hud.say("barao", Loc.t("Os corações acabaram! O Barão Breu vence! Hohoho!"))
 	else:
-		await hud.say("confete", "O trio sobreviveu ao Barão! Vitória dos fugitivos!")
+		await hud.say("confete", Loc.t("O trio sobreviveu ao Barão! Vitória dos fugitivos!"))
 	var places: Array = []
 	for p in Game.players:
 		var on_baron_side := p.index == baron_idx

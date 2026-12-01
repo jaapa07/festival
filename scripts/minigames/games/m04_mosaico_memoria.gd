@@ -97,7 +97,7 @@ func _setup_scene() -> void:
 	ai_hold = [0.0, 0.0, 0.0, 0.0]
 	ai_dir = [-1, -1, -1, -1]
 	scores = [0.0, 0.0, 0.0, 0.0]
-	panel_label.text = "Memorize!"
+	panel_label.text = Loc.t("Memorize!")
 
 
 func _own_mats(n: Node) -> Array:
@@ -178,7 +178,7 @@ func _play_process(delta: float) -> void:
 			for i in participants:
 				_read_input(int(i))
 			var left := input_deadline - st_t
-			panel_label.text = "Sua vez!  %d" % int(ceil(maxf(0.0, left)))
+			panel_label.text = Loc.t("Sua vez!  %d") % int(ceil(maxf(0.0, left)))
 			var all_done := true
 			for i in participants:
 				if not out_round[int(i)] and not finished_round[int(i)]:
@@ -187,7 +187,7 @@ func _play_process(delta: float) -> void:
 				for i in participants:
 					var idx := int(i)
 					if not out_round[idx] and not finished_round[idx]:
-						_miss(idx, "Tempo!")
+						_miss(idx, Loc.t("Tempo!"))
 				all_done = true
 			if all_done:
 				_end_round()
@@ -196,7 +196,7 @@ func _play_process(delta: float) -> void:
 				round_i += 1
 				if round_i >= ROUND_LENS.size():
 					state = "done"
-					panel_label.text = "Fim!"
+					panel_label.text = Loc.t("Fim!")
 					end_game()
 					if practice:
 						round_i = 0
@@ -211,7 +211,7 @@ func _start_round() -> void:
 	state = "show"
 	st_t = -0.4
 	show_k = 0
-	panel_label.text = "Rodada %d/%d  Observe!" % [round_i + 1, ROUND_LENS.size()]
+	panel_label.text = Loc.t("Rodada %d/%d  Observe!") % [round_i + 1, ROUND_LENS.size()]
 	for i in participants:
 		var idx := int(i)
 		progress[idx] = 0
@@ -246,7 +246,7 @@ func _end_round() -> void:
 	for i in participants:
 		if finished_round[int(i)]:
 			perfect += 1
-	panel_label.text = "%d acertaram tudo!" % perfect if perfect != 1 else "1 acertou tudo!"
+	panel_label.text = Loc.t("%d acertaram tudo!") % perfect if perfect != 1 else Loc.t("1 acertou tudo!")
 	Audio.sfx("fanfare_short" if perfect > 0 else "coin_lose", 1.0, -4.0)
 
 
@@ -287,13 +287,13 @@ func _choose(i: int, s: int) -> void:
 			finished_round[i] = true
 			if not practice:
 				scores[i] += 2.0
-			(player_labels[i] as Label3D).text = "Perfeito!"
+			(player_labels[i] as Label3D).text = Loc.t("Perfeito!")
 			av.model.play("celebrate")
 			Audio.sfx("correct", 1.0, -2.0)
 			Fx.spawn(arena, "sparkle", av.global_position + Vector3(0, 1.3, 0), 0.35)
 	else:
 		_flash(pad_mats[i][s], pad, Color("#FF2030"), 1.2, 0.3)
-		_miss(i, "Errou!")
+		_miss(i, Loc.t("Errou!"))
 
 
 func _miss(i: int, txt: String) -> void:
@@ -306,7 +306,7 @@ func _miss(i: int, txt: String) -> void:
 
 
 func score_text(i: int) -> String:
-	var s := "%d pts" % int(scores[i])
+	var s := Loc.t("%d pts") % int(scores[i])
 	if state == "input" or state == "between":
 		if finished_round[i]:
 			s += "  ok!"

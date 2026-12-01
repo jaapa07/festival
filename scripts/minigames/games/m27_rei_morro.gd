@@ -447,4 +447,4 @@ func _compute_placements() -> Array:
 func score_text(i: int) -> String:
 	var t := int(teams[i])
 	var mark := "  (REI!)" if holder == t else ""
-	return "Coroa %.1f s%s" % [float(team_time[t]), mark]
+	return Loc.t("Coroa %.1f s%s") % [float(team_time[t]), mark]

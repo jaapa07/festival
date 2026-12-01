@@ -12,13 +12,13 @@ func setup(session: BoardSession) -> void:
 
 
 func intro_text() -> String:
-	return "Aqui as [b]pontes levadiças[/b] sobem e descem a cada 2 rodadas: quando a do norte abre, a do sul fecha! E nas [b]docas[/b], o dirigível leva você para o outro lado por %d moedas." % RIDE_PRICE
+	return Loc.t("Aqui as [b]pontes levadiças[/b] sobem e descem a cada 2 rodadas: quando a do norte abre, a do sul fecha! E nas [b]docas[/b], o dirigível leva você para o outro lado por %d moedas.") % RIDE_PRICE
 
 
 func on_round_start(r: int) -> void:
 	if r > 1 and r % 2 == 0:
 		# aviso uma rodada antes da troca
-		await s.hud.say("confete", "Atenção! No fim da próxima rodada as pontes levadiças vão trocar de posição!", 1.0)
+		await s.hud.say("confete", Loc.t("Atenção! No fim da próxima rodada as pontes levadiças vão trocar de posição!"), 1.0)
 	if r > 1 and r % 2 == 1:
 		flags["bridge_n"] = not bool(flags["bridge_n"])
 		await _announce_switch()
@@ -33,7 +33,7 @@ func _announce_switch() -> void:
 	await s.wait(0.4)
 	refresh_visuals(false)
 	await s.wait(1.2)
-	await s.hud.say("confete", "A ponte do [b]%s[/b] abriu passagem e a do [b]%s[/b] subiu!" % ["norte" if flags["bridge_n"] else "sul", "sul" if flags["bridge_n"] else "norte"], 0.8)
+	await s.hud.say("confete", Loc.t("A ponte do [b]%s[/b] abriu passagem e a do [b]%s[/b] subiu!") % [Loc.t("norte") if flags["bridge_n"] else Loc.t("sul"), Loc.t("sul") if flags["bridge_n"] else Loc.t("norte")], 0.8)
 
 
 func refresh_visuals(instant: bool = false) -> void:
@@ -74,7 +74,7 @@ func on_pass(p: PlayerState, nid: String) -> bool:
 	if p.is_ai:
 		var d_here: Dictionary = s.graph.distances_to(s.crystal_spot, s.flags_for(p))
 		want_ai = float(d_here.get(other, 99)) + 2 < float(d_here.get(nid, 99)) and p.coins >= RIDE_PRICE + (s.crystal_price() if p.ai_level >= 1 else 0)
-	var c: int = await s.hud.choose(p.index, "Embarcar no dirigível por %d moedas?" % RIDE_PRICE, ["Sim, voar!", "Não, seguir a pé"], 0 if want_ai else 1)
+	var c: int = await s.hud.choose(p.index, Loc.t("Embarcar no dirigível por %d moedas?") % RIDE_PRICE, [Loc.t("Sim, voar!"), Loc.t("Não, seguir a pé")], 0 if want_ai else 1)
 	if c != 0:
 		return false
 	Economy.spend(p, RIDE_PRICE)

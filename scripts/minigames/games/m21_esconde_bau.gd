@@ -150,7 +150,7 @@ func _make_marker(idx: int) -> Node3D:
 	cone.material_override = Toon.flat(col, 0.4)
 	n.add_child(cone)
 	var l := Label3D.new()
-	l.text = ("J%d" % (idx + 1)) if not is_ai(idx) else "CPU"
+	l.text = (Loc.t("J%d") % (idx + 1)) if not is_ai(idx) else "CPU"
 	l.font = load("res://assets/ui/fonts/baloo-2-latin-800-normal.woff2")
 	l.font_size = 56
 	l.outline_size = 14
@@ -205,13 +205,13 @@ func _start_round() -> void:
 	blindfold.visible = true
 	hunter_marker.visible = false
 	hunter_sel = 2
-	sign_label.text = "OLHOS FECHADOS!"
+	sign_label.text = Loc.t("OLHOS FECHADOS!")
 	sign_label.modulate = Color("#C9A8FF")
 
 
 func _on_play_start() -> void:
 	if stage == HIDE and stage_t < 0.1:
-		hud.big_text("Escondam-se!", Color("#FFE94A"), 0.9)
+		hud.big_text(Loc.t("Escondam-se!"), Color("#FFE94A"), 0.9)
 
 
 func _play_process(delta: float) -> void:
@@ -248,7 +248,7 @@ func _play_process(delta: float) -> void:
 # ------------------------------------------------------------------ fase esconder
 func _process_hide(_delta: float) -> void:
 	var left := maxf(0.0, HIDE_T - stage_t)
-	sign_label.text = "OLHOS FECHADOS!  %d" % int(ceil(left))
+	sign_label.text = Loc.t("OLHOS FECHADOS!  %d") % int(ceil(left))
 	for idx in trio:
 		if bool(confirmed[idx]):
 			continue
@@ -332,11 +332,11 @@ func _blink() -> void:
 	hunter_marker.visible = true
 	hunter_marker.position = _chest_pos(hunter_sel) + Vector3(0, 2.4, 0)
 	_update_sign()
-	hud.big_text("Procure!", Color("#FF6BB5"), 0.7)
+	hud.big_text(Loc.t("Procure!"), Color("#FF6BB5"), 0.7)
 
 
 func _update_sign() -> void:
-	sign_label.text = "Tentativas: %d" % tries_left
+	sign_label.text = Loc.t("Tentativas: %d") % tries_left
 	sign_label.modulate = Color("#FFE94A")
 
 
@@ -416,12 +416,12 @@ func _do_open(k: int) -> void:
 		Audio.sfx("boing")
 		Audio.sfx("cheer", 1.0, -6.0)
 		Fx.spawn(arena, "confetti", cp + Vector3(0, 1.2, 0), 0.6)
-		hud.big_text("ACHOU!", Color("#FF4A5A"), 0.7)
+		hud.big_text(Loc.t("ACHOU!"), Color("#FF4A5A"), 0.7)
 	else:
 		Fx.spawn(arena, "smoke", cp + Vector3(0, 0.9, 0), 0.6)
 		Audio.sfx("wrong")
 		h.model.play_once("sad", "idle")
-		hud.big_text("Vazio!", Color("#9DF3FF"), 0.6)
+		hud.big_text(Loc.t("Vazio!"), Color("#9DF3FF"), 0.6)
 	await get_tree().create_timer(1.2).timeout
 	if not is_instance_valid(h):
 		return
@@ -479,7 +479,7 @@ func _reveal() -> void:
 			_pop_out(occ, k, true)
 			Fx.spawn(arena, "firework", _chest_pos(k) + Vector3(0, 1.5, 0), 0.6)
 	var hunter_won := _hunter_won()
-	sign_label.text = "Caçador venceu!" if hunter_won else "O trio escapou!"
+	sign_label.text = Loc.t("Caçador venceu!") if hunter_won else Loc.t("O trio escapou!")
 	if any:
 		Audio.sfx("fanfare_short")
 	await get_tree().create_timer(2.2).timeout
@@ -578,10 +578,10 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if is_solo(i):
-		return "Achou %d · %d tent." % [caught.size(), tries_left]
+		return Loc.t("Achou %d · %d tent.") % [caught.size(), tries_left]
 	match stage:
 		HIDE:
-			return "Pronto!" if bool(confirmed.get(i, false)) else "Escolhendo..."
+			return Loc.t("Pronto!") if bool(confirmed.get(i, false)) else Loc.t("Escolhendo...")
 		BLINK, SEEK, OPENING:
-			return "Achado!" if i in caught else "Escondido"
-	return "Achado!" if i in caught else "Salvo!"
+			return Loc.t("Achado!") if i in caught else Loc.t("Escondido")
+	return Loc.t("Achado!") if i in caught else Loc.t("Salvo!")

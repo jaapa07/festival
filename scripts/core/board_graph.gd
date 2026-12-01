@@ -156,7 +156,7 @@ func _walk(cur: String, steps: int, flags: Dictionary, out: Array, depth: int) -
 func validate(flags: Dictionary = {}, check_unreachable: bool = false) -> Array[String]:
 	var errors: Array[String] = []
 	if not nodes.has(start):
-		errors.append("start invalido")
+		errors.append("start invalido")  # i18n: ignore (validacao interna)
 		return errors
 	var seen := {start: true}
 	var stack: Array = [start]
@@ -165,25 +165,25 @@ func validate(flags: Dictionary = {}, check_unreachable: bool = false) -> Array[
 		var ex := exits(c, flags)
 		for nx in ex:
 			if not nodes.has(nx):
-				errors.append("aresta %s -> %s inexistente" % [c, nx])
+				errors.append("aresta %s -> %s inexistente" % [c, nx])  # i18n: ignore (validacao interna)
 				continue
 			if not seen.has(nx):
 				seen[nx] = true
 				stack.append(nx)
 	for k in nodes:
 		if check_unreachable and not seen.has(k) and not has_tag(k, "offloop"):
-			errors.append("no %s inalcancavel (flags %s)" % [k, flags])
+			errors.append("no %s inalcancavel (flags %s)" % [k, flags])  # i18n: ignore (validacao interna)
 	for cs in crystal_spots:
 		var d := distances_to(str(cs), flags)
 		for k in nodes:
 			# qualquer no (mesmo de atalho fechado, onde um jogador pode ter ficado) precisa chegar ao cristal
 			if not d.has(k) and not exits(k, flags).is_empty():
-				errors.append("de %s nao chega ao cristal %s (flags %s)" % [k, cs, flags])
+				errors.append("de %s nao chega ao cristal %s (flags %s)" % [k, cs, flags])  # i18n: ignore (validacao interna)
 				break
 	# becos sem saida em qualquer no
 	for k in nodes:
 		if exits(k, flags).is_empty():
-			errors.append("beco sem saida em %s" % k)
+			errors.append("beco sem saida em %s" % k)  # i18n: ignore (validacao interna)
 	return errors
 
 

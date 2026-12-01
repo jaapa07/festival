@@ -160,23 +160,23 @@ func _pull(i: int) -> void:
 	var col := Color.WHITE
 	if int(pressed_beat[i]) == near_beat:
 		power = -0.25
-		txt = "Tropeço!"
+		txt = Loc.t("Tropeço!")
 		col = Color("#FF8A5B")
 		av.model.play_once("hit", "idle")
 		Audio.sfx("bonk", 1.2, -6.0)
 	elif dt <= PERFECT_W:
 		power = 1.0
-		txt = "Perfeito!"
+		txt = Loc.t("Perfeito!")
 		col = Color("#FFE94A")
 		Audio.sfx("rope", 1.05)
 	elif dt <= GOOD_W:
 		power = 0.6
-		txt = "Bom"
+		txt = Loc.t("Bom")
 		col = Color("#B6F28A")
 		Audio.sfx("rope", 0.95, -3.0)
 	else:
 		power = 0.15
-		txt = "Fora"
+		txt = Loc.t("Fora")
 		col = Color("#C9D6EA")
 		Audio.sfx("swoosh", 0.8, -8.0)
 	pressed_beat[i] = near_beat
@@ -187,7 +187,7 @@ func _pull(i: int) -> void:
 		beat_grade[t][near_beat] = lst
 		if lst.size() >= 2:
 			power += 0.5
-			Kit.popup(arena, "SINCRONIA!", Vector3(_side(t) * 6.2, 2.9, 0), team_color(t).lightened(0.3), 72)
+			Kit.popup(arena, Loc.t("SINCRONIA!"), Vector3(_side(t) * 6.2, 2.9, 0), team_color(t).lightened(0.3), 72)
 			Audio.sfx("magic", 1.2, -4.0)
 			Fx.spawn(arena, "sparkle", rope.global_position + Vector3(_side(t) * 5.5, 0, 0))
 	scores[i] = float(scores[i]) + maxf(0.0, power)
@@ -275,4 +275,4 @@ func _compute_placements() -> Array:
 func score_text(i: int) -> String:
 	var t := clampi(int(teams[i]), 0, 1)
 	var share := clampf(0.5 + offset / LOSE_AT * 0.5 * _side(t), 0.0, 1.0)
-	return "Equipe %d%%" % int(round(share * 100.0))
+	return Loc.t("Equipe %d%%") % int(round(share * 100.0))

@@ -288,5 +288,5 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if stun[i] > 0.0:
-		return "%d  (ardeu!)" % int(scores[i])
+		return Loc.t("%d  (ardeu!)") % int(scores[i])
 	return "%d" % int(scores[i])

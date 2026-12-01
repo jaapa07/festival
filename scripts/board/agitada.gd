@@ -165,14 +165,14 @@ func on_opening() -> void:
 	_rebuild_visuals()
 	s.hud.refresh()
 	Audio.sfx("fanfare_short")
-	await s.hud.banner("FESTA AGITADA!", PINK, 1.0)
-	await s.hud.say("confete", "E hoje a festa é [b]Agitada[/b]! Cada um tem [b]10 de Ânimo[/b] — os coraçõezinhos no seu painel.")
-	await s.hud.say("confete", "Bexigas d'Água, Tortas Surpresa e Tambores tiram Ânimo, e cada ponto perdido derruba [b]1 moeda no chão[/b]. Quem passar por uma pilha de moedas leva tudo!")
-	await s.hud.say("confete", "Ânimo zerou? A pessoa [b]desmaia de tanto rir[/b], derruba metade das moedas e volta ao início, novinha em folha. O Lanche Energético recupera Ânimo!")
+	await s.hud.banner(Loc.t("FESTA AGITADA!"), PINK, 1.0)
+	await s.hud.say("confete", Loc.t("E hoje a festa é [b]Agitada[/b]! Cada um tem [b]10 de Ânimo[/b] — os coraçõezinhos no seu painel."))
+	await s.hud.say("confete", Loc.t("Bexigas d'Água, Tortas Surpresa e Tambores tiram Ânimo, e cada ponto perdido derruba [b]1 moeda no chão[/b]. Quem passar por uma pilha de moedas leva tudo!"))
+	await s.hud.say("confete", Loc.t("Ânimo zerou? A pessoa [b]desmaia de tanto rir[/b], derruba metade das moedas e volta ao início, novinha em folha. O Lanche Energético recupera Ânimo!"))
 	if not Game.headless_sim and chest_spot != "":
 		s.cam_rig.look_at_point(s.graph.pos(chest_spot))
-	await s.hud.say("confete", "Tem mais: [b]4 barracas[/b] à venda por %d moedas (quem parar em barraca alheia paga %d ao dono), [b]casas de perigo[/b] a cada 3 rodadas e o [b]Baú Lendário[/b] com itens raros de graça!" % [STALL_PRICE, STALL_RENT])
-	await s.hud.say("confete", "E atenção: quem for melhor no minigame [b]joga primeiro[/b] na rodada seguinte!")
+	await s.hud.say("confete", Loc.t("Tem mais: [b]4 barracas[/b] à venda por %d moedas (quem parar em barraca alheia paga %d ao dono), [b]casas de perigo[/b] a cada 3 rodadas e o [b]Baú Lendário[/b] com itens raros de graça!") % [STALL_PRICE, STALL_RENT])
+	await s.hud.say("confete", Loc.t("E atenção: quem for melhor no minigame [b]joga primeiro[/b] na rodada seguinte!"))
 	if not Game.headless_sim:
 		s.cam_rig.look_at_point(s.graph.pos(s.graph.start))
 
@@ -214,8 +214,8 @@ func on_round_start(r: int) -> void:
 		if not Game.headless_sim:
 			Fx.spawn(self, "lightning", s.graph.pos(str(danger[0])) + Vector3(0, 2.5, 0))
 			s.cam_rig.look_at_point(s.graph.pos(str(danger[0])))
-		await s.hud.banner("CASAS DE PERIGO!", Color("#FF4A5A"), 0.9)
-		await s.hud.say("confete", "As casas com [b]raio[/b] estão em perigo nesta rodada! Quem parar nelas perde %d de Ânimo." % DANGER_LOSS, 1.2)
+		await s.hud.banner(Loc.t("CASAS DE PERIGO!"), Color("#FF4A5A"), 0.9)
+		await s.hud.say("confete", Loc.t("As casas com [b]raio[/b] estão em perigo nesta rodada! Quem parar nelas perde %d de Ânimo.") % DANGER_LOSS, 1.2)
 	if phase == DANGER_EVERY - 1 and r < Game.rounds:
 		var reds: Array = s.graph.of_type("red")
 		danger_next = Rng.shuffle(reds).slice(0, mini(DANGER_COUNT, reds.size()))
@@ -224,7 +224,7 @@ func on_round_start(r: int) -> void:
 			if not Game.headless_sim:
 				s.cam_rig.look_at_point(s.graph.pos(str(danger_next[0])))
 			Audio.sfx("wind")
-			await s.hud.say("confete", "Psiu! Estou sentindo uma ventania... Na [b]próxima rodada[/b] as casas vermelhas piscando vão ficar [b]em perigo[/b]!", 1.2)
+			await s.hud.say("confete", Loc.t("Psiu! Estou sentindo uma ventania... Na [b]próxima rodada[/b] as casas vermelhas piscando vão ficar [b]em perigo[/b]!"), 1.2)
 
 
 ## Fim da rodada: reordena os turnos pela colocacao do minigame.
@@ -241,10 +241,10 @@ func reorder_after_minigame(placements: Array) -> void:
 		names.append(Game.players[int(i)].display_name())
 	if not order_explained:
 		order_explained = true
-		await s.hud.say("confete", "Festa Agitada: quem foi melhor no minigame joga primeiro! Empates mantêm a ordem anterior.", 1.0)
+		await s.hud.say("confete", Loc.t("Festa Agitada: quem foi melhor no minigame joga primeiro! Empates mantêm a ordem anterior."), 1.0)
 	Audio.sfx("drumroll")
-	await s.hud.banner("Nova ordem!", Color("#FFE94A"), 0.6)
-	await s.hud.say("confete", "Ordem da próxima rodada: [b]%s[/b]." % ", ".join(names), 0.9)
+	await s.hud.banner(Loc.t("Nova ordem!"), Color("#FFE94A"), 0.6)
+	await s.hud.say("confete", Loc.t("Ordem da próxima rodada: [b]%s[/b].") % ", ".join(names), 0.9)
 
 
 # ================================================================ Animo
@@ -266,7 +266,7 @@ func hurt(p: PlayerState, amount: int) -> int:
 		Audio.sfx("bonk")
 		Audio.voice(p.character_id, "frustracao")
 		Fx.spawn(self, "hearts", pw.global_position + Vector3(0, 1.6, 0), 0.8)
-		s.hud.float_text(pw.global_position + Vector3(0, 2.2, 0), "-%d Ânimo" % lost, PINK, s.cam_rig.cam)
+		s.hud.float_text(pw.global_position + Vector3(0, 2.2, 0), Loc.t("-%d Ânimo") % lost, PINK, s.cam_rig.cam)
 		if drop > 0:
 			s.hud.float_text(pw.global_position + Vector3(0.6, 1.6, 0), "-%d" % drop, Color("#FF4A5A"), s.cam_rig.cam)
 			Fx.spawn(self, "coin_drain", pw.global_position + Vector3(0, 1.0, 0))
@@ -284,7 +284,7 @@ func heal(p: PlayerState, amount: int) -> int:
 		Fx.spawn(self, "hearts", pw.global_position + Vector3(0, 1.2, 0), 1.3)
 		Fx.spawn(self, "sparkle", pw.global_position + Vector3(0, 1.2, 0))
 		Audio.sfx("collect")
-		s.hud.float_text(pw.global_position + Vector3(0, 2.2, 0), "+%d Ânimo" % real, Color("#2DBE6C"), s.cam_rig.cam)
+		s.hud.float_text(pw.global_position + Vector3(0, 2.2, 0), Loc.t("+%d Ânimo") % real, Color("#2DBE6C"), s.cam_rig.cam)
 		pw.react("happy")
 	s.hud.refresh()
 	return real
@@ -305,7 +305,7 @@ func faint(p: PlayerState) -> void:
 		_dizzy_stars(pw)
 		Audio.sfx("slide")
 		Fx.spawn(self, "coin_burst", pw.global_position + Vector3(0, 0.8, 0))
-	await s.hud.say("confete", "Ih! [b]%s[/b] riu tanto que [b]desmaiou[/b]! Derrubou %d moedas e volta ao início para recuperar o fôlego." % [p.display_name(), half], 1.2)
+	await s.hud.say("confete", Loc.t("Ih! [b]%s[/b] riu tanto que [b]desmaiou[/b]! Derrubou %d moedas e volta ao início para recuperar o fôlego.") % [p.display_name(), half], 1.2)
 	await s.wait(0.6)
 	p.prev_space_id = ""
 	p.space_id = s.graph.start
@@ -361,7 +361,7 @@ func on_step(p: PlayerState, nid: String) -> void:
 	s.give_coins(p, amount)
 	if not Game.headless_sim:
 		Fx.spawn(self, "sparkle", s.graph.pos(nid) + Vector3(0, 0.6, 0))
-		await s.hud.say("confete", "[b]%s[/b] catou uma pilha de %d moedas do chão!" % [p.display_name(), amount], 0.5)
+		await s.hud.say("confete", Loc.t("[b]%s[/b] catou uma pilha de %d moedas do chão!") % [p.display_name(), amount], 0.5)
 
 
 # ================================================================ casas
@@ -377,7 +377,7 @@ func before_land(p: PlayerState) -> bool:
 		if not Game.headless_sim:
 			Fx.spawn(self, "lightning", s.graph.pos(nid) + Vector3(0, 2.5, 0))
 			s.cam_rig.shake(0.2)
-		await s.hud.say("confete", "Casa em [b]perigo[/b]! Um raio de confete chamuscado assusta [b]%s[/b]!" % p.display_name(), 0.6)
+		await s.hud.say("confete", Loc.t("Casa em [b]perigo[/b]! Um raio de confete chamuscado assusta [b]%s[/b]!") % p.display_name(), 0.6)
 		await hurt(p, DANGER_LOSS)
 		if p.space_id != nid:
 			p.last_space_type = "red"
@@ -398,12 +398,12 @@ func _stall(p: PlayerState, nid: String) -> void:
 	var owner := int(stalls[nid])
 	if owner < 0:
 		if p.coins < STALL_PRICE:
-			await s.hud.say("confete", "Uma barraca à venda por %d moedas... [b]%s[/b] ainda não tem o suficiente." % [STALL_PRICE, p.display_name()], 0.5)
+			await s.hud.say("confete", Loc.t("Uma barraca à venda por %d moedas... [b]%s[/b] ainda não tem o suficiente.") % [STALL_PRICE, p.display_name()], 0.5)
 			return
 		var ai := 0 if (p.is_ai and BoardAI.want_stall(s, p)) else 1
 		Audio.sfx("shop_bell")
-		var c := await s.hud.choose(p.index, "Comprar esta barraca por %d moedas?" % STALL_PRICE, ["Sim, quero!", "Não, obrigado"], ai, false, [],
-			["Quem parar aqui depois paga %d moedas para você." % STALL_RENT, "Guarde as moedas para outra coisa."])
+		var c := await s.hud.choose(p.index, Loc.t("Comprar esta barraca por %d moedas?") % STALL_PRICE, [Loc.t("Sim, quero!"), Loc.t("Não, obrigado")], ai, false, [],
+			[Loc.t("Quem parar aqui depois paga %d moedas para você.") % STALL_RENT, Loc.t("Guarde as moedas para outra coisa.")])
 		if c == 0 and Economy.spend(p, STALL_PRICE):
 			stalls[nid] = p.index
 			_rebuild_stall(nid)
@@ -412,7 +412,7 @@ func _stall(p: PlayerState, nid: String) -> void:
 				Fx.spawn(self, "confetti", s.graph.pos(nid) + Vector3(0, 1.0, 0), 0.6)
 				s.pawns[p.index].react("happy")
 			s.hud.refresh()
-			await s.hud.say("confete", "A barraca agora é de [b]%s[/b]! A bandeirinha já está tremulando." % p.display_name(), 0.6)
+			await s.hud.say("confete", Loc.t("A barraca agora é de [b]%s[/b]! A bandeirinha já está tremulando.") % p.display_name(), 0.6)
 	elif owner != p.index and owner < Game.players.size():
 		var o: PlayerState = Game.players[owner]
 		var real := Economy.transfer(p, o, STALL_RENT)
@@ -422,7 +422,7 @@ func _stall(p: PlayerState, nid: String) -> void:
 				s.hud.float_text(s.pawns[p.index].global_position + Vector3(0, 2.0, 0), "-%d" % real, Color("#FF4A5A"), s.cam_rig.cam)
 				s.hud.float_text(s.pawns[o.index].global_position + Vector3(0, 2.0, 0), "+%d" % real, GOLD, s.cam_rig.cam)
 			s.hud.refresh()
-			await s.hud.say("confete", "Barraca de [b]%s[/b]! [b]%s[/b] compra um docinho por %d moedas." % [o.display_name(), p.display_name(), real], 0.6)
+			await s.hud.say("confete", Loc.t("Barraca de [b]%s[/b]! [b]%s[/b] compra um docinho por %d moedas.") % [o.display_name(), p.display_name(), real], 0.6)
 
 
 func _open_chest(p: PlayerState) -> void:
@@ -431,9 +431,9 @@ func _open_chest(p: PlayerState) -> void:
 	if not Game.headless_sim:
 		Fx.spawn(self, "crystal_reveal", s.graph.pos(nid) + Vector3(0, 1.0, 0))
 		s.pawns[p.index].model.play_once("surprised", "idle")
-	await s.hud.say("confete", "O [b]Baú Lendário[/b]! Um item raro de presente para [b]%s[/b]!" % p.display_name(), 0.6)
+	await s.hud.say("confete", Loc.t("O [b]Baú Lendário[/b]! Um item raro de presente para [b]%s[/b]!") % p.display_name(), 0.6)
 	if p.items.size() >= Economy.MAX_ITEMS:
-		await s.hud.say("confete", "Mochila cheia! O baú solta 5 moedas no lugar.", 0.5)
+		await s.hud.say("confete", Loc.t("Mochila cheia! O baú solta 5 moedas no lugar."), 0.5)
 		s.give_coins(p, 5)
 	else:
 		var offer: Array = Rng.shuffle(CHEST_ITEMS.duplicate()).slice(0, 2)
@@ -441,33 +441,33 @@ func _open_chest(p: PlayerState) -> void:
 		var descs: Array = []
 		for it in offer:
 			names.append(Data.item_name(it))
-			descs.append(str(Data.items[it].get("desc", "")))
+			descs.append(Data.item_desc(it))
 		var ai := BoardAI.chest_pick(s, p, offer) if p.is_ai else 0
-		var c := await s.hud.choose(p.index, "Baú Lendário: escolha um item!", names, ai, false, [], descs)
+		var c := await s.hud.choose(p.index, Loc.t("Baú Lendário: escolha um item!"), names, ai, false, [], descs)
 		var it: String = offer[clampi(c, 0, offer.size() - 1)]
 		Economy.add_item(p, it)
 		Audio.sfx("item_get")
 		if not Game.headless_sim:
 			s.pawns[p.index].react("happy")
-		await s.hud.say("confete", "[b]%s[/b] pegou: %s!" % [p.display_name(), Data.item_name(it)], 0.6)
+		await s.hud.say("confete", Loc.t("[b]%s[/b] pegou: %s!") % [p.display_name(), Data.item_name(it)], 0.6)
 	_place_chest(nid)
 	_rebuild_chest()
 	if not Game.headless_sim and chest_spot != "":
 		Audio.sfx("magic")
 		Fx.spawn(self, "crystal_reveal", s.graph.pos(chest_spot) + Vector3(0, 1.0, 0))
-		await s.hud.say("confete", "O baú sumiu num estalo... e reapareceu em outro canto do tabuleiro!", 0.6)
+		await s.hud.say("confete", Loc.t("O baú sumiu num estalo... e reapareceu em outro canto do tabuleiro!"), 0.6)
 
 
 func _trigger_trap(p: PlayerState, nid: String) -> void:
 	var owner := int(traps[nid])
 	traps.erase(nid)
 	_rebuild_trap(nid)
-	var owner_name: String = Game.players[owner].display_name() if owner >= 0 and owner < Game.players.size() else "alguém"
+	var owner_name: String = Game.players[owner].display_name() if owner >= 0 and owner < Game.players.size() else Loc.t("alguém")
 	if p.shielded:
 		await s.take_coins(p, 0)
 		return
 	Audio.sfx("boing")
-	await s.hud.say("confete", "BOING! A [b]Armadilha de Mola[/b] de %s arremessa [b]%s[/b] %d casas para trás!" % [owner_name, p.display_name(), TRAP_BACK], 0.6)
+	await s.hud.say("confete", Loc.t("BOING! A [b]Armadilha de Mola[/b] de %s arremessa [b]%s[/b] %d casas para trás!") % [owner_name, p.display_name(), TRAP_BACK], 0.6)
 	var dest := walk_back(nid, TRAP_BACK)
 	if not Game.headless_sim:
 		var pw: Pawn = s.pawns[p.index]
@@ -502,10 +502,10 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 			var r := int(ITEM_RANGE[item])
 			var cands := rivals_in_range(p, r)
 			if cands.is_empty():
-				await s.hud.say("confete", "Nenhum rival ao alcance (até %d casa%s)!" % [r, "" if r == 1 else "s"], 0.6)
+				await s.hud.say("confete", Loc.t("Nenhum rival ao alcance (até %d casa%s)!") % [r, "" if r == 1 else "s"], 0.6)
 				return {}
 			var ai := BoardAI.mischief_target(s, p, item) if p.is_ai else -1
-			var idx := await _pick_from(p, "%s em quem?" % Data.item_name(item), cands, ai)
+			var idx := await _pick_from(p, Loc.t("%s em quem?") % Data.item_name(item), cands, ai)
 			if idx < 0:
 				return {}
 			_consume(p, item)
@@ -515,7 +515,7 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 		"tambor":
 			var cands2 := rivals_in_range(p, int(ITEM_RANGE["tambor"]))
 			if cands2.is_empty():
-				await s.hud.say("confete", "Ninguém perto o bastante para ouvir o tambor!", 0.6)
+				await s.hud.say("confete", Loc.t("Ninguém perto o bastante para ouvir o tambor!"), 0.6)
 				return {}
 			_consume(p, item)
 			await _drum(p)
@@ -524,18 +524,18 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 				var res := await hurt(o2, int(ITEM_DAMAGE["tambor"]))
 				if res >= 0:
 					o2.dice_penalty = DRUM_DICE
-			await s.hud.say("confete", "TUM-TUM-TUM! Os vizinhos ficaram zonzos: -%d no próximo dado!" % DRUM_DICE, 0.6)
+			await s.hud.say("confete", Loc.t("TUM-TUM-TUM! Os vizinhos ficaram zonzos: -%d no próximo dado!") % DRUM_DICE, 0.6)
 		"lanche":
 			if p.animo >= Economy.MAX_ANIMO:
-				await s.hud.say("confete", "O Ânimo de [b]%s[/b] já está cheio! Guarde o lanche." % p.display_name(), 0.6)
+				await s.hud.say("confete", Loc.t("O Ânimo de [b]%s[/b] já está cheio! Guarde o lanche.") % p.display_name(), 0.6)
 				return {}
 			_consume(p, item)
 			_show_model(p, item)
 			heal(p, SNACK_GAIN)
-			await s.hud.say("confete", "Nham! [b]%s[/b] recupera o Ânimo com um Lanche Energético." % p.display_name(), 0.5)
+			await s.hud.say("confete", Loc.t("Nham! [b]%s[/b] recupera o Ânimo com um Lanche Energético.") % p.display_name(), 0.5)
 		"mola":
 			if not can_trap(p):
-				await s.hud.say("confete", "Não dá para armar a mola aqui!", 0.6)
+				await s.hud.say("confete", Loc.t("Não dá para armar a mola aqui!"), 0.6)
 				return {}
 			_consume(p, item)
 			traps[p.space_id] = p.index
@@ -543,7 +543,7 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 			Audio.sfx("gear")
 			if not Game.headless_sim:
 				Fx.spawn(self, "sparkle", s.graph.pos(p.space_id) + Vector3(0, 0.4, 0))
-			await s.hud.say("confete", "[b]%s[/b] armou uma Armadilha de Mola nesta casa. Cuidado onde pisam!" % p.display_name(), 0.5)
+			await s.hud.say("confete", Loc.t("[b]%s[/b] armou uma Armadilha de Mola nesta casa. Cuidado onde pisam!") % p.display_name(), 0.5)
 		_:
 			return {}
 	s.hud.refresh()
@@ -564,7 +564,7 @@ func _pick_from(p: PlayerState, title: String, cands: Array, ai_pick: int) -> in
 	var d := distances_from(p.space_id)
 	for i in cands:
 		var o: PlayerState = Game.players[int(i)]
-		names.append("%s  (%d moedas, Ânimo %d, %d casa%s)" % [o.display_name(), o.coins, o.animo, int(d.get(o.space_id, 0)), "" if int(d.get(o.space_id, 0)) == 1 else "s"])
+		names.append(Loc.t("%s  (%d moedas, Ânimo %d, %d casa%s)") % [o.display_name(), o.coins, o.animo, int(d.get(o.space_id, 0)), "" if int(d.get(o.space_id, 0)) == 1 else "s"])
 	var pick := maxi(0, cands.find(ai_pick))
 	var c := await s.hud.choose(p.index, title, names, pick, true)
 	if c < 0:
@@ -886,7 +886,7 @@ func _rebuild_stall(nid: String) -> void:
 	l.position = Vector3(0, 1.95, 0)
 	l.outline_modulate = Color("#5A3A22")
 	if owner < 0:
-		l.text = "À venda · %d" % STALL_PRICE
+		l.text = Loc.t("À venda · %d") % STALL_PRICE
 		l.modulate = Color("#FFE94A")
 	else:
 		l.text = Game.players[owner].display_name()

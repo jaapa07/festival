@@ -244,11 +244,11 @@ func _draw_rotate() -> void:
 	_rotate.draw_rect(Rect2(Vector2(-90, -160), Vector2(180, 300)), Color("#5FB8FF"))
 	_rotate.draw_circle(Vector2(0, 165), 12, Color("#FFC83D"))
 	_rotate.draw_set_transform_matrix(Transform2D())
-	var msg := "Gire o celular para jogar"
+	var msg := Loc.t("Gire o celular para jogar")
 	var fs := 96
 	var sz := UITheme.title_font.get_string_size(msg, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
 	_rotate.draw_string(UITheme.title_font, Vector2(s.x / 2 - sz.x / 2, s.y * 0.5 + 250), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#FFE94A"))
-	var sub := "O Festival dos Mundos é jogado com a tela deitada"
+	var sub := Loc.t("O Festival dos Mundos é jogado com a tela deitada")
 	var fs2 := 48
 	var sz2 := UITheme.body_font.get_string_size(sub, HORIZONTAL_ALIGNMENT_CENTER, -1, fs2)
 	_rotate.draw_string(UITheme.body_font, Vector2(s.x / 2 - sz2.x / 2, s.y * 0.5 + 340), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, Color.WHITE)

@@ -306,5 +306,5 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if i in finish_order:
-		return "%dº lugar!" % (finish_order.find(i) + 1)
+		return Loc.t("%s lugar!") % Loc.ordinal(finish_order.find(i) + 1)
 	return "%d%%" % int(scores[i])

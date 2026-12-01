@@ -6,7 +6,8 @@
 - **Release no GitHub**: o proxy do ambiente bloqueia a criação de *Releases* e a ativação do GitHub Pages pela API. A versão Web está na branch `gh-pages`; ative em *Settings → Pages*. Executáveis foram entregues diretamente.
 
 ## Conteúdo e escopo
-- **Idioma**: só Português (Brasil). A opção de idioma EN prevista no PROMPT_MESTRE não foi implementada.
+- **Textos 3D dentro dos modelos**: as palavras modeladas nos .glb são decorativas e ficam em português também na versão em inglês — "INÍCIO" (casa de largada dos tabuleiros), "LOJA" (placa da loja) e "LARGADA"/"CHEGADA" nos cenários dos minigames m01, m12, m17 e m19.
+- **Vozes**: os personagens "falam" com sílabas sintetizadas (sem idioma), então não há dublagem a traduzir.
 - **Online**: não implementado (previsto como etapa posterior no próprio documento).
 - **iOS**: preset configurado, mas compilar exige macOS + Xcode.
 - **Festa em Duplas**: moedas individuais, cristais somados por dupla e minigames sempre 2×2; a variante "andar 2 casas por vez em grade" não foi feita.

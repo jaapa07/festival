@@ -29,7 +29,7 @@ var arena_queue: Array = []
 var settings := {
 	"music_vol": 0.8, "sfx_vol": 0.9, "voice_vol": 0.9, "ui_vol": 0.8,
 	"fullscreen": false, "reduce_motion": false, "colorblind": false, "screen_shake": true,
-	"text_speed": 1.0, "touch_controls": false, "graphics": "auto", "ui_size": "auto", "ai_speed": 1.0, "language": "pt_BR", "high_contrast": false,
+	"text_speed": 1.0, "touch_controls": false, "graphics": "auto", "ui_size": "auto", "ai_speed": 1.0, "language": "pt_BR", "language_chosen": false, "high_contrast": false,
 }
 var unlocks := {"boards": [], "cosmetics": [], "campaign": {}, "music": [], "characters": []}
 var headless_sim: bool = false   # simulacao automatica (testes)
@@ -38,6 +38,7 @@ var headless_sim: bool = false   # simulacao automatica (testes)
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Save.load_all()
+	apply_language()
 	apply_settings()
 	get_tree().root.theme = UITheme.build()
 
@@ -104,6 +105,25 @@ func unlock(kind: String, id: String) -> bool:
 func set_setting(key: String, value: Variant) -> void:
 	settings[key] = value
 	apply_settings()
+	Save.save_all()
+	settings_changed.emit()
+
+
+## Idioma: aplica o salvo em settings["language"] ("pt_BR" padrao ou "en").
+## A variavel de ambiente FESTIVAL_LANG (ex.: "en") força o idioma sem salvar (testes/capturas).
+func apply_language() -> void:
+	var forced := OS.get_environment("FESTIVAL_LANG")
+	if forced != "":
+		settings["language"] = forced
+		settings["language_chosen"] = true
+	Loc.apply(str(settings.get("language", "pt_BR")))
+	Data.reload()
+
+
+func set_language(lang: String) -> void:
+	settings["language"] = lang if lang in Loc.LANGUAGES else "pt_BR"
+	settings["language_chosen"] = true
+	apply_language()
 	Save.save_all()
 	settings_changed.emit()
 

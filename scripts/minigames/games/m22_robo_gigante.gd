@@ -576,7 +576,7 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if is_solo(i):
-		return "Golpes %d · Acertos %d" % [used, int(scores[i])]
+		return Loc.t("Golpes %d · Acertos %d") % [used, int(scores[i])]
 	if eliminated[i]:
-		return "Nocauteado"
-	return "Vidas: %d" % hearts[i]
+		return Loc.t("Nocauteado")
+	return Loc.t("Vidas: %d") % hearts[i]

@@ -81,8 +81,8 @@ func _build() -> void:
 	for c in ui.get_children():
 		c.queue_free()
 	var vb := MenuKit.panel(ui, Vector2(60, 30), Vector2(820, 0), UITheme.PURPLE)
-	MenuKit.title(vb, "Campanha", 46)
-	var hb := MenuKit.button(vb, "Seu herói: %s (trocar)" % Data.char_name(hero), func() -> void:
+	MenuKit.title(vb, Loc.t("Campanha"), 46)
+	var hb := MenuKit.button(vb, Loc.t("Seu herói: %s (trocar)") % Data.char_name(hero), func() -> void:
 		var i := Data.playable.find(hero)
 		hero = Data.playable[(i + 1) % Data.playable.size()]
 		Game.unlocks["campaign"]["hero"] = hero
@@ -95,7 +95,7 @@ func _build() -> void:
 		region = (region - 1 + REGIONS.size()) % REGIONS.size()
 		_set_backdrop()
 		_build(), 90)
-	var rl := UITheme.label("Região %d: %s" % [region + 1, REGIONS[region]["title"]], 32, UITheme.PINK, true)
+	var rl := UITheme.label(Loc.t("Região %d: %s") % [region + 1, Loc.t(REGIONS[region]["title"])], 32, UITheme.PINK, true)
 	rl.custom_minimum_size = Vector2(580, 0)
 	rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	row.add_child(rl)
@@ -106,7 +106,7 @@ func _build() -> void:
 	var unlocked_region := region == 0 or progress(region - 1) >= STAGE_NAMES.size()
 	var p := progress(region)
 	for s in STAGE_NAMES.size():
-		var label: String = STAGE_NAMES[s]
+		var label: String = Loc.t(STAGE_NAMES[s])
 		if s >= 1 and s <= 3:
 			label += ": " + str(Data.minigames.get(REGIONS[region]["games"][s - 1], {}).get("name", "?"))
 		if s == 4:
@@ -116,10 +116,10 @@ func _build() -> void:
 		var b := MenuKit.button(vb, mark + label, func() -> void: _play_stage(stage), 780, 60)
 		b.disabled = not unlocked_region or s > p
 	if not unlocked_region:
-		vb.add_child(UITheme.label("Complete a região anterior para liberar esta.", 22, UITheme.PINK))
+		vb.add_child(UITheme.label(Loc.t("Complete a região anterior para liberar esta."), 22, UITheme.PINK))
 	if REWARDS.has(region):
-		vb.add_child(UITheme.label("Recompensa da região: " + REWARDS[region], 22, UITheme.PURPLE, true))
-	MenuKit.button(vb, "Voltar", func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 780)
+		vb.add_child(UITheme.label(Loc.t("Recompensa da região: ") + Loc.t(REWARDS[region]), 22, UITheme.PURPLE, true))
+	MenuKit.button(vb, Loc.t("Voltar"), func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 780)
 	hb.grab_focus.call_deferred()
 
 
@@ -185,7 +185,7 @@ func _play_stage(stage: int) -> void:
 	Game.campaign_stage = {}
 	busy = false
 	_build()
-	var msg := UITheme.label("Desafio vencido!" if won else "Não foi dessa vez... tente de novo!", 48, UITheme.GREEN if won else UITheme.PINK, true, 14)
+	var msg := UITheme.label(Loc.t("Desafio vencido!") if won else Loc.t("Não foi dessa vez... tente de novo!"), 48, UITheme.GREEN if won else UITheme.PINK, true, 14)
 	msg.position = Vector2(960, 900)
 	ui.add_child(msg)
 	Audio.play_music("campaign")

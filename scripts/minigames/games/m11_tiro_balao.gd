@@ -115,7 +115,7 @@ func _make_reticle(col: Color, k: int) -> Node3D:
 	dot.material_override = m
 	root.add_child(dot)
 	var l := Label3D.new()
-	l.text = ("J%d" % (k + 1)) if not Game.players[k].is_ai else "CPU"
+	l.text = (Loc.t("J%d") % (k + 1)) if not Game.players[k].is_ai else "CPU"
 	l.font = _font
 	l.font_size = 48
 	l.outline_size = 12
@@ -306,4 +306,4 @@ func _compute_placements() -> Array:
 
 
 func score_text(i: int) -> String:
-	return "%d pts" % int(scores[i])
+	return Loc.t("%d pts") % int(scores[i])

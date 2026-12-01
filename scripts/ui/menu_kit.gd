@@ -87,7 +87,7 @@ static func logo(parent: Control, pos: Vector2, size: int = 120) -> Control:
 	l1.add_theme_color_override("font_outline_color", Color("#7A3BFF"))
 	l1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(l1)
-	var l2 := UITheme.label("dos Mundos", int(size * 0.72), Color.WHITE, true, 24)
+	var l2 := UITheme.label(Loc.t("dos Mundos"), int(size * 0.72), Color.WHITE, true, 24)
 	l2.add_theme_color_override("font_outline_color", Color("#E2338C"))
 	l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(l2)

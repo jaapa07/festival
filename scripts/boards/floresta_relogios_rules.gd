@@ -34,7 +34,7 @@ func setup(session: BoardSession) -> void:
 
 
 func intro_text() -> String:
-	return "Na [b]Floresta dos Relógios[/b] o dia e a noite trocam a cada 3 rodadas! À noite as [b]trilhas do luar[/b] se abrem, as [b]lojas fecham[/b] e as [b]corujas[/b] acordam: casas azuis com coruja dão +%d e as vermelhas com coruja viram presente!" % OWL_BLUE
+	return Loc.t("Na [b]Floresta dos Relógios[/b] o dia e a noite trocam a cada 3 rodadas! À noite as [b]trilhas do luar[/b] se abrem, as [b]lojas fecham[/b] e as [b]corujas[/b] acordam: casas azuis com coruja dão +%d e as vermelhas com coruja viram presente!") % OWL_BLUE
 
 
 static func is_night_round(r: int) -> bool:
@@ -49,9 +49,9 @@ func on_round_start(r: int) -> void:
 	elif r % CYCLE == 0:
 		# aviso uma rodada antes da troca
 		if bool(flags.get("night", false)):
-			await s.hud.say("confete", "Atenção! No fim desta rodada o [b]sol vai nascer[/b]: as trilhas do luar se fecham e as lojas reabrem!", 1.0)
+			await s.hud.say("confete", Loc.t("Atenção! No fim desta rodada o [b]sol vai nascer[/b]: as trilhas do luar se fecham e as lojas reabrem!"), 1.0)
 		else:
-			await s.hud.say("confete", "Atenção! No fim desta rodada [b]cai a noite[/b]: as lojas vão fechar e as trilhas do luar vão se abrir!", 1.0)
+			await s.hud.say("confete", Loc.t("Atenção! No fim desta rodada [b]cai a noite[/b]: as lojas vão fechar e as trilhas do luar vão se abrir!"), 1.0)
 
 
 func _announce_switch() -> void:
@@ -63,11 +63,11 @@ func _announce_switch() -> void:
 	refresh_visuals(false)
 	await s.wait(2.0)
 	if bool(flags["night"]):
-		await s.hud.banner("A NOITE CHEGOU!", Color("#B9C4FF"), 1.0)
-		await s.hud.say("confete", "Shhh... é noite! As [b]trilhas do luar[/b] estão abertas, as lojas fecharam e as corujas estão de olhos bem abertos!", 1.0)
+		await s.hud.banner(Loc.t("A NOITE CHEGOU!"), Color("#B9C4FF"), 1.0)
+		await s.hud.say("confete", Loc.t("Shhh... é noite! As [b]trilhas do luar[/b] estão abertas, as lojas fecharam e as corujas estão de olhos bem abertos!"), 1.0)
 	else:
-		await s.hud.banner("BOM DIA!", Color("#FFE94A"), 1.0)
-		await s.hud.say("confete", "O sol nasceu! As lojas reabriram e as trilhas do luar se fecharam com cipós.", 1.0)
+		await s.hud.banner(Loc.t("BOM DIA!"), Color("#FFE94A"), 1.0)
+		await s.hud.say("confete", Loc.t("O sol nasceu! As lojas reabriram e as trilhas do luar se fecharam com cipós."), 1.0)
 
 
 # ------------------------------------------------------------ casas
@@ -79,7 +79,7 @@ func on_pass(p: PlayerState, nid: String) -> bool:
 	if not _is_shop(nid):
 		return false
 	if bool(flags.get("night", false)):
-		await s.hud.say("confete", "A loja está [b]fechada[/b] durante a noite... volte quando o sol nascer!", 0.6)
+		await s.hud.say("confete", Loc.t("A loja está [b]fechada[/b] durante a noite... volte quando o sol nascer!"), 0.6)
 		return false
 	await s.shop(p)
 	return false
@@ -91,14 +91,14 @@ func on_land(p: PlayerState, nid: String) -> bool:
 	var t := s.graph.type_of(nid)
 	if t == "blue":
 		Audio.sfx("space_blue")
-		await s.hud.say("confete", "Uhuu! A coruja acordada dobra o presente: [b]+%d moedas[/b]!" % OWL_BLUE, 0.6)
+		await s.hud.say("confete", Loc.t("Uhuu! A coruja acordada dobra o presente: [b]+%d moedas[/b]!") % OWL_BLUE, 0.6)
 		s.give_coins(p, OWL_BLUE)
 		s.pawns[p.index].react("happy")
 		return true
 	if t == "red":
 		Audio.sfx("space_lucky")
 		p.last_space_type = "blue"
-		await s.hud.say("confete", "A coruja da noite espantou o azar! Em vez de perder, [b]%s[/b] ganha %d moedas." % [p.display_name(), OWL_RED], 0.6)
+		await s.hud.say("confete", Loc.t("A coruja da noite espantou o azar! Em vez de perder, [b]%s[/b] ganha %d moedas.") % [p.display_name(), OWL_RED], 0.6)
 		s.give_coins(p, OWL_RED)
 		s.pawns[p.index].react("happy")
 		return true
@@ -107,13 +107,13 @@ func on_land(p: PlayerState, nid: String) -> bool:
 
 func on_event_space(p: PlayerState) -> void:
 	var night := bool(flags.get("night", false))
-	var opts := ["Presente das Corujas", "Esquilo Ladrão", "Cogumelo Saltitante", "Badalada do Grande Relógio"]
+	var opts := [Loc.t("Presente das Corujas"), Loc.t("Esquilo Ladrão"), Loc.t("Cogumelo Saltitante"), Loc.t("Badalada do Grande Relógio")]
 	var r := Rng.range_i(0, opts.size() - 1)
-	await s.hud.roulette("Evento da Floresta!", opts, r, [Color("#6B5A8A"), Color("#D9822B"), Color("#3A7BFF"), Color("#E5B54A")])
+	await s.hud.roulette(Loc.t("Evento da Floresta!"), opts, r, [Color("#6B5A8A"), Color("#D9822B"), Color("#3A7BFF"), Color("#E5B54A")])
 	match r:
 		0:
 			var amt := 8 if night else 5
-			await s.hud.say("confete", "As corujas deixaram um presente para [b]%s[/b]: %d moedas!" % [p.display_name(), amt], 0.8)
+			await s.hud.say("confete", Loc.t("As corujas deixaram um presente para [b]%s[/b]: %d moedas!") % [p.display_name(), amt], 0.8)
 			s.give_coins(p, amt)
 		1:
 			var rich: PlayerState = null
@@ -121,21 +121,21 @@ func on_event_space(p: PlayerState) -> void:
 				if o.index != p.index and (rich == null or o.coins > rich.coins):
 					rich = o
 			if rich == null or rich.coins <= 0:
-				await s.hud.say("confete", "O esquilo procurou, procurou... e ninguém tinha moedas! Ele te dá 2 por consolo.", 0.8)
+				await s.hud.say("confete", Loc.t("O esquilo procurou, procurou... e ninguém tinha moedas! Ele te dá 2 por consolo."), 0.8)
 				s.give_coins(p, 2)
 				return
-			await s.hud.say("confete", "Um esquilo ladrão pega 4 moedas de [b]%s[/b] e entrega para [b]%s[/b]!" % [rich.display_name(), p.display_name()], 0.8)
+			await s.hud.say("confete", Loc.t("Um esquilo ladrão pega 4 moedas de [b]%s[/b] e entrega para [b]%s[/b]!") % [rich.display_name(), p.display_name()], 0.8)
 			var got: int = await s.take_coins(rich, 4)
 			if got > 0:
 				s.give_coins(p, got)
 		2:
 			Audio.sfx("boing")
-			await s.hud.say("confete", "Boing! Um cogumelo saltitante lança [b]%s[/b] 2 casas para frente!" % p.display_name(), 0.6)
+			await s.hud.say("confete", Loc.t("Boing! Um cogumelo saltitante lança [b]%s[/b] 2 casas para frente!") % p.display_name(), 0.6)
 			await s.move(p, 2)
 			await s.land(p)
 		3:
 			Audio.sfx("bell")
-			await s.hud.say("confete", "DONG! O Grande Relógio badala e todos ganham 3 moedas!", 0.8)
+			await s.hud.say("confete", Loc.t("DONG! O Grande Relógio badala e todos ganham 3 moedas!"), 0.8)
 			for o in Game.players:
 				s.give_coins(o, 3)
 
@@ -196,7 +196,7 @@ func _build_once(be: Node) -> void:
 		old.queue_free()
 		s.tiles[nid] = t
 		var lb := Label3D.new()
-		lb.text = "FECHADA\nà noite"
+		lb.text = Loc.t("FECHADA\nà noite")
 		lb.font_size = 72
 		lb.outline_size = 18
 		lb.modulate = Color("#DDE6FF")

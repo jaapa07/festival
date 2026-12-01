@@ -27,7 +27,7 @@ func setup(session: BoardSession) -> void:
 
 
 func intro_text() -> String:
-	return "Cuidado com o [b]calor[/b]: ele sobe a cada rodada! Quando esquenta, as trilhas da cratera fecham — eu aviso uma rodada antes — e no máximo o vulcão [b]entra em erupção[/b]! Nas [b]estações de mina[/b], o carrinho atravessa o vulcão por %d moedas." % CART_PRICE
+	return Loc.t("Cuidado com o [b]calor[/b]: ele sobe a cada rodada! Quando esquenta, as trilhas da cratera fecham — eu aviso uma rodada antes — e no máximo o vulcão [b]entra em erupção[/b]! Nas [b]estações de mina[/b], o carrinho atravessa o vulcão por %d moedas.") % CART_PRICE
 
 
 # ================================================================ calor
@@ -41,7 +41,7 @@ func on_round_start(r: int) -> void:
 		heat = 0
 		for f in CLOSE_AT:
 			flags[f] = false
-		await _show_heat("O vulcão esfriou! As duas trilhas da cratera [b]reabriram[/b].")
+		await _show_heat(Loc.t("O vulcão esfriou! As duas trilhas da cratera [b]reabriram[/b]."))
 	else:
 		var closed: Array = []
 		for f in CLOSE_AT:
@@ -52,15 +52,15 @@ func on_round_start(r: int) -> void:
 			await _show_heat("")
 		else:
 			for f in closed:
-				await _show_heat("Calor %d! A [b]%s[/b] ficou quente demais e [b]fechou[/b]. Use o anel ao redor do vulcão (ou uma Chave)." % [heat, TRAIL_NAME[f]], f)
+				await _show_heat(Loc.t("Calor %d! A [b]%s[/b] ficou quente demais e [b]fechou[/b]. Use o anel ao redor do vulcão (ou uma Chave).") % [heat, Loc.t(TRAIL_NAME[f])], f)
 	# aviso de uma rodada
 	var nxt := heat + 1
 	if nxt >= HEAT_MAX:
-		await _say("Atenção! O calor está em %d de %d: na [b]próxima rodada[/b] o vulcão vai entrar em [b]ERUPÇÃO[/b]!" % [heat, HEAT_MAX])
+		await _say(Loc.t("Atenção! O calor está em %d de %d: na [b]próxima rodada[/b] o vulcão vai entrar em [b]ERUPÇÃO[/b]!") % [heat, HEAT_MAX])
 	else:
 		for f in CLOSE_AT:
 			if int(CLOSE_AT[f]) == nxt and not bool(flags.get(f, false)):
-				await _say("Aviso: o calor sobe para %d na próxima rodada e a [b]%s[/b] vai fechar!" % [nxt, TRAIL_NAME[f]])
+				await _say(Loc.t("Aviso: o calor sobe para %d na próxima rodada e a [b]%s[/b] vai fechar!") % [nxt, Loc.t(TRAIL_NAME[f])])
 
 
 func _say(text: String) -> void:
@@ -91,11 +91,11 @@ func _show_heat(text: String, closing_flag: String = "") -> void:
 	if text != "":
 		await s.hud.say("confete", text, 1.0)
 	else:
-		await s.hud.say("confete", "O calor do vulcão subiu para [b]%d de %d[/b]." % [heat, HEAT_MAX], 0.6)
+		await s.hud.say("confete", Loc.t("O calor do vulcão subiu para [b]%d de %d[/b].") % [heat, HEAT_MAX], 0.6)
 
 
 func _erupt() -> void:
-	var outcomes := ["Chuva de Vidro: todos ganham 6 moedas!", "Onda de Calor: todos perdem 5 moedas para o cofre do banco!", "Brasas nas Trilhas: quem está na cratera perde 8, os outros ganham 3!"]
+	var outcomes := [Loc.t("Chuva de Vidro: todos ganham 6 moedas!"), Loc.t("Onda de Calor: todos perdem 5 moedas para o cofre do banco!"), Loc.t("Brasas nas Trilhas: quem está na cratera perde 8, os outros ganham 3!")]
 	var res := Rng.range_i(0, outcomes.size() - 1)
 	if not Game.headless_sim:
 		var center := Vector3(0, 2.0, -0.6)
@@ -109,9 +109,9 @@ func _erupt() -> void:
 			Fx.spawn(s.world, "smoke", center + Vector3(0, 1.5 + i * 0.6, 0), 1.8)
 			await s.wait(0.25)
 		Fx.spawn(s.world, "firework", center + Vector3(0, 3.5, 0), 1.6)
-		await s.hud.banner("ERUPÇÃO!", Color("#FF4FA3"), 1.2)
-		await s.hud.say("confete", "O Vulcão de Vidro entrou em erupção! Vamos ver o que cai do céu...", 1.0)
-	res = await s.hud.roulette("Erupção!", outcomes, res, [Color("#5FD8FF"), Color("#FF4A5A"), Color("#FFB23F")])
+		await s.hud.banner(Loc.t("ERUPÇÃO!"), Color("#FF4FA3"), 1.2)
+		await s.hud.say("confete", Loc.t("O Vulcão de Vidro entrou em erupção! Vamos ver o que cai do céu..."), 1.0)
+	res = await s.hud.roulette(Loc.t("Erupção!"), outcomes, res, [Color("#5FD8FF"), Color("#FF4A5A"), Color("#FFB23F")])
 	match res:
 		0:
 			for p in Game.players:
@@ -152,7 +152,7 @@ func on_pass(p: PlayerState, nid: String) -> bool:
 		var gain := float(d.get(nid, 99)) - float(d.get(other, 99))
 		var reserve := s.crystal_price() if p.ai_level >= 1 else 0
 		want_ai = gain >= 3.0 and (p.coins - CART_PRICE >= reserve or p.ai_level == 0)
-	var c: int = await s.hud.choose(p.index, "Carrinho de mina: atravessar o vulcão por %d moedas?" % CART_PRICE, ["Sim, segura firme!", "Não, sigo a pé"], 0 if want_ai else 1)
+	var c: int = await s.hud.choose(p.index, Loc.t("Carrinho de mina: atravessar o vulcão por %d moedas?") % CART_PRICE, [Loc.t("Sim, segura firme!"), Loc.t("Não, sigo a pé")], 0 if want_ai else 1)
 	if c != 0:
 		return false
 	Economy.spend(p, CART_PRICE)

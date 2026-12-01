@@ -14,9 +14,9 @@ func _ready() -> void:
 
 func _opening() -> void:
 	cam_rig.look_at_point(graph.pos(graph.start), true)
-	await hud.say("confete", "Bem-vindos à [b]Caravana do Festival[/b]! Hoje todos viajam juntos!")
-	await hud.say("confete", "A cada rodada um [b]capitão[/b] bate o dado e escolhe o caminho. Os [b]minicristais[/b] pelo caminho ficam com o capitão da vez.")
-	await hud.say("confete", "Casas azuis e vermelhas valem para todos. E no final... cuidado com o [b]Barão Breu[/b]!")
+	await hud.say("confete", Loc.t("Bem-vindos à [b]Caravana do Festival[/b]! Hoje todos viajam juntos!"))
+	await hud.say("confete", Loc.t("A cada rodada um [b]capitão[/b] bate o dado e escolhe o caminho. Os [b]minicristais[/b] pelo caminho ficam com o capitão da vez."))
+	await hud.say("confete", Loc.t("Casas azuis e vermelhas valem para todos. E no final... cuidado com o [b]Barão Breu[/b]!"))
 	order = [0, 1, 2, 3]
 	order = Rng.shuffle(order)
 	crystal_spot = "__nenhum__"
@@ -32,7 +32,7 @@ func _place_crystal(_nid: String, _instant: bool = false) -> void:
 func play_round() -> void:
 	hud.set_round(current_round, Game.rounds, final_stretch)
 	var cap: PlayerState = Game.players[int(order[(current_round - 1) % order.size()])]
-	await hud.banner("Capitão: %s" % cap.display_name(), cap.color().lightened(0.3), 0.8)
+	await hud.banner(Loc.t("Capitão: %s") % cap.display_name(), cap.color().lightened(0.3), 0.8)
 	await turn(cap)
 	_gather_all(cap)
 	if pickups.size() < 3:
@@ -83,7 +83,7 @@ func _check_pickup(p: PlayerState, nid: String) -> void:
 		Fx.spawn(world, "crystal_reveal", (n as Node3D).global_position)
 		(n as Node3D).queue_free()
 		Audio.sfx("collect")
-	await hud.say("confete", "Minicristal para o capitão [b]%s[/b]!" % p.display_name(), 0.5)
+	await hud.say("confete", Loc.t("Minicristal para o capitão [b]%s[/b]!") % p.display_name(), 0.5)
 
 
 func _spawn_pickups(n: int) -> void:
@@ -149,8 +149,8 @@ func _finale() -> void:
 		baron.play("celebrate")
 		Fx.spawn(world, "lightning", baron.global_position + Vector3(0, 3, 0))
 		cam_rig.shake(0.3)
-	await hud.say("barao", "Hohoho! Ninguém passa pela minha estrada sem me enfrentar!")
-	await hud.say("confete", "Batalha final contra o Barão! 1º lugar ganha 3 minicristais, 2º ganha 2 e 3º ganha 1!")
+	await hud.say("barao", Loc.t("Hohoho! Ninguém passa pela minha estrada sem me enfrentar!"))
+	await hud.say("confete", Loc.t("Batalha final contra o Barão! 1º lugar ganha 3 minicristais, 2º ganha 2 e 3º ganha 1!"))
 	var res := await run_minigame_of_type("ffa", [0, 1, 2, 3])
 	var pl: Array = res.get("placements", [4, 4, 4, 4])
 	for p in Game.players:
@@ -160,7 +160,7 @@ func _finale() -> void:
 	if baron:
 		Fx.spawn(world, "smoke", baron.global_position + Vector3(0, 1, 0), 2.0)
 		baron.queue_free()
-	await hud.say("barao", "Grrr... vocês venceram desta vez!", 1.0)
+	await hud.say("barao", Loc.t("Grrr... vocês venceram desta vez!"), 1.0)
 	set_state("PODIUM")
 	var places := Economy.final_places(Game.players)
 	var out := {"places": places, "players": [], "board": Game.board_id, "mode": Game.mode}

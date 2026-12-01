@@ -322,5 +322,5 @@ func _compute_placements() -> Array:
 func score_text(i: int) -> String:
 	var ko := int(scores[i])
 	if falling[i]:
-		return "Caindo!"
-	return "Em pé · %d KO" % ko if ko > 0 else "Em pé"
+		return Loc.t("Caindo!")
+	return Loc.t("Em pé · %d KO") % ko if ko > 0 else Loc.t("Em pé")
