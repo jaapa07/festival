@@ -275,7 +275,7 @@ func _step_rules() -> void:
 		brb.pressed.connect(func() -> void:
 			baron_slot = (baron_slot + 1) % 4
 			upd3.call())
-		vb.add_child(UITheme.label("O Barão persegue os outros 3. Eles têm 8 corações em conjunto e vencem se sobreviverem.", 20))
+		vb.add_child(UITheme.label("O Barão persegue os outros 3. Eles têm 6 corações em conjunto e vencem se sobreviverem.", 20))
 	if Game.mode == "caravan":
 		vb.add_child(UITheme.label("Todos viajam juntos num balão. O capitão muda a cada rodada. Junte minicristais e vença o chefe no fim!", 20))
 	var go := MenuKit.button(vb, "Começar a festa! ▶", _start, 700)

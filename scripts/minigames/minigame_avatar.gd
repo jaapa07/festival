@@ -84,7 +84,7 @@ func drive(dir: Vector3, delta: float, spd: float = -1.0) -> void:
 	if dir.length() > 0.1:
 		var want := atan2(-dir.x, -dir.z)
 		model.rotation.y = lerp_angle(model.rotation.y, want, 12.0 * delta)
-	var acting := model.anim != null and model.anim.is_playing() and model.current in ["hit", "land", "roll_dice", "celebrate", "wave"] and not (model.current in CharacterModel.LOOPING and model.current != "celebrate" and model.current != "wave")
+	var acting := model.anim != null and model.anim.is_playing() and model.current in ["hit", "land", "roll_dice"]
 	if auto_anim and not acting:
 		if not is_on_floor():
 			if model.current != "jump":
