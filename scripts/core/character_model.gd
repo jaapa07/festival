@@ -2,7 +2,7 @@ class_name CharacterModel
 extends Node3D
 ## Instancia o modelo .glb de um personagem e controla suas animacoes.
 
-const LOOPING := ["idle", "idle_bored", "walk", "run", "celebrate", "sad", "wave"]
+const LOOPING := ["idle", "idle_bored", "walk", "run", "celebrate", "sad", "wave", "dance", "think", "sit_ride", "fall"]
 
 @export var character_id: String = "pipa":
 	set(v):
@@ -58,7 +58,16 @@ func play(a: String, blend: float = 0.15, speed: float = 1.0) -> void:
 func play_once(a: String, then: String = "idle") -> void:
 	play(a)
 	if anim and anim.has_animation(a):
-		await anim.animation_finished
+		if a in LOOPING:
+			if not is_inside_tree():
+				return
+			# animacoes em loop nao emitem animation_finished: espera um ciclo
+			var dur := anim.get_animation(a).length / maxf(absf(anim.speed_scale), 0.01)
+			await get_tree().create_timer(dur).timeout
+			if not is_instance_valid(self) or not is_inside_tree():
+				return
+		else:
+			await anim.animation_finished
 		if current == a:
 			play(then)
 
