@@ -10,7 +10,7 @@ const TAP_COST := 0.07
 const REGEN := 0.07
 const BREATH := 0.6
 const DECAY := 3.0
-const PUSH_K := 0.2
+const PUSH_K := 0.5
 const MAX_ANGLE := 1.2
 const SEAT_X := 1.35
 
@@ -27,6 +27,7 @@ var _clock := 0.0
 var _creak_t := 0.0
 var ai_next: Dictionary = {}
 var ai_breath: Dictionary = {}
+var ai_pace: Dictionary = {}
 
 
 func _init() -> void:
@@ -75,6 +76,7 @@ func _setup_scene() -> void:
 	bars.clear()
 	ai_next.clear()
 	ai_breath.clear()
+	ai_pace.clear()
 	for k in duel.size():
 		var idx: int = duel[k]
 		var side := -1.0 if k == 0 else 1.0
@@ -89,7 +91,7 @@ func _setup_scene() -> void:
 		if sleeve:
 			sleeve.material_override = Toon.flat(Game.players[idx].color(), 0.55)
 			sleeve.material_override.next_pass = Toon.outline_material()
-		bars[idx] = _make_bar(Vector3(side * SEAT_X, 2.05, 0.2), Game.players[idx].color())
+		bars[idx] = _make_bar(Vector3(side * SEAT_X, 2.4, 0.2), Game.players[idx].color())
 	balance = 0.0
 	winner = -2
 	_clock = 0.0
@@ -143,8 +145,8 @@ func _play_process(delta: float) -> void:
 			av.model.play("idle_bored" if br else "idle", 0.2)
 		if br:
 			stamina[idx] = minf(1.0, float(stamina[idx]) + BREATH * delta)
-			if fmod(_clock + k * 0.3, 0.6) < delta:
-				Fx.spawn(arena, "dust_step", av.global_position + Vector3(-signf(av.global_position.x) * 0.3, 1.0, 0.1), 0.6)
+			if fmod(_clock + k * 0.3, 0.9) < delta:
+				Fx.spawn(arena, "dust_step", av.global_position + Vector3(-signf(av.global_position.x) * 0.35, 1.05, 0.25), 0.22)
 		else:
 			stamina[idx] = minf(1.0, float(stamina[idx]) + REGEN * delta)
 			if just(idx, "a"):
@@ -218,12 +220,13 @@ func _shake(amount: float) -> void:
 # ------------------------------------------------------------------ IA
 func _ai_think(i: int, delta: float) -> void:
 	var lvl := clampi(ai_level(i), 0, 2)
-	var rate: float = [5.5, 7.0, 8.5][lvl]
+	var rate: float = [5.5, 7.0, 8.5][lvl] * float(ai_pace.get(i, 1.0))
 	var low: float = [0.06, 0.18, 0.28][lvl]
 	var high: float = [0.45, 0.6, 0.8][lvl]
 	if not ai_next.has(i):
 		ai_next[i] = 0.0
 		ai_breath[i] = false
+		ai_pace[i] = Rng.range_f(0.88, 1.12)
 	var s: float = stamina.get(i, 1.0)
 	var br: bool = ai_breath[i]
 	if br and s >= high:

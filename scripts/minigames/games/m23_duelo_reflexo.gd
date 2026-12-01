@@ -88,7 +88,6 @@ func _setup_scene() -> void:
 		var w := load_prop("res://assets/minigames/m23/m23_wand.glb")
 		wands[idx] = w
 	round_n = 0
-	Fx.ambient(arena, "fireflies", Vector3(0, 0, 1))
 	_start_round()
 
 

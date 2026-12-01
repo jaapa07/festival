@@ -61,8 +61,8 @@ var ai_goal: Array = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
 
 func _init() -> void:
 	time_limit = 30.0
-	camera_pos = Vector3(0, 8.6, 13.2)
-	camera_look = Vector3(0, 3.0, -3.2)
+	camera_pos = Vector3(0, 9.6, 15.8)
+	camera_look = Vector3(0, 3.9, -3.0)
 
 
 func _band_center(b: int) -> float:
