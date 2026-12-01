@@ -87,7 +87,7 @@ func _route_text(li: int) -> String:
 	for st in LINES[li]["order"]:
 		names.append(str(ST_NAMES[int(st)]).trim_prefix("Estação "))
 	names.append(names[0])
-	return " → ".join(names)
+	return " > ".join(names)
 
 
 func _say(text: String) -> void:

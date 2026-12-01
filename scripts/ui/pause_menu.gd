@@ -67,7 +67,7 @@ func open() -> void:
 
 
 func _rules(vb: VBoxContainer) -> void:
-	var l := UITheme.label(session.rules.intro_text().replace("[b]", "").replace("[/b]", "") + "\n\nCristal: %d moedas. Azul +3, vermelha −3 (dobro na Reta Final)." % session.crystal_price(), 22)
+	var l := UITheme.label(session.rules.intro_text().replace("[b]", "").replace("[/b]", "") + "\n\nCristal: %d moedas. Azul +3, vermelha -3 (dobro na Reta Final)." % session.crystal_price(), 22)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(560, 0)
 	vb.add_child(l)

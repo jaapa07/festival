@@ -16,7 +16,7 @@ func _ready() -> void:
 	MenuKit.title(vb, "Menu Principal", 44)
 	if Save.has_match():
 		var snap := Save.match_snapshot
-		first = MenuKit.button(vb, "▶ Continuar partida (%s, rodada %d)" % [Data.board_name(str(snap.get("board", ""))), int(snap.get("round", 1))], _continue)
+		first = MenuKit.button(vb, "Continuar partida (%s, rodada %d)" % [Data.board_name(str(snap.get("board", ""))), int(snap.get("round", 1))], _continue)
 	var b := MenuKit.button(vb, "Festa Clássica", func() -> void: _setup("classic"))
 	if first == null:
 		first = b

@@ -179,7 +179,7 @@ func show_intro(allow_practice: bool) -> String:
 	var ctrl := PanelContainer.new()
 	ctrl.add_theme_stylebox_override("panel", UITheme.panel(Color("#EDE4FF"), UITheme.PURPLE, 20, 3, 0))
 	vb.add_child(ctrl)
-	var cl := UITheme.label("🎮  " + str(info.get("controls", "")), 26, UITheme.PURPLE)
+	var cl := UITheme.label("Controles: " + str(info.get("controls", "")), 26, UITheme.PURPLE)
 	cl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ctrl.add_child(cl)
@@ -273,7 +273,7 @@ func show_results(placements: Array) -> void:
 		hb.add_child(nm)
 		hb.add_child(UITheme.label(mg.score_text(int(i)), 30))
 		if mg.context == "board" and rewards[int(i)] > 0:
-			hb.add_child(UITheme.label("+%d 🪙" % rewards[int(i)], 32, Color("#C98A00"), true))
+			hb.add_child(UITheme.label("+%d moedas" % rewards[int(i)], 32, Color("#C98A00"), true))
 		vb.add_child(row)
 		rows.append(row)
 	var places_only: Array = []

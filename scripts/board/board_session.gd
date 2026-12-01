@@ -566,7 +566,7 @@ func turn(p: PlayerState) -> void:
 	if agitada and p.dice_penalty > 0:
 		var before := steps
 		steps = maxi(1, steps - p.dice_penalty) if steps > 0 else 0
-		await hud.say("confete", "[b]%s[/b] ainda está zonzo do tambor: %d − %d = [b]%d[/b] casas." % [p.display_name(), before, p.dice_penalty, steps], 0.6)
+		await hud.say("confete", "[b]%s[/b] ainda está zonzo do tambor: %d - %d = [b]%d[/b] casas." % [p.display_name(), before, p.dice_penalty, steps], 0.6)
 		p.dice_penalty = 0
 	if steps == 0 and int(dice_spec.get("bonus_zero", 0)) > 0:
 		await hud.say("confete", "Zero! Mas o Tubo rega a sorte: +%d moedas." % int(dice_spec["bonus_zero"]), 0.8)
@@ -1021,7 +1021,7 @@ func _lucky(p: PlayerState) -> void:
 		3:
 			var richest := BoardAI.duel_target(p)
 			var o: PlayerState = Game.players[richest]
-			await hud.say("confete", "[b]%s[/b] troca de moedas com [b]%s[/b]! (%d ↔ %d)" % [p.display_name(), o.display_name(), p.coins, o.coins], 1.0)
+			await hud.say("confete", "[b]%s[/b] troca de moedas com [b]%s[/b]! (%d e %d)" % [p.display_name(), o.display_name(), p.coins, o.coins], 1.0)
 			var a := p.coins
 			var b := o.coins
 			Economy.add_coins(p, b - a)

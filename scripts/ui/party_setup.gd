@@ -120,8 +120,9 @@ func _step_players() -> void:
 		if i == 0:
 			first = b
 	var keys := UITheme.label("Teclado: J1 WASD+Espaço · J2 setas+Enter · J3 IJKL+U · J4 Numpad 8456+0\nControles: o controle N é o jogador N.", 20, Color("#7A6A5A"))
+	keys.visible = not Game.is_touch_device()
 	vb.add_child(keys)
-	MenuKit.button(vb, "Próximo ▶", func() -> void:
+	MenuKit.button(vb, "Próximo »", func() -> void:
 		step = 1
 		picking_slot = 0
 		_show_step(), 680)
@@ -186,7 +187,7 @@ func _step_characters() -> void:
 		var locked := not Game.is_char_unlocked(cid)
 		b.disabled = taken or locked
 		if locked:
-			b.text = "🔒 Campanha"
+			b.text = "Liberar na Campanha"
 		var c: String = cid
 		b.pressed.connect(func() -> void: _pick(c))
 		b.focus_entered.connect(func() -> void:
@@ -232,7 +233,7 @@ func _step_board() -> void:
 	for i in Data.board_order.size():
 		var bid: String = Data.board_order[i]
 		var unlocked := Game.is_board_unlocked(bid)
-		var b := MenuKit.button(vb, Data.board_name(bid) if unlocked else "🔒 " + Data.board_name(bid) + " (vença a Campanha)", func() -> void:
+		var b := MenuKit.button(vb, Data.board_name(bid) if unlocked else "(bloqueado) " + Data.board_name(bid) + " (vença a Campanha)", func() -> void:
 			board_idx = Data.board_order.find(bid)
 			Game.board_id = bid
 			step = 3
@@ -292,7 +293,7 @@ func _step_rules() -> void:
 		vb.add_child(UITheme.label("O Barão persegue os outros 3. Eles têm 6 corações em conjunto e vencem se sobreviverem.", 20))
 	if Game.mode == "caravan":
 		vb.add_child(UITheme.label("Todos viajam juntos num balão. O capitão muda a cada rodada. Junte minicristais e vença o chefe no fim!", 20))
-	var go := MenuKit.button(vb, "Começar a festa! ▶", _start, 700)
+	var go := MenuKit.button(vb, "Começar a festa! »", _start, 700)
 	rb.grab_focus.call_deferred()
 	go.add_theme_color_override("font_color", UITheme.PINK)
 

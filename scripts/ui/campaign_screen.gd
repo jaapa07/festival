@@ -91,7 +91,7 @@ func _build() -> void:
 		_build(), 780)
 	var row := HBoxContainer.new()
 	vb.add_child(row)
-	MenuKit.button(row, "◀", func() -> void:
+	MenuKit.button(row, "«", func() -> void:
 		region = (region - 1 + REGIONS.size()) % REGIONS.size()
 		_set_backdrop()
 		_build(), 90)
@@ -99,7 +99,7 @@ func _build() -> void:
 	rl.custom_minimum_size = Vector2(580, 0)
 	rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	row.add_child(rl)
-	MenuKit.button(row, "▶", func() -> void:
+	MenuKit.button(row, "»", func() -> void:
 		region = (region + 1) % REGIONS.size()
 		_set_backdrop()
 		_build(), 90)
@@ -111,7 +111,7 @@ func _build() -> void:
 			label += ": " + str(Data.minigames.get(REGIONS[region]["games"][s - 1], {}).get("name", "?"))
 		if s == 4:
 			label += " (%s)" % Data.char_name(REGIONS[region]["champion"])
-		var mark := "✅ " if s < p else ("▶ " if s == p else "🔒 ")
+		var mark := "[feito] " if s < p else ("» " if s == p else "(bloqueado) ")
 		var stage := s
 		var b := MenuKit.button(vb, mark + label, func() -> void: _play_stage(stage), 780, 60)
 		b.disabled = not unlocked_region or s > p

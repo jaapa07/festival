@@ -50,7 +50,7 @@ func _build() -> void:
 		level = (level + 1) % 3
 		_setup_players()
 		_build(), 260)
-	MenuKit.button(vb, "🏆 Torneio de 5 minigames", _start_tournament, 780)
+	MenuKit.button(vb, "Torneio de 5 minigames", _start_tournament, 780)
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(780, 640)
 	vb.add_child(sc)

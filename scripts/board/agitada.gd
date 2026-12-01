@@ -266,9 +266,9 @@ func hurt(p: PlayerState, amount: int) -> int:
 		Audio.sfx("bonk")
 		Audio.voice(p.character_id, "frustracao")
 		Fx.spawn(self, "hearts", pw.global_position + Vector3(0, 1.6, 0), 0.8)
-		s.hud.float_text(pw.global_position + Vector3(0, 2.2, 0), "−%d ♥" % lost, PINK, s.cam_rig.cam)
+		s.hud.float_text(pw.global_position + Vector3(0, 2.2, 0), "-%d Ânimo" % lost, PINK, s.cam_rig.cam)
 		if drop > 0:
-			s.hud.float_text(pw.global_position + Vector3(0.6, 1.6, 0), "−%d" % drop, Color("#FF4A5A"), s.cam_rig.cam)
+			s.hud.float_text(pw.global_position + Vector3(0.6, 1.6, 0), "-%d" % drop, Color("#FF4A5A"), s.cam_rig.cam)
 			Fx.spawn(self, "coin_drain", pw.global_position + Vector3(0, 1.0, 0))
 			Audio.sfx("coin_lose", 1.0, -4.0)
 	s.hud.refresh()
@@ -284,7 +284,7 @@ func heal(p: PlayerState, amount: int) -> int:
 		Fx.spawn(self, "hearts", pw.global_position + Vector3(0, 1.2, 0), 1.3)
 		Fx.spawn(self, "sparkle", pw.global_position + Vector3(0, 1.2, 0))
 		Audio.sfx("collect")
-		s.hud.float_text(pw.global_position + Vector3(0, 2.2, 0), "+%d ♥" % real, Color("#2DBE6C"), s.cam_rig.cam)
+		s.hud.float_text(pw.global_position + Vector3(0, 2.2, 0), "+%d Ânimo" % real, Color("#2DBE6C"), s.cam_rig.cam)
 		pw.react("happy")
 	s.hud.refresh()
 	return real
@@ -419,7 +419,7 @@ func _stall(p: PlayerState, nid: String) -> void:
 		if real > 0:
 			Audio.sfx("coin_lose")
 			if not Game.headless_sim:
-				s.hud.float_text(s.pawns[p.index].global_position + Vector3(0, 2.0, 0), "−%d" % real, Color("#FF4A5A"), s.cam_rig.cam)
+				s.hud.float_text(s.pawns[p.index].global_position + Vector3(0, 2.0, 0), "-%d" % real, Color("#FF4A5A"), s.cam_rig.cam)
 				s.hud.float_text(s.pawns[o.index].global_position + Vector3(0, 2.0, 0), "+%d" % real, GOLD, s.cam_rig.cam)
 			s.hud.refresh()
 			await s.hud.say("confete", "Barraca de [b]%s[/b]! [b]%s[/b] compra um docinho por %d moedas." % [o.display_name(), p.display_name(), real], 0.6)
@@ -524,7 +524,7 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 				var res := await hurt(o2, int(ITEM_DAMAGE["tambor"]))
 				if res >= 0:
 					o2.dice_penalty = DRUM_DICE
-			await s.hud.say("confete", "TUM-TUM-TUM! Os vizinhos ficaram zonzos: −%d no próximo dado!" % DRUM_DICE, 0.6)
+			await s.hud.say("confete", "TUM-TUM-TUM! Os vizinhos ficaram zonzos: -%d no próximo dado!" % DRUM_DICE, 0.6)
 		"lanche":
 			if p.animo >= Economy.MAX_ANIMO:
 				await s.hud.say("confete", "O Ânimo de [b]%s[/b] já está cheio! Guarde o lanche." % p.display_name(), 0.6)

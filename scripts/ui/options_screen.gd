@@ -32,7 +32,7 @@ func _build() -> void:
 	_cycle("Qualidade gráfica", "graphics", ["auto", "baixo", "alto"], ["Automática", "Leve (celular)", "Alta (PC)"])
 	_cycle("Velocidade do texto", "text_speed", [0.6, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Muito rápida"])
 	_cycle("Velocidade da CPU", "ai_speed", [0.7, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Turbo"])
-	MenuKit.button(vb, "Remapear teclado ▶", _remap_screen, 840)
+	MenuKit.button(vb, "Remapear teclado »", _remap_screen, 840)
 	MenuKit.button(vb, "Voltar", func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 840)
 	first.grab_focus.call_deferred()
 

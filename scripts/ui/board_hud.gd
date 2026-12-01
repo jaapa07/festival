@@ -192,7 +192,7 @@ func refresh() -> void:
 		for it in p.items:
 			_item_boxes[i].add_child(_icon("item_" + it, 30))
 		if p.shielded:
-			_item_boxes[i].add_child(UITheme.label("🛡", 22))
+			_item_boxes[i].add_child(UITheme.label("Escudo", 18, Color("#2F7BFF"), true))
 		if i < _animo_rows.size():
 			_refresh_animo(i, p)
 
@@ -211,7 +211,7 @@ func _refresh_animo(i: int, p: PlayerState) -> void:
 		tr.texture = full if k < p.animo else empty
 	var txt := "%d" % p.animo
 	if p.dice_penalty > 0:
-		txt += "  zonzo −%d" % p.dice_penalty
+		txt += "  zonzo -%d" % p.dice_penalty
 	if al.text != txt and not Game.reduce_motion():
 		al.pivot_offset = al.size / 2
 		var tw := al.create_tween()
@@ -310,7 +310,7 @@ func set_round(r: int, total: int, final_stretch: bool = false) -> void:
 # ------------------------------------------------------------ dialogo
 func _build_dialog() -> void:
 	_dialog = PanelContainer.new()
-	_dialog.position = Vector2(330, 760)
+	_dialog.position = Vector2(330, 690)
 	_dialog.custom_minimum_size = Vector2(1260, 190)
 	_dialog.visible = false
 	_root.add_child(_dialog)

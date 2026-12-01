@@ -95,7 +95,7 @@ func _build_ui(places: Array) -> void:
 		var nm := UITheme.label(p.display_name(), 28, UITheme.BROWN, true)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(nm)
-		row.add_child(UITheme.label("💎%d  🪙%d" % [p.crystals, p.coins], 26))
+		row.add_child(UITheme.label("%d cristais · %d moedas" % [p.crystals, p.coins], 26))
 	var st := UITheme.label("", 20, Color("#7A6A5A"))
 	var lines: Array = []
 	for p in players:

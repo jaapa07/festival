@@ -74,10 +74,19 @@ func _active() -> bool:
 		return false
 	if not (enabled or bool(Game.settings.get("touch_controls", false))):
 		return false
+	var mgs := get_tree().get_nodes_in_group("minigame")
+	if not mgs.is_empty():
+		# minigame: so durante a disputa/treino
+		var mg: MinigameBase = mgs[0]
+		return mg.phase == MinigameBase.Phase.PLAY or mg.phase == MinigameBase.Phase.PRACTICE
 	var cs := get_tree().current_scene
 	if cs is BoardSession:
-		return true
-	return not get_tree().get_nodes_in_group("minigame").is_empty()
+		# tabuleiro: so na vez de um jogador humano, quando ele precisa agir
+		var bs := cs as BoardSession
+		if bs.turn_player < 0 or bs.turn_player >= Game.players.size() or Game.players[bs.turn_player].is_ai:
+			return false
+		return bs.state in ["ITEM_PHASE", "ROLL", "MOVE"]
+	return false
 
 
 func _portrait() -> bool:
@@ -116,8 +125,29 @@ func _btn_pos(name: String) -> Vector2:
 	return Vector2(s.x + p.x, (s.y + p.y) if p.y < 0 else p.y)
 
 
+var _last_touch_ms := -100000
+
+
 func _input(event: InputEvent) -> void:
 	var s := _screen()
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		_last_touch_ms = Time.get_ticks_msec()
+	# alguns navegadores (iOS/Safari) podem entregar o toque so como clique de mouse:
+	# nesse caso converte o clique num toque para os botoes virtuais
+	elif _root.visible and event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and Time.get_ticks_msec() - _last_touch_ms > 600:
+		var mb := event as InputEventMouseButton
+		if mb.pressed and _on_virtual_control(mb.position):
+			for name in BTN:
+				if mb.position.distance_to(_btn_pos(name)) <= float(BTN[name]["r"]) * 1.5:
+					_btn_touch[99] = name
+					_press(name, true)
+					get_viewport().set_input_as_handled()
+					return
+		elif not mb.pressed and _btn_touch.has(99):
+			_press(_btn_touch[99], false)
+			_btn_touch.erase(99)
+			get_viewport().set_input_as_handled()
+			return
 	# registra toques/cliques "livres" (fora dos controles virtuais) para selecoes por toque
 	if event is InputEventMouseButton and event.pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		if not _root.visible or not _on_virtual_control((event as InputEventMouseButton).position):
@@ -133,7 +163,7 @@ func _input(event: InputEvent) -> void:
 		var pos := t.position * (s / Vector2(get_viewport().get_visible_rect().size))
 		if t.pressed:
 			for name in BTN:
-				if pos.distance_to(_btn_pos(name)) <= float(BTN[name]["r"]) * 1.25:
+				if pos.distance_to(_btn_pos(name)) <= float(BTN[name]["r"]) * 1.5:
 					_btn_touch[t.index] = name
 					_press(name, true)
 					get_viewport().set_input_as_handled()
@@ -161,7 +191,7 @@ func _input(event: InputEvent) -> void:
 func _on_virtual_control(pos: Vector2) -> bool:
 	var s := _screen()
 	for name in BTN:
-		if pos.distance_to(_btn_pos(name)) <= float(BTN[name]["r"]) * 1.25:
+		if pos.distance_to(_btn_pos(name)) <= float(BTN[name]["r"]) * 1.5:
 			return true
 	return pos.x < s.x * 0.45 and pos.y > s.y * 0.35
 

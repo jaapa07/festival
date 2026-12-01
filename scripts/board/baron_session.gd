@@ -31,7 +31,7 @@ func _ready() -> void:
 
 func _update_hearts() -> void:
 	if _heart_label:
-		_heart_label.text = "♥".repeat(hearts) + "♡".repeat(MAX_HEARTS - hearts)
+		_heart_label.text = "Corações do trio: %d/%d" % [hearts, MAX_HEARTS]
 
 
 func _opening() -> void:

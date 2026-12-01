@@ -61,6 +61,9 @@ func cover(time: float = 0.45) -> void:
 
 
 func reveal(time: float = 0.5) -> void:
+	# libera toques/cliques ja no inicio da revelacao (em aparelhos lentos a animacao demora)
+	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	covered = false
 	var t := create_tween()
 	t.tween_method(func(v: float) -> void: _mat.set_shader_parameter("progress", v), 1.0, 0.0, time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await t.finished

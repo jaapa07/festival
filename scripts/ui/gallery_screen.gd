@@ -32,8 +32,8 @@ func _ready() -> void:
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.custom_minimum_size = Vector2(580, 120)
 	vb.add_child(info)
-	var first := MenuKit.button(vb, "◀ Personagem anterior", func() -> void: _change(-1), 580)
-	MenuKit.button(vb, "Próximo personagem ▶", func() -> void: _change(1), 580)
+	var first := MenuKit.button(vb, "« Personagem anterior", func() -> void: _change(-1), 580)
+	MenuKit.button(vb, "Próximo personagem »", func() -> void: _change(1), 580)
 	MenuKit.button(vb, "Próxima animação", _next_anim, 580)
 	vb.add_child(UITheme.label("Músicas", 30, UITheme.PURPLE, true))
 	var tracks := [["menu", "Menu"], ["title", "Título"], ["minigame_calmo", "Minigame calmo"], ["minigame_tenso", "Minigame tenso"], ["victory", "Vitória"]]
@@ -43,7 +43,7 @@ func _ready() -> void:
 			tracks.append([music, Data.board_name(bid)])
 	var mb := MenuKit.button(vb, "", func() -> void: pass, 580)
 	var ti := [0]
-	var upd := func() -> void: mb.text = "♪ " + str(tracks[ti[0]][1])
+	var upd := func() -> void: mb.text = "Música: " + str(tracks[ti[0]][1])
 	upd.call()
 	mb.pressed.connect(func() -> void:
 		ti[0] = (ti[0] + 1) % tracks.size()
