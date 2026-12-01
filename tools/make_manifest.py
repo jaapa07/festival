@@ -14,6 +14,8 @@ RULES = [
     (r"^minigames/(m\d\d)/", "authored-script", "tools/blender/minigames/{0}.py", "Original do projeto"),
     (r"^vfx/textures/", "generated", "tools/make_2d_assets.py", "Original do projeto"),
     (r"^ui/icons/|^ui/icon\.svg", "authored-script", "tools/make_2d_assets.py", "Original do projeto (SVG escrito à mão)"),
+    (r"^thirdparty/polygonal_mind_cc0/", "third-party", "github.com/ToxSam/cc0-models-Polygonal-Mind (projects/christmas)", "CC0 1.0 (Polygonal Mind Open Source Initiative)"),
+    (r"^boards/castelo_festival/", "authored-script", "tools/blender/hub_castelo_festival.py", "Original do projeto"),
     (r"^ui/fonts/baloo", "third-party", "npm @fontsource/baloo-2 5.3.0", "SIL Open Font License 1.1 (LICENSE-Baloo2-OFL.txt)"),
     (r"^ui/fonts/nunito", "third-party", "npm @fontsource/nunito 5.3.0", "SIL Open Font License 1.1 (LICENSE-Nunito-OFL.txt)"),
     (r"^audio/music/", "generated", "tools/audio/compose.py (FluidSynth + FluidR3 GM)", "Composição original; soundfont FluidR3 GM (MIT)"),
@@ -55,6 +57,7 @@ def main():
         fh.write("## Terceiros\n\n| Asset | Origem | Licença |\n|---|---|---|\n")
         fh.write("| Fonte Baloo 2 (`assets/ui/fonts/baloo-2-*.woff2`) | The Baloo 2 Project Authors, via pacote npm @fontsource/baloo-2 | SIL OFL 1.1 |\n")
         fh.write("| Fonte Nunito (`assets/ui/fonts/nunito-*.woff2`) | The Nunito Project Authors, via @fontsource/nunito | SIL OFL 1.1 |\n")
+        fh.write("| 14 modelos de Natal (`assets/thirdparty/polygonal_mind_cc0/christmas/`) | Polygonal Mind, conversão GLB por ToxSam/cc0-models-Polygonal-Mind | CC0 1.0 |\n")
         fh.write("| Soundfont FluidR3 GM (usado só para renderizar as músicas; não é distribuído) | Frank Wen / pacote fluid-soundfont-gm | MIT |\n\n")
         fh.write("## Resumo por origem\n\n")
         for k, v in sorted(by.items()):
