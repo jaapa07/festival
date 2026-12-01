@@ -27,6 +27,14 @@ func _ready() -> void:
 	Audio.play_music("title")
 
 
+var _touched := false
+
+
+func _input(event: InputEvent) -> void:
+	if (event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.pressed):
+		_touched = true
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	_press.modulate.a = 0.55 + sin(_t * 3.0) * 0.45
@@ -35,7 +43,7 @@ func _process(delta: float) -> void:
 	_logo.scale = Vector2.ONE * (1.0 + sin(_t * 2.4) * 0.02)
 	if _leaving or _t < 0.6:
 		return
-	if Input.is_action_just_pressed("ui_accept") or InputRouter.any_just("a") or InputRouter.any_just("start") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+	if Input.is_action_just_pressed("ui_accept") or InputRouter.any_just("a") or InputRouter.any_just("start") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or _touched:
 		_leaving = true
 		Audio.sfx("fanfare_short")
 		Game.goto("res://scenes/menus/main_menu.tscn")

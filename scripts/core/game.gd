@@ -28,7 +28,7 @@ var arena_queue: Array = []
 var settings := {
 	"music_vol": 0.8, "sfx_vol": 0.9, "voice_vol": 0.9, "ui_vol": 0.8,
 	"fullscreen": false, "reduce_motion": false, "colorblind": false, "screen_shake": true,
-	"text_speed": 1.0, "touch_controls": false, "graphics": "auto", "ai_speed": 1.0, "language": "pt_BR", "high_contrast": false,
+	"text_speed": 1.0, "touch_controls": false, "graphics": "auto", "ui_size": "auto", "ai_speed": 1.0, "language": "pt_BR", "high_contrast": false,
 }
 var unlocks := {"boards": [], "cosmetics": [], "campaign": {}, "music": [], "characters": []}
 var headless_sim: bool = false   # simulacao automatica (testes)
@@ -122,6 +122,21 @@ func goto(path: String) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	Transition.reveal()
+
+
+## Escala da interface: maior em telas de toque (celular/tablet) para leitura e toque confortaveis.
+func ui_scale() -> float:
+	match str(settings.get("ui_size", "auto")):
+		"normal": return 1.0
+		"grande": return 1.3
+		"enorme": return 1.6
+	if is_touch_device():
+		return 1.5
+	return 1.0
+
+
+func is_touch_device() -> bool:
+	return DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios") or bool(settings.get("touch_controls", false))
 
 
 ## Celular/web usa o renderizador de compatibilidade e efeitos mais leves.

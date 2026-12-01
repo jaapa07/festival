@@ -3,11 +3,11 @@ extends CanvasLayer
 ## Aparece so em telas de toque (ou se forcado nas opcoes), durante o tabuleiro e os minigames.
 ## Controla o Jogador 1 (acoes p0_*). Nos menus o toque funciona direto como clique.
 
-const STICK_RADIUS := 130.0
-const BTN := {"a": {"pos": Vector2(-150, -170), "r": 82.0, "label": "A", "color": Color("#2DBE6C")},
-	"b": {"pos": Vector2(-300, -110), "r": 64.0, "label": "B", "color": Color("#FF4A5A")},
-	"x": {"pos": Vector2(-120, -340), "r": 58.0, "label": "X", "color": Color("#2F7BFF")},
-	"start": {"pos": Vector2(-90, 80), "r": 44.0, "label": "II", "color": Color("#7A3BFF")}}
+const STICK_RADIUS := 165.0
+const BTN := {"a": {"pos": Vector2(-180, -200), "r": 108.0, "label": "A", "color": Color("#2DBE6C")},
+	"b": {"pos": Vector2(-380, -125), "r": 84.0, "label": "B", "color": Color("#FF4A5A")},
+	"x": {"pos": Vector2(-150, -420), "r": 74.0, "label": "X", "color": Color("#2F7BFF")},
+	"start": {"pos": Vector2(-100, 230), "r": 58.0, "label": "II", "color": Color("#7A3BFF")}}
 
 var enabled := false
 var _root: Control
@@ -16,6 +16,8 @@ var _stick_touch := -1
 var _stick_vec := Vector2.ZERO
 var _btn_touch: Dictionary = {}     # index -> nome do botao
 var _pressed: Dictionary = {}
+var _rotate: Control
+var _rot_t := 0.0
 
 
 func _ready() -> void:
@@ -26,6 +28,12 @@ func _ready() -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.draw.connect(_draw_ui)
 	add_child(_root)
+	_rotate = Control.new()
+	_rotate.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_rotate.mouse_filter = Control.MOUSE_FILTER_STOP
+	_rotate.draw.connect(_draw_rotate)
+	_rotate.visible = false
+	add_child(_rotate)
 	enabled = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
 
 
@@ -38,8 +46,18 @@ func _active() -> bool:
 	return not get_tree().get_nodes_in_group("minigame").is_empty()
 
 
-func _process(_d: float) -> void:
-	var a := _active()
+func _portrait() -> bool:
+	var ws := DisplayServer.window_get_size()
+	return ws.y > ws.x * 1.05 and (enabled or OS.has_feature("web"))
+
+
+func _process(d: float) -> void:
+	var p := _portrait()
+	_rotate.visible = p
+	if p:
+		_rot_t += d
+		_rotate.queue_redraw()
+	var a := _active() and not p
 	_root.visible = a
 	if not a and (_stick_vec != Vector2.ZERO or not _pressed.is_empty()):
 		_release_all()
@@ -121,6 +139,31 @@ func _release_all() -> void:
 		_press(name, false)
 	_btn_touch.clear()
 	_stick_touch = -1
+
+
+## Tela "gire o celular": aparece com o aparelho na vertical (o jogo e em paisagem).
+func _draw_rotate() -> void:
+	var s := _screen()
+	_rotate.draw_rect(Rect2(Vector2.ZERO, s), Color("#2A1B4A"))
+	UITheme.fonts()
+	var c := s * 0.5 + Vector2(0, -90)
+	var ang := clampf(fmod(_rot_t, 2.4) / 1.2, 0.0, 1.0) * -PI / 2
+	var xf := Transform2D(ang, c)
+	_rotate.draw_set_transform_matrix(xf)
+	var body := Rect2(Vector2(-110, -190), Vector2(220, 380))
+	_rotate.draw_rect(body, Color("#FFF6E5"))
+	_rotate.draw_rect(body, Color("#FFC83D"), false, 12.0)
+	_rotate.draw_rect(Rect2(Vector2(-90, -160), Vector2(180, 300)), Color("#5FB8FF"))
+	_rotate.draw_circle(Vector2(0, 165), 12, Color("#FFC83D"))
+	_rotate.draw_set_transform_matrix(Transform2D())
+	var msg := "Gire o celular para jogar"
+	var fs := 96
+	var sz := UITheme.title_font.get_string_size(msg, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
+	_rotate.draw_string(UITheme.title_font, Vector2(s.x / 2 - sz.x / 2, s.y * 0.5 + 250), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#FFE94A"))
+	var sub := "O Festival dos Mundos é jogado com a tela deitada"
+	var fs2 := 48
+	var sz2 := UITheme.body_font.get_string_size(sub, HORIZONTAL_ALIGNMENT_CENTER, -1, fs2)
+	_rotate.draw_string(UITheme.body_font, Vector2(s.x / 2 - sz2.x / 2, s.y * 0.5 + 340), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, Color.WHITE)
 
 
 func _draw_ui() -> void:

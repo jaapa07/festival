@@ -50,6 +50,7 @@ func setup(m: Node) -> void:
 	_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_timer_panel.add_child(_timer_label)
 	_timer_panel.visible = mg.time_limit > 0
+	(func() -> void: UITheme.fit(_timer_panel, Vector2(0.5, 0.0), minf(Game.ui_scale(), 1.3))).call_deferred()
 	var xs := [24, 1500, 24, 1500]
 	var ys := [18, 18, 960, 960]
 	var k := 0
@@ -61,6 +62,8 @@ func setup(m: Node) -> void:
 		pc.position = Vector2(xs[k], ys[k])
 		pc.custom_minimum_size = Vector2(396, 96)
 		_root.add_child(pc)
+		var anc: Vector2 = [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)][k]
+		(func() -> void: UITheme.fit(pc, anc, minf(Game.ui_scale(), 1.3))).call_deferred()
 		var hb := HBoxContainer.new()
 		hb.add_theme_constant_override("separation", 12)
 		pc.add_child(hb)
@@ -196,6 +199,7 @@ func show_intro(allow_practice: bool) -> String:
 	b_pr.pressed.connect(func() -> void: _picked.emit("practice"))
 	await get_tree().process_frame
 	pc.position = Vector2(960 - pc.size.x / 2, 540 - pc.size.y / 2)
+	UITheme.fit(pc, Vector2(0.5, 0.5))
 	UITheme.pop_in(pc)
 	var result := ""
 	var cb := func(v: String) -> void: result = v
@@ -284,6 +288,7 @@ func show_results(placements: Array) -> void:
 	vb.add_child(hint)
 	await get_tree().process_frame
 	pc.position = Vector2(960 - pc.size.x / 2, 520 - pc.size.y / 2)
+	UITheme.fit(pc, Vector2(0.5, 0.5))
 	UITheme.pop_in(pc)
 	for k in rows.size():
 		UITheme.pop_in(rows[k], 0.15 + k * 0.12)
@@ -331,6 +336,7 @@ func pause_menu() -> String:
 		btns.append(b)
 	await get_tree().process_frame
 	pc.position = Vector2(960 - pc.size.x / 2, 540 - pc.size.y / 2)
+	UITheme.fit(pc, Vector2(0.5, 0.5))
 	btns[0].grab_focus()
 	var result := ""
 	var cb := func(v: String) -> void: result = v

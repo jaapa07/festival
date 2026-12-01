@@ -29,7 +29,10 @@ static func panel(parent: Control, pos: Vector2, min_size: Vector2 = Vector2.ZER
 
 ## Painel entra deslizando e os botoes aparecem em sequencia.
 static func _animate_in(pc: Control, vb: Control) -> void:
-	if not is_instance_valid(pc) or Game.reduce_motion():
+	if not is_instance_valid(pc):
+		return
+	UITheme.fit(pc, Vector2.ZERO)
+	if Game.reduce_motion():
 		return
 	var final_pos := pc.position
 	pc.position = final_pos + Vector2(-120, 0)

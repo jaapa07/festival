@@ -28,6 +28,7 @@ func _build() -> void:
 	_toggle("Tremer a tela em impactos", "screen_shake")
 	_toggle("Alto contraste na interface", "high_contrast")
 	_toggle("Controles de toque na tela (celular/tablet)", "touch_controls")
+	_cycle("Tamanho da interface", "ui_size", ["auto", "normal", "grande", "enorme"], ["Automático", "Normal", "Grande", "Enorme"])
 	_cycle("Qualidade gráfica", "graphics", ["auto", "baixo", "alto"], ["Automática", "Leve (celular)", "Alta (PC)"])
 	_cycle("Velocidade do texto", "text_speed", [0.6, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Muito rápida"])
 	_cycle("Velocidade da CPU", "ai_speed", [0.7, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Turbo"])

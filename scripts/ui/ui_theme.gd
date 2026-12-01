@@ -95,6 +95,40 @@ static func build() -> Theme:
 	return t
 
 
+## Aumenta um controle pela escala de interface (Game.ui_scale) sem sair da tela.
+## anchor: fracao do proprio tamanho que fica parada (0,0 = canto sup. esq.; 0.5,0.5 = centro).
+## Chame depois que o controle ja tiver tamanho (ex.: apos um process_frame).
+static func fit(c: Control, anchor: Vector2 = Vector2.ZERO, max_scale: float = -1.0, screen: Vector2 = Vector2(1920, 1080), margin: float = 16.0) -> void:
+	if not is_instance_valid(c):
+		return
+	var want := max_scale if max_scale > 0.0 else _ui_scale()
+	var sz := c.size
+	if sz.x < 1.0 or sz.y < 1.0:
+		return
+	var piv := sz * anchor
+	var origin := c.position + piv
+	# espaco disponivel em cada direcao a partir do pivo
+	var left := origin.x - margin
+	var right := screen.x - margin - origin.x
+	var top := origin.y - margin
+	var bottom := screen.y - margin - origin.y
+	var s := want
+	if piv.x > 0.0: s = minf(s, left / piv.x)
+	if sz.x - piv.x > 0.0: s = minf(s, right / (sz.x - piv.x))
+	if piv.y > 0.0: s = minf(s, top / piv.y)
+	if sz.y - piv.y > 0.0: s = minf(s, bottom / (sz.y - piv.y))
+	s = maxf(s, 0.4)
+	c.pivot_offset = piv
+	c.scale = Vector2(s, s)
+
+
+static func _ui_scale() -> float:
+	var ml := Engine.get_main_loop() as SceneTree
+	if ml and ml.root.has_node("Game"):
+		return float(ml.root.get_node("Game").ui_scale())
+	return 1.0
+
+
 static func rebuild() -> Theme:
 	_theme = null
 	return build()
@@ -114,11 +148,13 @@ static func label(text: String, size: int = 28, color: Color = BROWN, title: boo
 
 
 static func pop_in(c: Control, delay: float = 0.0) -> void:
-	c.pivot_offset = c.size * 0.5
-	c.scale = Vector2(0.4, 0.4)
+	var target := c.scale if c.scale.x > 0.01 else Vector2.ONE
+	if c.pivot_offset == Vector2.ZERO:
+		c.pivot_offset = c.size * 0.5
+	c.scale = target * 0.4
 	c.modulate.a = 0.0
 	var tw := c.create_tween()
 	tw.tween_interval(delay)
 	tw.set_parallel(true)
-	tw.tween_property(c, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(c, "scale", target, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(c, "modulate:a", 1.0, 0.2)

@@ -38,7 +38,7 @@ func _ready() -> void:
 	_banner.position = Vector2(160, 380)
 	_banner.visible = false
 	_root.add_child(_banner)
-	_hint = UITheme.label("", 24, UITheme.BROWN)
+	_hint = UITheme.label("", int(24 * minf(Game.ui_scale(), 1.4)), UITheme.BROWN)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.position = Vector2(560, 1010)
 	_hint.size = Vector2(800, 40)
@@ -71,6 +71,8 @@ func _build_panel(i: int) -> void:
 	var corners := [Vector2(24, 20), Vector2(1506, 20), Vector2(24, 942), Vector2(1506, 942)]
 	pc.position = corners[i]
 	_root.add_child(pc)
+	var anchors := [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]
+	(func() -> void: UITheme.fit(pc, anchors[i], minf(Game.ui_scale(), 1.35))).call_deferred()
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
 	pc.add_child(hb)
@@ -241,6 +243,7 @@ func _build_round() -> void:
 	_round_label = UITheme.label("Rodada 1/10", 34, Color.WHITE, true)
 	_round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pc.add_child(_round_label)
+	(func() -> void: UITheme.fit(pc, Vector2(0.5, 0.0), minf(Game.ui_scale(), 1.3))).call_deferred()
 
 
 func set_round(r: int, total: int, final_stretch: bool = false) -> void:
@@ -256,6 +259,7 @@ func _build_dialog() -> void:
 	_dialog.custom_minimum_size = Vector2(1260, 190)
 	_dialog.visible = false
 	_root.add_child(_dialog)
+	_dialog.resized.connect(func() -> void: UITheme.fit(_dialog, Vector2(0.5, 1.0), minf(Game.ui_scale(), 1.4)))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 18)
 	_dialog.add_child(hb)
@@ -382,6 +386,7 @@ func choose(player_idx: int, title: String, options: Array, ai_pick: int = 0, al
 		vb.add_child(UITheme.label("B: voltar", 20, Color("#9A8A7A")))
 	await get_tree().process_frame
 	panel.position = Vector2(960 - panel.size.x / 2, 540 - panel.size.y / 2 + 60)
+	UITheme.fit(panel, Vector2(0.5, 0.5))
 	UITheme.pop_in(panel)
 	var sel := 0
 	while sel < buttons.size() and buttons[sel].disabled:
@@ -476,6 +481,7 @@ func roulette(title: String, options: Array, result: int, colors: Array = []) ->
 		labels.append(pc)
 	await get_tree().process_frame
 	panel.position = Vector2(960 - panel.size.x / 2, 520 - panel.size.y / 2)
+	UITheme.fit(panel, Vector2(0.5, 0.5))
 	UITheme.pop_in(panel)
 	var n := options.size()
 	var total := n * 3 + result + 1

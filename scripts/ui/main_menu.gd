@@ -31,11 +31,13 @@ func _ready() -> void:
 	MenuKit.button(row, "Galeria", func() -> void: Game.goto("res://scenes/menus/gallery.tscn"), 160)
 	MenuKit.button(row, "Opções", func() -> void: Game.goto("res://scenes/menus/options.tscn"), 160)
 	MenuKit.button(row, "Créditos", func() -> void: Game.goto("res://scenes/menus/credits.tscn"), 160)
-	MenuKit.button(vb, "Sair do jogo", func() -> void: get_tree().quit())
+	if not OS.has_feature("web") and not OS.has_feature("mobile"):
+		MenuKit.button(vb, "Sair do jogo", func() -> void: get_tree().quit())
 	first.grab_focus.call_deferred()
 	Audio.play_music("menu")
 	var tip := UITheme.label("Teclado: setas/WASD + Enter/Espaço · Controle: direcional + A · B/Esc volta", 22, Color.WHITE, false, 8)
 	tip.position = Vector2(80, 1030)
+	tip.visible = not Game.is_touch_device()
 	ui.add_child(tip)
 
 
