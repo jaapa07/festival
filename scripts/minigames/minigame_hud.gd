@@ -4,6 +4,8 @@ extends CanvasLayer
 
 signal _picked(v: String)
 
+var _pick := ""
+
 var mg: Node
 var _root: Control
 var _timer_label: Label
@@ -203,7 +205,8 @@ func show_intro(allow_practice: bool) -> String:
 	UITheme.fit(pc, Vector2(0.5, 0.5))
 	UITheme.pop_in(pc)
 	var result := ""
-	var cb := func(v: String) -> void: result = v
+	_pick = ""
+	var cb := func(v: String) -> void: _pick = v
 	_picked.connect(cb)
 	var t := 0.0
 	var all_ai := true
@@ -211,6 +214,9 @@ func show_intro(allow_practice: bool) -> String:
 		if not Game.players[int(i)].is_ai:
 			all_ai = false
 	while result == "":
+		if _pick != "":
+			result = _pick
+			break
 		await get_tree().process_frame
 		t += get_process_delta_time()
 		if t < 0.4:
@@ -344,10 +350,14 @@ func pause_menu() -> String:
 	UITheme.fit(pc, Vector2(0.5, 0.5))
 	btns[0].grab_focus()
 	var result := ""
-	var cb := func(v: String) -> void: result = v
+	_pick = ""
+	var cb := func(v: String) -> void: _pick = v
 	_picked.connect(cb)
 	var sel := 0
 	while result == "":
+		if _pick != "":
+			result = _pick
+			break
 		await get_tree().process_frame
 		if InputRouter.any_just("down", Game.humans()):
 			sel = (sel + 1) % btns.size()

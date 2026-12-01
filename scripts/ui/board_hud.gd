@@ -4,6 +4,8 @@ extends CanvasLayer
 
 signal _menu_done(idx: int)
 
+var _menu_pick := -2
+
 var session: Node
 var panels: Array[Control] = []
 var _coin_labels: Array[Label] = []
@@ -451,12 +453,16 @@ func choose(player_idx: int, title: String, options: Array, ai_pick: int = 0, al
 		sel += 1
 	sel = mini(sel, buttons.size() - 1)
 	var result := -2
-	var cb := func(i: int) -> void: result = i
+	_menu_pick = -2
+	var cb := func(i: int) -> void: _menu_pick = i
 	_menu_done.connect(cb)
 	var t := 0.0
 	var ai_delay := 0.7 / maxf(float(Game.settings.get("ai_speed", 1.0)), 0.2)
 	var ai_moves: int = 0
 	while result == -2:
+		if _menu_pick != -2:
+			result = _menu_pick
+			break
 		for i in buttons.size():
 			var b := buttons[i]
 			if i == sel:
