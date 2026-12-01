@@ -27,6 +27,8 @@ func _build() -> void:
 	_toggle("Reduzir movimento (sem tremidas/câmera lenta)", "reduce_motion")
 	_toggle("Tremer a tela em impactos", "screen_shake")
 	_toggle("Alto contraste na interface", "high_contrast")
+	_toggle("Controles de toque na tela (celular/tablet)", "touch_controls")
+	_cycle("Qualidade gráfica", "graphics", ["auto", "baixo", "alto"], ["Automática", "Leve (celular)", "Alta (PC)"])
 	_cycle("Velocidade do texto", "text_speed", [0.6, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Muito rápida"])
 	_cycle("Velocidade da CPU", "ai_speed", [0.7, 1.0, 1.6, 2.5], ["Lenta", "Normal", "Rápida", "Turbo"])
 	MenuKit.button(vb, "Remapear teclado ▶", _remap_screen, 840)
@@ -71,20 +73,22 @@ func _toggle(label: String, key: String) -> Button:
 func _cycle(label: String, key: String, values: Array, names: Array) -> Button:
 	var b := MenuKit.button(vb, "", func() -> void: pass, 840)
 	var upd := func() -> void:
-		var i := _closest(values, float(Game.settings[key]))
+		var i := _closest(values, Game.settings[key])
 		b.text = "%s: %s" % [label, names[i]]
 	upd.call()
 	b.pressed.connect(func() -> void:
-		var i := (_closest(values, float(Game.settings[key])) + 1) % values.size()
+		var i := (_closest(values, Game.settings[key]) + 1) % values.size()
 		Game.set_setting(key, values[i])
 		upd.call())
 	return b
 
 
-func _closest(values: Array, v: float) -> int:
+func _closest(values: Array, v: Variant) -> int:
+	if v is String:
+		return maxi(0, values.find(v))
 	var best := 0
 	for i in values.size():
-		if absf(float(values[i]) - v) < absf(float(values[best]) - v):
+		if absf(float(values[i]) - float(v)) < absf(float(values[best]) - float(v)):
 			best = i
 	return best
 

@@ -62,6 +62,7 @@ func configure(id: String, k: String, teams_or_pair: Array, ctx: String = "arena
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_to_group("minigame")
 	if minigame_id == "":
 		# executado direto (F6 / testes): configura com jogadores padrao
 		if Game.players.is_empty():

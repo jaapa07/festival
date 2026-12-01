@@ -28,7 +28,7 @@ var arena_queue: Array = []
 var settings := {
 	"music_vol": 0.8, "sfx_vol": 0.9, "voice_vol": 0.9, "ui_vol": 0.8,
 	"fullscreen": false, "reduce_motion": false, "colorblind": false, "screen_shake": true,
-	"text_speed": 1.0, "ai_speed": 1.0, "language": "pt_BR", "high_contrast": false,
+	"text_speed": 1.0, "touch_controls": false, "graphics": "auto", "ai_speed": 1.0, "language": "pt_BR", "high_contrast": false,
 }
 var unlocks := {"boards": [], "cosmetics": [], "campaign": {}, "music": [], "characters": []}
 var headless_sim: bool = false   # simulacao automatica (testes)
@@ -122,6 +122,16 @@ func goto(path: String) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	Transition.reveal()
+
+
+## Celular/web usa o renderizador de compatibilidade e efeitos mais leves.
+func low_end() -> bool:
+	var g := str(settings.get("graphics", "auto"))
+	if g == "baixo":
+		return true
+	if g == "alto":
+		return false
+	return OS.has_feature("mobile") or OS.has_feature("web") or str(ProjectSettings.get_setting_with_override("rendering/renderer/rendering_method")) != "forward_plus"
 
 
 func reduce_motion() -> bool:

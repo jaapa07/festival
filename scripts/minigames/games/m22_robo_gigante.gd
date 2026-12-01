@@ -7,7 +7,7 @@ extends MinigameBase
 ## O trio tem 2 vidas cada. Se alguem do trio estiver de pe ao fim de 30 s, o trio vence.
 
 const ROBOT_POS := Vector3(0, 0, -9.5)
-const ROBOT_SCALE := 0.85
+const ROBOT_SCALE := 1.15
 const X_HALF := 7.6
 const Z_MIN := -4.7
 const Z_MAX := 5.7
@@ -17,7 +17,7 @@ const ROLL_SPEED := 12.0
 const ROLL_START := 9.8
 const WAVE_SPEED := 10.0
 const WAVE_ORIGIN := Vector3(0, 0, -5.4)
-const COOLDOWN := 0.25
+const COOLDOWN := 0.35
 const HEARTS := 2
 
 enum { IDLE, WINDUP, ACTIVE }
@@ -61,8 +61,8 @@ var ai_goal: Array = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
 
 func _init() -> void:
 	time_limit = 30.0
-	camera_pos = Vector3(0, 10.5, 15.0)
-	camera_look = Vector3(0, 2.6, -3.0)
+	camera_pos = Vector3(0, 8.6, 13.2)
+	camera_look = Vector3(0, 3.0, -3.2)
 
 
 func _band_center(b: int) -> float:
@@ -78,10 +78,8 @@ func _pattern_bands(p: int) -> Array:
 
 
 func _setup_scene() -> void:
-	var we := make_environment(Color("#4FA8FF"), Color("#D8F2FF"), Color("#8FD06A"), 1.25, 0.6)
-	we.environment.fog_enabled = true
-	we.environment.fog_light_color = Color("#D8F2FF")
-	we.environment.fog_density = 0.003
+	var we := make_environment(Color("#3F8FFF"), Color("#BFE6FF"), Color("#8FD06A"), 1.1, 0.45)
+	we.environment.tonemap_exposure = 0.92
 	var level := load_prop("res://assets/minigames/m22/m22.glb")
 	gears.clear()
 	for n in level.find_children("dyn_gear_*", "Node3D", true, false):
@@ -393,7 +391,7 @@ func _hit(idx: int, push: Vector3) -> void:
 	hearts[idx] -= 1
 	scores[idx] = float(hearts[idx])
 	scores[pilot] += 1.0
-	invuln[idx] = 1.2
+	invuln[idx] = 1.6
 	av.push(push)
 	Audio.sfx("bonk")
 	Fx.spawn(arena, "sparkle", av.global_position + Vector3(0, 0.8, 0))
@@ -461,7 +459,7 @@ func _animate_robot(delta: float) -> void:
 	robot.position.y = lerpf(robot.position.y, ROBOT_POS.y + bob, k)
 	# fumaca dos escapamentos de vez em quando
 	if fmod(_clock, 1.6) < delta:
-		Fx.spawn(arena, "smoke", ROBOT_POS + Vector3(randf_range(-0.7, 0.7), 7.0, -1.6), 0.4)
+		Fx.spawn(arena, "smoke", ROBOT_POS + Vector3(randf_range(-0.9, 0.9), 9.4, -2.0), 0.4)
 
 
 func _shake(amount: float) -> void:

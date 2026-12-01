@@ -1,0 +1,218 @@
+{
+ "_comment": "Decoracoes CC0 (Polygonal Mind Christmas pack) posicionadas a mao.",
+ "props": [
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/XmasTree.glb",
+   "near": "L0",
+   "offset": [
+    -2.0,
+    0,
+    1.9
+   ],
+   "scale": 0.55,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/Present01.glb",
+   "near": "L0",
+   "offset": [
+    -1.0,
+    0,
+    1.5
+   ],
+   "rot_y": 20,
+   "scale": 0.4,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/Present02.glb",
+   "near": "L0",
+   "offset": [
+    -2.9,
+    0,
+    1.3
+   ],
+   "rot_y": -30,
+   "scale": 0.35,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/Present03.glb",
+   "near": "L0",
+   "offset": [
+    -1.8,
+    0,
+    3.0
+   ],
+   "rot_y": 60,
+   "scale": 0.33,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/PresentSackXmas01.glb",
+   "near": "L23",
+   "offset": [
+    -0.5,
+    0,
+    -1.6
+   ],
+   "scale": 0.4,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/PresentSackXmas02.glb",
+   "near": "L23",
+   "offset": [
+    0.6,
+    0,
+    -1.7
+   ],
+   "rot_y": 40,
+   "scale": 0.36,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/SnowBall.glb",
+   "near": "F3",
+   "offset": [
+    0,
+    0,
+    1.3
+   ],
+   "scale": 1.4,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane.glb",
+   "near": "L2",
+   "offset": [
+    0.9,
+    0,
+    1.0
+   ],
+   "scale": 1.7,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane.glb",
+   "near": "L2",
+   "offset": [
+    -0.9,
+    0,
+    1.0
+   ],
+   "scale": 1.7,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane.glb",
+   "near": "L10",
+   "offset": [
+    1.0,
+    0,
+    0.9
+   ],
+   "scale": 1.7,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane.glb",
+   "near": "L10",
+   "offset": [
+    1.0,
+    0,
+    -0.9
+   ],
+   "scale": 1.7,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane.glb",
+   "near": "L21",
+   "offset": [
+    0.9,
+    0,
+    -1.0
+   ],
+   "scale": 1.7,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane.glb",
+   "near": "L21",
+   "offset": [
+    -0.9,
+    0,
+    -1.0
+   ],
+   "scale": 1.7,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane.glb",
+   "near": "L29",
+   "offset": [
+    -1.0,
+    0,
+    0.9
+   ],
+   "scale": 1.7,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane.glb",
+   "near": "L29",
+   "offset": [
+    -1.0,
+    0,
+    -0.9
+   ],
+   "scale": 1.7,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/Lamp01.glb",
+   "near": "L5",
+   "offset": [
+    1.0,
+    0,
+    1.0
+   ],
+   "scale": 0.45,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/Lamp01.glb",
+   "near": "L14",
+   "offset": [
+    1.0,
+    0,
+    -1.0
+   ],
+   "scale": 0.45,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/Lamp01.glb",
+   "near": "L24",
+   "offset": [
+    -1.0,
+    0,
+    -1.0
+   ],
+   "scale": 0.45,
+   "z_up": true
+  },
+  {
+   "glb": "res://assets/thirdparty/polygonal_mind_cc0/christmas/Lamp01.glb",
+   "near": "L33",
+   "offset": [
+    -1.0,
+    0,
+    1.0
+   ],
+   "scale": 0.45,
+   "z_up": true
+  }
+ ]
+}

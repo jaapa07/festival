@@ -159,7 +159,11 @@ static func _make(d: Dictionary, one_shot: bool) -> GPUParticles3D:
 static func spawn(parent: Node, kind: String, pos: Vector3, scale: float = 1.0) -> GPUParticles3D:
 	if Game.headless_sim or parent == null or not DEFS.has(kind):
 		return null
-	var p := _make(DEFS[kind], true)
+	var d: Dictionary = DEFS[kind]
+	if Game.low_end():
+		d = d.duplicate()
+		d["amount"] = maxi(4, int(d["amount"]) / 2)
+	var p := _make(d, true)
 	parent.add_child(p)
 	p.global_position = pos
 	p.scale = Vector3.ONE * scale
@@ -174,6 +178,9 @@ static func ambient(parent: Node, kind: String, center: Vector3 = Vector3.ZERO) 
 	if not AMBIENT.has(kind):
 		return null
 	var d: Dictionary = AMBIENT[kind]
+	if Game.low_end():
+		d = d.duplicate()
+		d["amount"] = maxi(10, int(d["amount"]) / 3)
 	var p := _make(d, false)
 	parent.add_child(p)
 	p.position = center + Vector3(0, float(d.get("height", 0.0)), 0)

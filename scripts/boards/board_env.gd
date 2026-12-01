@@ -53,6 +53,39 @@ func _ready() -> void:
 		_scan(diorama)
 	for a in cfg.get("ambient", []):
 		Fx.ambient(self, str(a))
+	_load_extras(data)
+
+
+## Decoracoes extras (assets de terceiros CC0) em data/boards/<id>_extras.json, posicionadas
+## a mao em relacao a nos do grafo: {"glb", "near", "offset":[x,y,z], "rot_y", "scale", "z_up"}.
+func _load_extras(data: Dictionary) -> void:
+	var f := FileAccess.open("res://data/boards/%s_extras.json" % board_id, FileAccess.READ)
+	if f == null:
+		return
+	var ex: Variant = JSON.parse_string(f.get_as_text())
+	if not (ex is Dictionary):
+		return
+	var nodes: Dictionary = data.get("nodes", {})
+	for e in ex.get("props", []):
+		var path := str(e.get("glb", ""))
+		if not ResourceLoader.exists(path):
+			continue
+		var holder := Node3D.new()
+		holder.name = "Extra_" + path.get_file().get_basename()
+		add_child(holder)
+		var base := Vector3.ZERO
+		if nodes.has(str(e.get("near", ""))):
+			var pp: Array = nodes[str(e["near"])]["pos"]
+			base = Vector3(float(pp[0]), float(pp[1]), float(pp[2]))
+		var off: Array = e.get("offset", [0, 0, 0])
+		holder.position = base + Vector3(float(off[0]), float(off[1]), float(off[2]))
+		holder.rotation_degrees.y = float(e.get("rot_y", 0.0))
+		holder.scale = Vector3.ONE * float(e.get("scale", 1.0))
+		var m: Node3D = (load(path) as PackedScene).instantiate()
+		holder.add_child(m)
+		if bool(e.get("z_up", false)):
+			m.rotation_degrees.x = 90.0
+		Toon.apply(m, true, 0.15)
 
 
 func _board_json() -> Dictionary:
@@ -97,6 +130,10 @@ func _make_env(cfg: Dictionary) -> void:
 		env.fog_density = float(cfg.get("fog_density", 0.0015))
 		env.fog_sky_affect = 0.0
 		env.fog_aerial_perspective = 0.4
+	if Game.low_end():
+		env.ssao_enabled = false
+		env.glow_enabled = false
+		env.fog_enabled = false
 	we.environment = env
 	add_child(we)
 	sun = DirectionalLight3D.new()
@@ -108,6 +145,9 @@ func _make_env(cfg: Dictionary) -> void:
 	sun.shadow_blur = 1.5
 	sun.directional_shadow_max_distance = 70
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	if Game.low_end():
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		sun.directional_shadow_max_distance = 40
 	add_child(sun)
 
 

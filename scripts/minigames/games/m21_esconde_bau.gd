@@ -51,10 +51,8 @@ func _chest_pos(k: int) -> Vector3:
 
 
 func _setup_scene() -> void:
-	var we := make_environment(Color("#5A8CFF"), Color("#FFC79A"), Color("#F2D59B"), 1.15, 0.55)
-	we.environment.fog_enabled = true
-	we.environment.fog_light_color = Color("#FFC79A")
-	we.environment.fog_density = 0.003
+	var we := make_environment(Color("#4A78E8"), Color("#FFB98A"), Color("#E8C88A"), 0.95, 0.4)
+	we.environment.tonemap_exposure = 0.9
 	load_prop("res://assets/minigames/m21/m21.glb")
 	var sb := StaticBody3D.new()
 	var cs := CollisionShape3D.new()
@@ -481,7 +479,7 @@ func _reveal() -> void:
 			_pop_out(occ, k, true)
 			Fx.spawn(arena, "firework", _chest_pos(k) + Vector3(0, 1.5, 0), 0.6)
 	var hunter_won := _hunter_won()
-	sign_label.text = "Cacador venceu!" if hunter_won else "O trio escapou!"
+	sign_label.text = "Caçador venceu!" if hunter_won else "O trio escapou!"
 	if any:
 		Audio.sfx("fanfare_short")
 	await get_tree().create_timer(2.2).timeout
