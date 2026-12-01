@@ -28,7 +28,15 @@ func _run() -> void:
 				p.ai_level = (lvl + p.index) % 3 if lvl < 0 else lvl
 			var kind := str(info["type"])
 			var teams: Array = [0, 1] if kind == "duel" else ([0, 0, 1, 1] if kind == "2v2" else ([0, 1, 1, 1] if kind == "1v3" else [0, 1, 2, 3]))
-			var mg: MinigameBase = (load(str(info["scene"])) as PackedScene).instantiate()
+			var ps := load(str(info["scene"])) as PackedScene
+			var inst: Node = ps.instantiate() if ps else null
+			if not (inst is MinigameBase):
+				fails += 1
+				print("MG %s FALHOU: cena/script nao carrega" % id)
+				if inst:
+					inst.free()
+				continue
+			var mg: MinigameBase = inst
 			mg.configure(id, kind, teams, "board")
 			var t0 := Time.get_ticks_msec()
 			add_child(mg)
