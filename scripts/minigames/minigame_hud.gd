@@ -46,7 +46,7 @@ func setup(m: Node) -> void:
 	_timer_panel.position = Vector2(880, 18)
 	_timer_panel.custom_minimum_size = Vector2(160, 80)
 	_root.add_child(_timer_panel)
-	_timer_label = UITheme.label("30", 52, UITheme.BROWN, true)
+	_timer_label = UITheme.label(str(int(mg.time_limit)), 52, UITheme.BROWN, true)
 	_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_timer_panel.add_child(_timer_label)
 	_timer_panel.visible = mg.time_limit > 0

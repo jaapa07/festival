@@ -210,10 +210,11 @@ func end_game() -> void:
 
 func _finish() -> void:
 	Audio.sfx("whistle")
+	var prev_scale := Engine.time_scale
 	if not Game.reduce_motion():
-		Engine.time_scale = 0.35
+		Engine.time_scale = prev_scale * 0.35
 	await hud.big_text("FIM!", Color("#FF4A5A"), 0.5)
-	Engine.time_scale = 1.0
+	Engine.time_scale = prev_scale
 	var placements := _compute_placements()
 	for i in 4:
 		if not (i in participants):
