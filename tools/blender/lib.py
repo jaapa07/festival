@@ -18,7 +18,11 @@ ASSETS = os.path.join(ROOT, "assets")
 
 
 # ---------------------------------------------------------------- cena
+_MATS = {}
+
+
 def reset():
+    _MATS.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for c in (bpy.data.actions, bpy.data.materials, bpy.data.meshes):
         for item in list(c):
@@ -34,12 +38,9 @@ def hexcol(h, a=1.0):
     return (lin(r), lin(g), lin(b), a)
 
 
-_MATS = {}
-
-
 def mat(name, color, rough=0.55, metal=0.0, emit=None, emit_strength=1.0, alpha=1.0):
     key = (name, color, rough, metal, emit, alpha)
-    if key in _MATS and _MATS[key].name in bpy.data.materials:
+    if key in _MATS:
         return _MATS[key]
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -322,6 +323,19 @@ def export_glb(path, animations=False):
         kw.update(export_animations=False, export_skins=False)
     bpy.ops.export_scene.gltf(**kw)
     print("EXPORTED", path)
+
+
+ANIM_PREFIXES = ("spin_", "bob_", "sway_", "drift_", "glow_", "water_", "draw_", "dyn_")
+
+
+def merge_static(name="static"):
+    """Une todos os objetos estaticos (sem prefixo de animacao) num unico objeto (menos draw calls)."""
+    statics = [o for o in bpy.data.objects if o.type == "MESH" and not o.name.lower().startswith(ANIM_PREFIXES) and o.parent is None]
+    if len(statics) < 2:
+        return
+    for o in statics:
+        apply_all(o)
+    join(statics, name)
 
 
 def uv_unwrap_all():

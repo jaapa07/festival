@@ -1,0 +1,119 @@
+extends Node
+## Autoload "Game": configuracao da partida, jogadores, preferencias e navegacao.
+
+signal coins_changed(player: int, delta: int)
+signal crystals_changed(player: int, delta: int)
+signal items_changed(player: int)
+signal settings_changed
+
+const MODES := {
+	"classic": "Festa Clássica",
+	"arena": "Arena de Minigames",
+	"teams": "Festa em Duplas",
+	"caravan": "Caravana do Festival",
+	"baron": "Fuja do Barão",
+	"campaign": "Campanha",
+}
+
+var mode: String = "classic"
+var board_id: String = "porto_nuvens"
+var rounds: int = 10
+var bonus_enabled: bool = true
+var ai_level: int = 1
+var players: Array[PlayerState] = []
+var campaign_stage: Dictionary = {}     # contexto quando a partida vem da campanha
+var last_results: Dictionary = {}
+var arena_queue: Array = []
+
+var settings := {
+	"music_vol": 0.8, "sfx_vol": 0.9, "voice_vol": 0.9, "ui_vol": 0.8,
+	"fullscreen": false, "reduce_motion": false, "colorblind": false, "screen_shake": true,
+	"text_speed": 1.0, "ai_speed": 1.0, "language": "pt_BR", "high_contrast": false,
+}
+var unlocks := {"boards": [], "cosmetics": [], "campaign": {}, "music": []}
+var headless_sim: bool = false   # simulacao automatica (testes)
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	Save.load_all()
+	apply_settings()
+	get_tree().root.theme = UITheme.build()
+
+
+func default_players(humans: int = 1) -> void:
+	players.clear()
+	var chars: Array = Data.playable.duplicate()
+	for i in 4:
+		var p := PlayerState.new()
+		p.index = i
+		p.character_id = str(chars[i])
+		p.is_ai = i >= humans
+		p.ai_level = ai_level
+		p.device = i
+		players.append(p)
+
+
+func reset_for_match() -> void:
+	for p in players:
+		p.coins = Economy.START_COINS
+		p.crystals = 0
+		p.items.clear()
+		p.space_id = ""
+		p.prev_space_id = ""
+		p.shielded = false
+		p.key_active = false
+		for k in p.stats:
+			p.stats[k] = 0
+
+
+func humans() -> Array:
+	var out: Array = []
+	for p in players:
+		if not p.is_ai:
+			out.append(p.index)
+	if out.is_empty():
+		out.append(0)
+	return out
+
+
+func is_board_unlocked(id: String) -> bool:
+	return bool(Data.boards.get(id, {}).get("unlocked", false)) or id in unlocks["boards"]
+
+
+func unlock(kind: String, id: String) -> bool:
+	if not unlocks.has(kind):
+		unlocks[kind] = []
+	if id in unlocks[kind]:
+		return false
+	unlocks[kind].append(id)
+	Save.save_all()
+	return true
+
+
+func set_setting(key: String, value: Variant) -> void:
+	settings[key] = value
+	apply_settings()
+	Save.save_all()
+	settings_changed.emit()
+
+
+func apply_settings() -> void:
+	Audio.apply_volumes()
+	if not headless_sim and DisplayServer.get_name() != "headless":
+		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if settings["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED
+		if DisplayServer.window_get_mode() != want:
+			DisplayServer.window_set_mode(want)
+
+
+func goto(path: String) -> void:
+	get_tree().paused = false
+	await Transition.cover()
+	get_tree().change_scene_to_file(path)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	Transition.reveal()
+
+
+func reduce_motion() -> bool:
+	return bool(settings.get("reduce_motion", false))

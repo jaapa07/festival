@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/boards/board_env.gd" id="1"]
+
+[node name="Env_arquipelago_coral" type="Node3D"]
+script = ExtResource("1")
+board_id = "arquipelago_coral"

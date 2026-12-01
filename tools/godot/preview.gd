@@ -33,9 +33,16 @@ func _run() -> void:
 	sun.shadow_enabled = true
 	sun.light_energy = 1.3
 	vp.add_child(sun)
-	var res: Resource = load(src)
-	var inst: Node3D = (res as PackedScene).instantiate()
+	var inst := Node3D.new()
 	vp.add_child(inst)
+	var srcs := src.split(",")
+	var cols := ceili(sqrt(srcs.size()))
+	for i in srcs.size():
+		var child: Node3D = (load(srcs[i]) as PackedScene).instantiate()
+		inst.add_child(child)
+		child.position = Vector3((i % cols) * 1.4, 0, (i / cols) * 1.4)
+		if srcs.size() > 1:
+			Toon.apply(child, true, 0.3)
 	var cam := Camera3D.new()
 	vp.add_child(cam)
 	var aabb := _aabb(inst)
@@ -45,6 +52,7 @@ func _run() -> void:
 	cam.look_at(c)
 	if anim != "":
 		var ap: AnimationPlayer = inst.find_child("AnimationPlayer", true, false)
+		pass
 		if ap:
 			print("ANIMS: ", ap.get_animation_list())
 			if ap.has_animation(anim):

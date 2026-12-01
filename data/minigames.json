@@ -1,0 +1,222 @@
+{
+ "minigames": {
+  "m01": {
+   "name": "Corrida das Lanternas",
+   "type": "ffa",
+   "desc": "Corra pela pista desviando dos pêndulos de lanterna. O primeiro a cruzar a linha vence!",
+   "controls": "Analógico/WASD: mover · A: pular",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m01/m01.tscn"
+  },
+  "m02": {
+   "name": "Ponte de Espuma",
+   "type": "ffa",
+   "desc": "As plataformas de espuma afundam quando você pisa. Seja o último em pé!",
+   "controls": "Analógico: mover · A: pular",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m02/m02.tscn"
+  },
+  "m03": {
+   "name": "Colheita Lunar",
+   "type": "ffa",
+   "desc": "Pegue as frutas lunares e entregue no seu cesto. Quem entregar mais vence.",
+   "controls": "Analógico: mover · A: pegar/entregar",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m03/m03.tscn"
+  },
+  "m04": {
+   "name": "Mosaico da Memória",
+   "type": "ffa",
+   "desc": "Memorize a sequência de símbolos e repita-a. Erre e você sai da rodada.",
+   "controls": "Direcionais: escolher símbolo",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m04/m04.tscn"
+  },
+  "m05": {
+   "name": "Torre de Caixas",
+   "type": "ffa",
+   "desc": "Solte caixas na sua torre no momento certo. A torre mais alta e estável vence.",
+   "controls": "A: soltar caixa",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m05/m05.tscn"
+  },
+  "m06": {
+   "name": "Ritmo das Engrenagens",
+   "type": "ffa",
+   "desc": "Aperte no tempo exato em que cada engrenagem passa pelo marcador.",
+   "controls": "A: bater no ritmo",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m06/m06.tscn"
+  },
+  "m07": {
+   "name": "Pinball do Cometa",
+   "type": "ffa",
+   "desc": "Cada um defende seu lado da mesa. Faça pontos e não deixe a bola cair no seu gol!",
+   "controls": "A: acionar a palheta",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m07/m07.tscn"
+  },
+  "m08": {
+   "name": "Panelaço",
+   "type": "ffa",
+   "desc": "Ingredientes caem na frigideira gigante. Pegue os bons e fuja das pimentas!",
+   "controls": "Analógico: mover",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m08/m08.tscn"
+  },
+  "m09": {
+   "name": "Labirinto Inclinado",
+   "type": "ffa",
+   "desc": "Incline seu labirinto para levar a bolinha até o buraco final.",
+   "controls": "Analógico: inclinar",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m09/m09.tscn"
+  },
+  "m10": {
+   "name": "Pique-Neve",
+   "type": "ffa",
+   "desc": "Arena de gelo escorregadio! Empurre os rivais para fora e fique na pista.",
+   "controls": "Analógico: mover · A: investida",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m10/m10.tscn"
+  },
+  "m11": {
+   "name": "Tiro ao Balão",
+   "type": "ffa",
+   "desc": "Mire nos balões que sobem. Balões dourados valem mais!",
+   "controls": "Analógico: mirar · A: disparar",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m11/m11.tscn"
+  },
+  "m12": {
+   "name": "Kart de Papelão",
+   "type": "ffa",
+   "desc": "Uma volta rápida num circuito de papelão. Pegue os turbos!",
+   "controls": "Analógico: virar · A: acelerar",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m12/m12.tscn"
+  },
+  "m13": {
+   "name": "Farol Perdido",
+   "type": "2v2",
+   "desc": "Um guia enxerga o mapa e indica o caminho; o navegador conduz o barco até o farol.",
+   "controls": "Guia: direcionais (sinalizar) · Navegador: analógico",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m13/m13.tscn"
+  },
+  "m14": {
+   "name": "Correio Aéreo",
+   "type": "2v2",
+   "desc": "Em dupla, carreguem as encomendas até a caixa postal da equipe.",
+   "controls": "Analógico: mover · A: pegar/soltar",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m14/m14.tscn"
+  },
+  "m15": {
+   "name": "Cozinha Orbital",
+   "type": "2v2",
+   "desc": "Montem os pedidos combinando os ingredientes certos antes do tempo acabar.",
+   "controls": "Analógico: mover · A: pegar/entregar",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m15/m15.tscn"
+  },
+  "m16": {
+   "name": "Cabo de Guerra no Lago",
+   "type": "2v2",
+   "desc": "Martele o botão no ritmo para puxar a outra dupla para dentro do lago!",
+   "controls": "A: puxar (no ritmo)",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m16/m16.tscn"
+  },
+  "m17": {
+   "name": "Barco a Remo",
+   "type": "2v2",
+   "desc": "Remem sincronizados: cada um rema um lado do barco. Primeira dupla na boia vence.",
+   "controls": "A: remar",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m17/m17.tscn"
+  },
+  "m18": {
+   "name": "Pinturas Rivais",
+   "type": "2v2",
+   "desc": "Pinte o chão com a cor da sua equipe. Mais área pintada vence!",
+   "controls": "Analógico: mover",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m18/m18.tscn"
+  },
+  "m19": {
+   "name": "Guardião da Ponte",
+   "type": "1v3",
+   "desc": "O guardião abre alçapões na ponte. O trio precisa atravessar!",
+   "controls": "Guardião: direcionais escolhem a fileira · A: abrir · Trio: analógico + A pular",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m19/m19.tscn"
+  },
+  "m20": {
+   "name": "Caçador de Cometas",
+   "type": "1v3",
+   "desc": "O caçador lança cometas anunciados por sombras. O trio coleta estrelinhas e desvia!",
+   "controls": "Caçador: mira + A lançar · Trio: analógico",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m20/m20.tscn"
+  },
+  "m21": {
+   "name": "Esconde-Esconde no Baú",
+   "type": "1v3",
+   "desc": "O trio escolhe baús para se esconder; o caçador tem três tentativas.",
+   "controls": "Direcionais: escolher baú · A: confirmar",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m21/m21.tscn"
+  },
+  "m22": {
+   "name": "Robô Gigante",
+   "type": "1v3",
+   "desc": "O solo pilota um robô gigante com golpes anunciados. O trio sobrevive até o fim!",
+   "controls": "Robô: direcionais escolhem o golpe · Trio: analógico + A pular",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m22/m22.tscn"
+  },
+  "m23": {
+   "name": "Duelo de Reflexo",
+   "type": "duel",
+   "desc": "Espere o sinal da lanterna... e saque! Quem apertar antes perde.",
+   "controls": "A: sacar",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m23/m23.tscn"
+  },
+  "m24": {
+   "name": "Duelo de Braço de Ferro",
+   "type": "duel",
+   "desc": "Martele o botão para vencer, mas cuidado com a estamina!",
+   "controls": "A: força · B: respirar",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m24/m24.tscn"
+  }
+ },
+ "order": [
+  "m01",
+  "m02",
+  "m03",
+  "m04",
+  "m05",
+  "m06",
+  "m07",
+  "m08",
+  "m09",
+  "m10",
+  "m11",
+  "m12",
+  "m13",
+  "m14",
+  "m15",
+  "m16",
+  "m17",
+  "m18",
+  "m19",
+  "m20",
+  "m21",
+  "m22",
+  "m23",
+  "m24"
+ ]
+}

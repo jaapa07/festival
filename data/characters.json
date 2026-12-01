@@ -1,0 +1,15 @@
+{
+  "playable": ["pipa", "brasa", "lume", "nina", "tubo", "quartzo", "bento", "salvia"],
+  "characters": {
+    "pipa":    {"name": "Pipa", "concept": "Raposinha aviadora", "color": "#FF8A2B", "dice": [0,0,6,6,7,8], "dice_bonus_zero": 0, "bias": {"risk": 0.6}, "voice_pitch": 1.25},
+    "brasa":   {"name": "Brasa", "concept": "Salamandra cozinheira", "color": "#FF5E57", "dice": [3,3,3,4,4,4], "dice_bonus_zero": 0, "bias": {"risk": 0.85}, "voice_pitch": 1.0},
+    "lume":    {"name": "Lume", "concept": "Vagalume inventor", "color": "#D7F23A", "dice": [1,2,3,4,5,10], "dice_bonus_zero": 0, "bias": {"risk": 0.55}, "voice_pitch": 1.45},
+    "nina":    {"name": "Nina Coral", "concept": "Polvinha mergulhadora", "color": "#2ED3C6", "dice": [2,2,4,4,6,6], "dice_bonus_zero": 0, "bias": {"risk": 0.5}, "voice_pitch": 1.3},
+    "tubo":    {"name": "Tubo", "concept": "Robô-regador de jardim", "color": "#4CC36A", "dice": [5,5,5,0,0,0], "dice_bonus_zero": 2, "bias": {"risk": 0.45}, "voice_pitch": 0.8},
+    "quartzo": {"name": "Quartzo", "concept": "Golem de cristal tímido", "color": "#A88BEB", "dice": [1,1,5,5,5,5], "dice_bonus_zero": 0, "bias": {"risk": 0.2}, "voice_pitch": 0.7},
+    "bento":   {"name": "Bento", "concept": "Pinguim carteiro", "color": "#3A5BC7", "dice": [0,4,4,4,6,6], "dice_bonus_zero": 0, "bias": {"risk": 0.5}, "voice_pitch": 1.1},
+    "salvia":  {"name": "Sálvia", "concept": "Coruja bibliotecária", "color": "#7FAF83", "dice": [2,3,4,5,6,7], "dice_bonus_zero": 0, "bias": {"risk": 0.35}, "voice_pitch": 0.95},
+    "confete": {"name": "Madame Confete", "concept": "Lhama mestre-de-cerimônias", "color": "#E2338C", "voice_pitch": 1.15},
+    "barao":   {"name": "Barão Breu", "concept": "Nuvem de tempestade de cartola", "color": "#5A5873", "voice_pitch": 0.6}
+  }
+}

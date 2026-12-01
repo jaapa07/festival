@@ -1,0 +1,14 @@
+{
+  "max_inventory": 3,
+  "items": {
+    "dado_duplo":  {"name": "Dado Duplo", "price": 5, "desc": "Bate dois dados e soma.", "kind": "dice", "color": "#2F7BFF"},
+    "dado_triplo": {"name": "Dado Triplo", "price": 10, "desc": "Bate três dados e soma.", "kind": "dice", "color": "#FFC83D"},
+    "bussola":     {"name": "Bússola", "price": 8, "desc": "Escolha o resultado do dado (1 a 6).", "kind": "dice", "color": "#2DBE6C"},
+    "mini_dado":   {"name": "Mini-Dado", "price": 3, "desc": "Dado de 1 a 5 para andar pouco.", "kind": "dice", "color": "#8FD8FF"},
+    "escudo":      {"name": "Escudo de Bolha", "price": 7, "desc": "Anula o próximo efeito negativo.", "kind": "self", "color": "#7DF9FF"},
+    "portal":      {"name": "Portal de Bolso", "price": 12, "desc": "Troque de lugar com um rival.", "kind": "target", "color": "#8A4FFF"},
+    "ima":         {"name": "Ímã Dourado", "price": 10, "desc": "Roube um item de um rival.", "kind": "target", "color": "#FFB23F"},
+    "balao_chave": {"name": "Balão-Chave", "price": 6, "desc": "Abre portões e atalhos fechados neste turno.", "kind": "self", "color": "#FF4A5A"},
+    "sino":        {"name": "Sino do Cristal", "price": 20, "desc": "Chama o Cristal para 10 casas à sua frente.", "kind": "self", "color": "#FFE94A"}
+  }
+}

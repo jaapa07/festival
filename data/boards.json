@@ -1,0 +1,12 @@
+{
+  "order": ["porto_nuvens", "floresta_relogios", "mercado_flutuante", "vulcao_vidro", "estacao_aurora", "arquipelago_coral", "cidadela_barao"],
+  "boards": {
+    "porto_nuvens":      {"name": "Porto das Nuvens", "desc": "Docas sobre as nuvens. Pontes levadiças alternam a cada 2 rodadas e o dirigível leva de doca em doca.", "music": "porto", "crystal_price": 20, "unlocked": true},
+    "floresta_relogios": {"name": "Floresta dos Relógios", "desc": "Dia e noite alternam a cada 3 rodadas. À noite atalhos se abrem e as lojas fecham.", "music": "floresta", "crystal_price": 20, "unlocked": true},
+    "mercado_flutuante": {"name": "Mercado Flutuante", "desc": "Invista nas quatro bancas: quem mais investir em cada uma ganha um Cristal no fim.", "music": "mercado", "crystal_price": 20, "unlocked": true},
+    "vulcao_vidro":      {"name": "Vulcão de Vidro", "desc": "O calor sobe a cada rodada e fecha caminhos — sempre com aviso. O carrinho de mina cruza o vulcão.", "music": "vulcao", "crystal_price": 20, "unlocked": true},
+    "estacao_aurora":    {"name": "Estação Aurora", "desc": "Compre um bilhete e o trem leva você até a próxima estação.", "music": "aurora", "crystal_price": 20, "unlocked": true},
+    "arquipelago_coral": {"name": "Arquipélago de Coral", "desc": "A maré alterna a cada 2 rodadas. Na maré baixa, passagens de areia se abrem.", "music": "coral", "crystal_price": 20, "unlocked": true},
+    "cidadela_barao":    {"name": "Cidadela do Barão", "desc": "O castelo do Barão Breu! Cristais custam 30 e o Barão age a cada 3 rodadas.", "music": "cidadela", "crystal_price": 30, "unlocked": false}
+  }
+}
