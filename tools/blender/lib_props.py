@@ -63,8 +63,9 @@ def bush(name, loc, col="#3FA535", s=1.0, flowers=None):
              sphere(name + "_b1", (x + 0.25 * s, y + 0.05 * s, z + 0.14 * s), 0.22 * s, (1, 1, 0.9), m, 12, 8),
              sphere(name + "_b2", (x - 0.24 * s, y - 0.04 * s, z + 0.14 * s), 0.22 * s, (1, 1, 0.9), m, 12, 8)]
     if flowers:
-        fm = mat("flower_" + flowers, flowers, 0.4)
+        cols = flowers if isinstance(flowers, (list, tuple)) else [flowers]
         for k in range(5):
+            fm = mat("flower_" + cols[k % len(cols)], cols[k % len(cols)], 0.4)
             a = k * 1.3
             parts.append(sphere(name + "_f%d" % k, (x + math.cos(a) * 0.25 * s, y + math.sin(a) * 0.18 * s, z + 0.32 * s), 0.05 * s, (1, 1, 1), fm, 8, 6))
     return join(parts, name)
@@ -183,6 +184,12 @@ def windmill(name, loc, s=1.0, wall="#FFF1DC", roof="#5A6CFF"):
         blades.append(box(name + "_blade%d" % k, (hub[0] + math.cos(ang) * 0.7 * s, hub[1], hub[2] + math.sin(ang) * 0.7 * s), (1.2 * s, 0.04, 0.26 * s), mat("blade", "#FFFFFF", 0.6), 0.02, rot=(0, -ang, 0)))
     blades.append(cyl(name + "_hub", hub, 0.12 * s, 0.1, mat("iron", "#3A3550", 0.4, 0.6), 12, rot=(math.pi / 2, 0, 0)))
     bl = join(blades, "spin_" + name + "_blades")
+    bpy.context.scene.cursor.location = hub
+    bpy.ops.object.select_all(action="DESELECT")
+    bl.select_set(True)
+    bpy.context.view_layer.objects.active = bl
+    bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+    bpy.context.scene.cursor.location = (0, 0, 0)
     return body, bl
 
 
