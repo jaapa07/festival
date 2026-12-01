@@ -131,7 +131,9 @@ func low_end() -> bool:
 		return true
 	if g == "alto":
 		return false
-	return OS.has_feature("mobile") or OS.has_feature("web") or str(ProjectSettings.get_setting_with_override("rendering/renderer/rendering_method")) != "forward_plus"
+	# automatico: so o renderizador de compatibilidade (navegador) usa o modo leve;
+	# celular nativo (Vulkan "mobile") e PC usam qualidade alta
+	return OS.has_feature("web") or str(ProjectSettings.get_setting_with_override("rendering/renderer/rendering_method")) == "gl_compatibility"
 
 
 func reduce_motion() -> bool:
