@@ -23,6 +23,10 @@ func _run() -> void:
 	files.sort()
 	for f in files:
 		var script: GDScript = load("res://tests/unit/" + f)
+		if script == null or not script.can_instantiate():
+			_fails += 1
+			print("FAIL ", f, " — script de teste nao carrega")
+			continue
 		var obj: Object = script.new()
 		if obj is Node:
 			add_child(obj)

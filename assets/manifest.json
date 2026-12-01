@@ -1,0 +1,2420 @@
+{
+ "count": 345,
+ "assets": [
+  {
+   "path": "assets/audio/music/aurora.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 1227579
+  },
+  {
+   "path": "assets/audio/music/aurora_final.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 1059207
+  },
+  {
+   "path": "assets/audio/music/boss.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 977581
+  },
+  {
+   "path": "assets/audio/music/campaign.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 1224099
+  },
+  {
+   "path": "assets/audio/music/char_select.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 989373
+  },
+  {
+   "path": "assets/audio/music/cidadela.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 1071508
+  },
+  {
+   "path": "assets/audio/music/cidadela_final.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 950922
+  },
+  {
+   "path": "assets/audio/music/coral.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 1335320
+  },
+  {
+   "path": "assets/audio/music/coral_final.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 1190912
+  },
+  {
+   "path": "assets/audio/music/defeat.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 999875
+  },
+  {
+   "path": "assets/audio/music/floresta.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 1093647
+  },
+  {
+   "path": "assets/audio/music/floresta_final.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 963910
+  },
+  {
+   "path": "assets/audio/music/menu.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 790555
+  },
+  {
+   "path": "assets/audio/music/mercado.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 1125488
+  },
+  {
+   "path": "assets/audio/music/mercado_final.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 982488
+  },
+  {
+   "path": "assets/audio/music/minigame_calmo.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 870088
+  },
+  {
+   "path": "assets/audio/music/minigame_tenso.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 938002
+  },
+  {
+   "path": "assets/audio/music/porto.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 698483
+  },
+  {
+   "path": "assets/audio/music/porto_final.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 801136
+  },
+  {
+   "path": "assets/audio/music/results.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 791850
+  },
+  {
+   "path": "assets/audio/music/tension.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 833722
+  },
+  {
+   "path": "assets/audio/music/title.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 742162
+  },
+  {
+   "path": "assets/audio/music/victory.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 217723
+  },
+  {
+   "path": "assets/audio/music/vulcao.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 1066685
+  },
+  {
+   "path": "assets/audio/music/vulcao_final.ogg",
+   "origin": "generated",
+   "generator": "tools/audio/compose.py (FluidSynth + FluidR3 GM)",
+   "license": "Composição original; soundfont FluidR3 GM (MIT)",
+   "bytes": 988011
+  },
+  {
+   "path": "assets/audio/sfx/bell.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 176444
+  },
+  {
+   "path": "assets/audio/sfx/boing.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 61782
+  },
+  {
+   "path": "assets/audio/sfx/bonk.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 30912
+  },
+  {
+   "path": "assets/audio/sfx/boost.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 70540
+  },
+  {
+   "path": "assets/audio/sfx/bridge.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 105884
+  },
+  {
+   "path": "assets/audio/sfx/bubble.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 38334
+  },
+  {
+   "path": "assets/audio/sfx/buzzer.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 52958
+  },
+  {
+   "path": "assets/audio/sfx/cheer.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 194984
+  },
+  {
+   "path": "assets/audio/sfx/chest_close.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 22094
+  },
+  {
+   "path": "assets/audio/sfx/chest_open.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 130580
+  },
+  {
+   "path": "assets/audio/sfx/coin_gain.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 51640
+  },
+  {
+   "path": "assets/audio/sfx/coin_lose.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 52934
+  },
+  {
+   "path": "assets/audio/sfx/collect.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 47672
+  },
+  {
+   "path": "assets/audio/sfx/cook.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 114604
+  },
+  {
+   "path": "assets/audio/sfx/correct.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 79424
+  },
+  {
+   "path": "assets/audio/sfx/countdown.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 17670
+  },
+  {
+   "path": "assets/audio/sfx/countdown_go.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 57264
+  },
+  {
+   "path": "assets/audio/sfx/crash.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 97064
+  },
+  {
+   "path": "assets/audio/sfx/crystal_appear.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 194084
+  },
+  {
+   "path": "assets/audio/sfx/dice_hit.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 19448
+  },
+  {
+   "path": "assets/audio/sfx/ding.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 88244
+  },
+  {
+   "path": "assets/audio/sfx/drumroll.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 282284
+  },
+  {
+   "path": "assets/audio/sfx/duel.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 201140
+  },
+  {
+   "path": "assets/audio/sfx/engine.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 114636
+  },
+  {
+   "path": "assets/audio/sfx/explosion.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 158804
+  },
+  {
+   "path": "assets/audio/sfx/fanfare_crystal.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 394372
+  },
+  {
+   "path": "assets/audio/sfx/fanfare_short.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 342532
+  },
+  {
+   "path": "assets/audio/sfx/flip.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 12376
+  },
+  {
+   "path": "assets/audio/sfx/gear.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 98916
+  },
+  {
+   "path": "assets/audio/sfx/item_get.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 123524
+  },
+  {
+   "path": "assets/audio/sfx/item_use.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 58256
+  },
+  {
+   "path": "assets/audio/sfx/jump.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 19448
+  },
+  {
+   "path": "assets/audio/sfx/laser.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 26504
+  },
+  {
+   "path": "assets/audio/sfx/lava.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 141040
+  },
+  {
+   "path": "assets/audio/sfx/magic.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 79124
+  },
+  {
+   "path": "assets/audio/sfx/magnet.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 70438
+  },
+  {
+   "path": "assets/audio/sfx/paint.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 35314
+  },
+  {
+   "path": "assets/audio/sfx/pop.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 5336
+  },
+  {
+   "path": "assets/audio/sfx/portal.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 123438
+  },
+  {
+   "path": "assets/audio/sfx/purchase.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 76778
+  },
+  {
+   "path": "assets/audio/sfx/results.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 383614
+  },
+  {
+   "path": "assets/audio/sfx/robot.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 39732
+  },
+  {
+   "path": "assets/audio/sfx/rope.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 52858
+  },
+  {
+   "path": "assets/audio/sfx/row.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 60760
+  },
+  {
+   "path": "assets/audio/sfx/shield.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 70548
+  },
+  {
+   "path": "assets/audio/sfx/shop_bell.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 105880
+  },
+  {
+   "path": "assets/audio/sfx/slide.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 52950
+  },
+  {
+   "path": "assets/audio/sfx/snow_hit.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 26504
+  },
+  {
+   "path": "assets/audio/sfx/space_blue.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 35272
+  },
+  {
+   "path": "assets/audio/sfx/space_event.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 79282
+  },
+  {
+   "path": "assets/audio/sfx/space_lucky.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 80746
+  },
+  {
+   "path": "assets/audio/sfx/space_red.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 48554
+  },
+  {
+   "path": "assets/audio/sfx/splash.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 79380
+  },
+  {
+   "path": "assets/audio/sfx/step.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 6218
+  },
+  {
+   "path": "assets/audio/sfx/stomp.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 35324
+  },
+  {
+   "path": "assets/audio/sfx/swoosh.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 22874
+  },
+  {
+   "path": "assets/audio/sfx/thunder.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 269054
+  },
+  {
+   "path": "assets/audio/sfx/tick.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 2518
+  },
+  {
+   "path": "assets/audio/sfx/train.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 105882
+  },
+  {
+   "path": "assets/audio/sfx/turn_start.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 93536
+  },
+  {
+   "path": "assets/audio/sfx/ui_cancel.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 21182
+  },
+  {
+   "path": "assets/audio/sfx/ui_confirm.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 36644
+  },
+  {
+   "path": "assets/audio/sfx/ui_move.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 4454
+  },
+  {
+   "path": "assets/audio/sfx/whistle.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 66176
+  },
+  {
+   "path": "assets/audio/sfx/whoosh.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 43152
+  },
+  {
+   "path": "assets/audio/sfx/wind.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 193164
+  },
+  {
+   "path": "assets/audio/sfx/wrong.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py",
+   "license": "Original do projeto (síntese)",
+   "bytes": 59138
+  },
+  {
+   "path": "assets/audio/voice/barao_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 95068
+  },
+  {
+   "path": "assets/audio/voice/barao_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 127534
+  },
+  {
+   "path": "assets/audio/voice/barao_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 134018
+  },
+  {
+   "path": "assets/audio/voice/barao_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 166742
+  },
+  {
+   "path": "assets/audio/voice/bento_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 48172
+  },
+  {
+   "path": "assets/audio/voice/bento_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 58026
+  },
+  {
+   "path": "assets/audio/voice/bento_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 63288
+  },
+  {
+   "path": "assets/audio/voice/bento_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 73598
+  },
+  {
+   "path": "assets/audio/voice/brasa_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 53006
+  },
+  {
+   "path": "assets/audio/voice/brasa_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 79336
+  },
+  {
+   "path": "assets/audio/voice/brasa_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 69812
+  },
+  {
+   "path": "assets/audio/voice/brasa_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 122642
+  },
+  {
+   "path": "assets/audio/voice/confete_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 45728
+  },
+  {
+   "path": "assets/audio/voice/confete_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 66300
+  },
+  {
+   "path": "assets/audio/voice/confete_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 60080
+  },
+  {
+   "path": "assets/audio/voice/confete_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 111130
+  },
+  {
+   "path": "assets/audio/voice/generic_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 94418
+  },
+  {
+   "path": "assets/audio/voice/generic_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 79068
+  },
+  {
+   "path": "assets/audio/voice/generic_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 69812
+  },
+  {
+   "path": "assets/audio/voice/generic_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 122642
+  },
+  {
+   "path": "assets/audio/voice/lume_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 42374
+  },
+  {
+   "path": "assets/audio/voice/lume_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 66746
+  },
+  {
+   "path": "assets/audio/voice/lume_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 55414
+  },
+  {
+   "path": "assets/audio/voice/lume_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 64312
+  },
+  {
+   "path": "assets/audio/voice/nina_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 89566
+  },
+  {
+   "path": "assets/audio/voice/nina_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 105104
+  },
+  {
+   "path": "assets/audio/voice/nina_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 104648
+  },
+  {
+   "path": "assets/audio/voice/nina_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 114968
+  },
+  {
+   "path": "assets/audio/voice/pipa_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 50590
+  },
+  {
+   "path": "assets/audio/voice/pipa_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 62352
+  },
+  {
+   "path": "assets/audio/voice/pipa_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 66478
+  },
+  {
+   "path": "assets/audio/voice/pipa_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 77406
+  },
+  {
+   "path": "assets/audio/voice/quartzo_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 75408
+  },
+  {
+   "path": "assets/audio/voice/quartzo_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 97532
+  },
+  {
+   "path": "assets/audio/voice/quartzo_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 86140
+  },
+  {
+   "path": "assets/audio/voice/quartzo_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 110688
+  },
+  {
+   "path": "assets/audio/voice/salvia_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 101694
+  },
+  {
+   "path": "assets/audio/voice/salvia_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 126420
+  },
+  {
+   "path": "assets/audio/voice/salvia_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 120966
+  },
+  {
+   "path": "assets/audio/voice/salvia_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 92680
+  },
+  {
+   "path": "assets/audio/voice/tubo_alegria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 63282
+  },
+  {
+   "path": "assets/audio/voice/tubo_fala.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 74080
+  },
+  {
+   "path": "assets/audio/voice/tubo_frustracao.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 80040
+  },
+  {
+   "path": "assets/audio/voice/tubo_vitoria.wav",
+   "origin": "generated",
+   "generator": "tools/audio/sfx.py / tools/audio",
+   "license": "Original do projeto (síntese)",
+   "bytes": 87362
+  },
+  {
+   "path": "assets/boards/arquipelago_coral/arquipelago_coral.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_arquipelago_coral.py",
+   "license": "Original do projeto",
+   "bytes": 10195120
+  },
+  {
+   "path": "assets/boards/castelo_festival/castelo_festival.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_castelo_festival.py",
+   "license": "Original do projeto",
+   "bytes": 9048068
+  },
+  {
+   "path": "assets/boards/castelo_festival/cf_balloon.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_castelo_festival.py",
+   "license": "Original do projeto",
+   "bytes": 161876
+  },
+  {
+   "path": "assets/boards/castelo_festival/cf_blimp.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_castelo_festival.py",
+   "license": "Original do projeto",
+   "bytes": 94056
+  },
+  {
+   "path": "assets/boards/castelo_festival/cf_portal.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_castelo_festival.py",
+   "license": "Original do projeto",
+   "bytes": 93732
+  },
+  {
+   "path": "assets/boards/cidadela_barao/cidadela_barao.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_cidadela_barao.py",
+   "license": "Original do projeto",
+   "bytes": 5980396
+  },
+  {
+   "path": "assets/boards/estacao_aurora/estacao_aurora.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_estacao_aurora.py",
+   "license": "Original do projeto",
+   "bytes": 7744992
+  },
+  {
+   "path": "assets/boards/floresta_relogios/floresta_relogios.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_floresta_relogios.py",
+   "license": "Original do projeto",
+   "bytes": 9849576
+  },
+  {
+   "path": "assets/boards/mercado_flutuante/mercado_flutuante.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_mercado_flutuante.py",
+   "license": "Original do projeto",
+   "bytes": 8053852
+  },
+  {
+   "path": "assets/boards/porto_nuvens/porto_nuvens.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_porto_nuvens.py",
+   "license": "Original do projeto",
+   "bytes": 7117688
+  },
+  {
+   "path": "assets/boards/vulcao_vidro/vulcao_vidro.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/board_vulcao_vidro.py",
+   "license": "Original do projeto",
+   "bytes": 6784120
+  },
+  {
+   "path": "assets/characters/barao/barao.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1462004
+  },
+  {
+   "path": "assets/characters/barao/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 53278
+  },
+  {
+   "path": "assets/characters/bento/bento.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1142356
+  },
+  {
+   "path": "assets/characters/bento/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 58732
+  },
+  {
+   "path": "assets/characters/brasa/brasa.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1098328
+  },
+  {
+   "path": "assets/characters/brasa/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 46732
+  },
+  {
+   "path": "assets/characters/confete/confete.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1163264
+  },
+  {
+   "path": "assets/characters/confete/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 47598
+  },
+  {
+   "path": "assets/characters/lume/lume.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1342792
+  },
+  {
+   "path": "assets/characters/lume/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 65420
+  },
+  {
+   "path": "assets/characters/nina/nina.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1483696
+  },
+  {
+   "path": "assets/characters/nina/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 52968
+  },
+  {
+   "path": "assets/characters/pipa/pipa.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1210416
+  },
+  {
+   "path": "assets/characters/pipa/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 69785
+  },
+  {
+   "path": "assets/characters/quartzo/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 50302
+  },
+  {
+   "path": "assets/characters/quartzo/quartzo.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1001716
+  },
+  {
+   "path": "assets/characters/salvia/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 67828
+  },
+  {
+   "path": "assets/characters/salvia/salvia.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1098748
+  },
+  {
+   "path": "assets/characters/tubo/portrait.png",
+   "origin": "generated",
+   "generator": "tools/godot/portraits.gd",
+   "license": "Original do projeto (render do modelo)",
+   "bytes": 58288
+  },
+  {
+   "path": "assets/characters/tubo/tubo.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/characters.py",
+   "license": "Original do projeto",
+   "bytes": 1004320
+  },
+  {
+   "path": "assets/minigames/m01/m01.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m01.py",
+   "license": "Original do projeto",
+   "bytes": 3125320
+  },
+  {
+   "path": "assets/minigames/m02/m02.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m02.py",
+   "license": "Original do projeto",
+   "bytes": 2814792
+  },
+  {
+   "path": "assets/minigames/m03/fruta.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m03.py",
+   "license": "Original do projeto",
+   "bytes": 47332
+  },
+  {
+   "path": "assets/minigames/m03/fruta_dourada.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m03.py",
+   "license": "Original do projeto",
+   "bytes": 47312
+  },
+  {
+   "path": "assets/minigames/m03/m03.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m03.py",
+   "license": "Original do projeto",
+   "bytes": 1320844
+  },
+  {
+   "path": "assets/minigames/m04/m04.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m04.py",
+   "license": "Original do projeto",
+   "bytes": 2701896
+  },
+  {
+   "path": "assets/minigames/m05/caixa_a.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m05.py",
+   "license": "Original do projeto",
+   "bytes": 200604
+  },
+  {
+   "path": "assets/minigames/m05/caixa_b.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m05.py",
+   "license": "Original do projeto",
+   "bytes": 49800
+  },
+  {
+   "path": "assets/minigames/m05/caixa_c.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m05.py",
+   "license": "Original do projeto",
+   "bytes": 99928
+  },
+  {
+   "path": "assets/minigames/m05/m05.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m05.py",
+   "license": "Original do projeto",
+   "bytes": 2280076
+  },
+  {
+   "path": "assets/minigames/m06/m06.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m06.py",
+   "license": "Original do projeto",
+   "bytes": 3410672
+  },
+  {
+   "path": "assets/minigames/m06/nota_a.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m06.py",
+   "license": "Original do projeto",
+   "bytes": 12424
+  },
+  {
+   "path": "assets/minigames/m06/nota_b.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m06.py",
+   "license": "Original do projeto",
+   "bytes": 12424
+  },
+  {
+   "path": "assets/minigames/m06/nota_c.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m06.py",
+   "license": "Original do projeto",
+   "bytes": 12424
+  },
+  {
+   "path": "assets/minigames/m07/comet.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m07.py",
+   "license": "Original do projeto",
+   "bytes": 32228
+  },
+  {
+   "path": "assets/minigames/m07/flipper.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m07.py",
+   "license": "Original do projeto",
+   "bytes": 80784
+  },
+  {
+   "path": "assets/minigames/m07/m07.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m07.py",
+   "license": "Original do projeto",
+   "bytes": 1544664
+  },
+  {
+   "path": "assets/minigames/m08/bread.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m08.py",
+   "license": "Original do projeto",
+   "bytes": 29248
+  },
+  {
+   "path": "assets/minigames/m08/carrot.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m08.py",
+   "license": "Original do projeto",
+   "bytes": 22568
+  },
+  {
+   "path": "assets/minigames/m08/cheese.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m08.py",
+   "license": "Original do projeto",
+   "bytes": 19608
+  },
+  {
+   "path": "assets/minigames/m08/corn.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m08.py",
+   "license": "Original do projeto",
+   "bytes": 110256
+  },
+  {
+   "path": "assets/minigames/m08/egg.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m08.py",
+   "license": "Original do projeto",
+   "bytes": 22700
+  },
+  {
+   "path": "assets/minigames/m08/m08.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m08.py",
+   "license": "Original do projeto",
+   "bytes": 2387092
+  },
+  {
+   "path": "assets/minigames/m08/pepper.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m08.py",
+   "license": "Original do projeto",
+   "bytes": 25900
+  },
+  {
+   "path": "assets/minigames/m08/tomato.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m08.py",
+   "license": "Original do projeto",
+   "bytes": 23352
+  },
+  {
+   "path": "assets/minigames/m09/m09.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m09.py",
+   "license": "Original do projeto",
+   "bytes": 571208
+  },
+  {
+   "path": "assets/minigames/m09/marble.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m09.py",
+   "license": "Original do projeto",
+   "bytes": 31308
+  },
+  {
+   "path": "assets/minigames/m09/maze.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m09.py",
+   "license": "Original do projeto",
+   "bytes": 255152
+  },
+  {
+   "path": "assets/minigames/m10/m10.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m10.py",
+   "license": "Original do projeto",
+   "bytes": 1171304
+  },
+  {
+   "path": "assets/minigames/m11/balloon_blue.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m11.py",
+   "license": "Original do projeto",
+   "bytes": 34736
+  },
+  {
+   "path": "assets/minigames/m11/balloon_gold.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m11.py",
+   "license": "Original do projeto",
+   "bytes": 67308
+  },
+  {
+   "path": "assets/minigames/m11/balloon_green.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m11.py",
+   "license": "Original do projeto",
+   "bytes": 34752
+  },
+  {
+   "path": "assets/minigames/m11/balloon_purple.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m11.py",
+   "license": "Original do projeto",
+   "bytes": 34736
+  },
+  {
+   "path": "assets/minigames/m11/balloon_red.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m11.py",
+   "license": "Original do projeto",
+   "bytes": 34732
+  },
+  {
+   "path": "assets/minigames/m11/m11.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m11.py",
+   "license": "Original do projeto",
+   "bytes": 1357336
+  },
+  {
+   "path": "assets/minigames/m12/kart.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m12.py",
+   "license": "Original do projeto",
+   "bytes": 114528
+  },
+  {
+   "path": "assets/minigames/m12/m12.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m12.py",
+   "license": "Original do projeto",
+   "bytes": 2340844
+  },
+  {
+   "path": "assets/minigames/m13/m13.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m13.py",
+   "license": "Original do projeto",
+   "bytes": 2755128
+  },
+  {
+   "path": "assets/minigames/m13/m13_arrow_0.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m13.py",
+   "license": "Original do projeto",
+   "bytes": 28728
+  },
+  {
+   "path": "assets/minigames/m13/m13_arrow_1.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m13.py",
+   "license": "Original do projeto",
+   "bytes": 28728
+  },
+  {
+   "path": "assets/minigames/m13/m13_boat_0.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m13.py",
+   "license": "Original do projeto",
+   "bytes": 87740
+  },
+  {
+   "path": "assets/minigames/m13/m13_boat_1.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m13.py",
+   "license": "Original do projeto",
+   "bytes": 87740
+  },
+  {
+   "path": "assets/minigames/m13/m13_rocks.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m13.py",
+   "license": "Original do projeto",
+   "bytes": 80736
+  },
+  {
+   "path": "assets/minigames/m14/m14.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m14.py",
+   "license": "Original do projeto",
+   "bytes": 4274852
+  },
+  {
+   "path": "assets/minigames/m14/m14_balloon.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m14.py",
+   "license": "Original do projeto",
+   "bytes": 83476
+  },
+  {
+   "path": "assets/minigames/m14/m14_package.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m14.py",
+   "license": "Original do projeto",
+   "bytes": 106136
+  },
+  {
+   "path": "assets/minigames/m14/m14_package_gold.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m14.py",
+   "license": "Original do projeto",
+   "bytes": 102240
+  },
+  {
+   "path": "assets/minigames/m15/m15.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m15.py",
+   "license": "Original do projeto",
+   "bytes": 1883068
+  },
+  {
+   "path": "assets/minigames/m15/m15_ing.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m15.py",
+   "license": "Original do projeto",
+   "bytes": 120104
+  },
+  {
+   "path": "assets/minigames/m16/m16.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m16.py",
+   "license": "Original do projeto",
+   "bytes": 1548644
+  },
+  {
+   "path": "assets/minigames/m16/m16_drum.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m16.py",
+   "license": "Original do projeto",
+   "bytes": 83488
+  },
+  {
+   "path": "assets/minigames/m16/m16_rope.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m16.py",
+   "license": "Original do projeto",
+   "bytes": 421524
+  },
+  {
+   "path": "assets/minigames/m17/m17.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m17.py",
+   "license": "Original do projeto",
+   "bytes": 3733252
+  },
+  {
+   "path": "assets/minigames/m17/m17_boat_0.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m17.py",
+   "license": "Original do projeto",
+   "bytes": 130748
+  },
+  {
+   "path": "assets/minigames/m17/m17_boat_1.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m17.py",
+   "license": "Original do projeto",
+   "bytes": 130748
+  },
+  {
+   "path": "assets/minigames/m18/m18.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m18.py",
+   "license": "Original do projeto",
+   "bytes": 1568932
+  },
+  {
+   "path": "assets/minigames/m18/m18_bucket.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m18.py",
+   "license": "Original do projeto",
+   "bytes": 43592
+  },
+  {
+   "path": "assets/minigames/m19/m19.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m19.py",
+   "license": "Original do projeto",
+   "bytes": 3136784
+  },
+  {
+   "path": "assets/minigames/m19/m19_door.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m19.py",
+   "license": "Original do projeto",
+   "bytes": 70560
+  },
+  {
+   "path": "assets/minigames/m20/m20.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m20.py",
+   "license": "Original do projeto",
+   "bytes": 1277152
+  },
+  {
+   "path": "assets/minigames/m20/m20_comet.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m20.py",
+   "license": "Original do projeto",
+   "bytes": 86440
+  },
+  {
+   "path": "assets/minigames/m20/m20_star.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m20.py",
+   "license": "Original do projeto",
+   "bytes": 23508
+  },
+  {
+   "path": "assets/minigames/m21/m21.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m21.py",
+   "license": "Original do projeto",
+   "bytes": 2204716
+  },
+  {
+   "path": "assets/minigames/m21/m21_chest.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m21.py",
+   "license": "Original do projeto",
+   "bytes": 73520
+  },
+  {
+   "path": "assets/minigames/m22/m22.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m22.py",
+   "license": "Original do projeto",
+   "bytes": 1903316
+  },
+  {
+   "path": "assets/minigames/m22/m22_robot.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m22.py",
+   "license": "Original do projeto",
+   "bytes": 730120
+  },
+  {
+   "path": "assets/minigames/m22/m22_roller.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m22.py",
+   "license": "Original do projeto",
+   "bytes": 199376
+  },
+  {
+   "path": "assets/minigames/m23/m23.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m23.py",
+   "license": "Original do projeto",
+   "bytes": 1411196
+  },
+  {
+   "path": "assets/minigames/m23/m23_lantern.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m23.py",
+   "license": "Original do projeto",
+   "bytes": 193244
+  },
+  {
+   "path": "assets/minigames/m23/m23_wand.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m23.py",
+   "license": "Original do projeto",
+   "bytes": 70544
+  },
+  {
+   "path": "assets/minigames/m24/m24.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m24.py",
+   "license": "Original do projeto",
+   "bytes": 1385784
+  },
+  {
+   "path": "assets/minigames/m24/m24_arms.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/minigames/m24.py",
+   "license": "Original do projeto",
+   "bytes": 101616
+  },
+  {
+   "path": "assets/props/arrow.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 14512
+  },
+  {
+   "path": "assets/props/bank_building.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 28720
+  },
+  {
+   "path": "assets/props/coin.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 45840
+  },
+  {
+   "path": "assets/props/crystal.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 27108
+  },
+  {
+   "path": "assets/props/crystal_pedestal.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 62452
+  },
+  {
+   "path": "assets/props/dice.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 18052
+  },
+  {
+   "path": "assets/props/items/item_balao_chave.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 41864
+  },
+  {
+   "path": "assets/props/items/item_bussola.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 12584
+  },
+  {
+   "path": "assets/props/items/item_dado_duplo.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 11460
+  },
+  {
+   "path": "assets/props/items/item_dado_triplo.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 17992
+  },
+  {
+   "path": "assets/props/items/item_escudo.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 24072
+  },
+  {
+   "path": "assets/props/items/item_ima.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 31080
+  },
+  {
+   "path": "assets/props/items/item_mini_dado.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 6524
+  },
+  {
+   "path": "assets/props/items/item_portal.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 24352
+  },
+  {
+   "path": "assets/props/items/item_sino.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 19480
+  },
+  {
+   "path": "assets/props/path_dot.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 3116
+  },
+  {
+   "path": "assets/props/pedestal.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 26544
+  },
+  {
+   "path": "assets/props/shop_building.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 200308
+  },
+  {
+   "path": "assets/props/spaces/space_bank.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 46256
+  },
+  {
+   "path": "assets/props/spaces/space_blue.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 57308
+  },
+  {
+   "path": "assets/props/spaces/space_crystal_spot.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 40660
+  },
+  {
+   "path": "assets/props/spaces/space_dock.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 67408
+  },
+  {
+   "path": "assets/props/spaces/space_duel.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 62344
+  },
+  {
+   "path": "assets/props/spaces/space_event.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 46184
+  },
+  {
+   "path": "assets/props/spaces/space_gate.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 37584
+  },
+  {
+   "path": "assets/props/spaces/space_item.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 52972
+  },
+  {
+   "path": "assets/props/spaces/space_junction.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 37592
+  },
+  {
+   "path": "assets/props/spaces/space_lucky.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 111916
+  },
+  {
+   "path": "assets/props/spaces/space_red.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 57304
+  },
+  {
+   "path": "assets/props/spaces/space_shop.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 68100
+  },
+  {
+   "path": "assets/props/spaces/space_stall.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 39056
+  },
+  {
+   "path": "assets/props/spaces/space_start.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 176740
+  },
+  {
+   "path": "assets/props/spaces/space_station.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 65040
+  },
+  {
+   "path": "assets/props/spaces/space_unlucky.glb",
+   "origin": "authored-script",
+   "generator": "tools/blender/props.py",
+   "license": "Original do projeto",
+   "bytes": 40040
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 117508
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/CandyCane_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Lamp01.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 158992
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Lamp01_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Lamp01_LampChain_Albedo.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 27903
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/MiniTree.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 116496
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/MiniTree_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Present01.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 118680
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Present01_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Present02.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 118540
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Present02_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Present03.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 118536
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Present03_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/PresentSackXmas01.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 121932
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/PresentSackXmas01_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/PresentSackXmas02.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 121868
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/PresentSackXmas02_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/SnowBall.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 122576
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/SnowBall_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/SockXmas.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 117760
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/SockXmas_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Star.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 116848
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Star_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/WoodArc.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 443248
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/WoodArc_Wood_02_Albedo.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 438280
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Wreath02.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 395056
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/Wreath02_Atlas_01_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 391884
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/XmasTree.glb",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 617868
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/XmasTree_Atlas_02_Xmas.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 112985
+  },
+  {
+   "path": "assets/thirdparty/polygonal_mind_cc0/christmas/XmasTree_Wood_02_Albedo.png",
+   "origin": "unknown",
+   "generator": "",
+   "license": "VERIFICAR",
+   "bytes": 438280
+  },
+  {
+   "path": "assets/ui/fonts/baloo-2-latin-700-normal.woff2",
+   "origin": "third-party",
+   "generator": "npm @fontsource/baloo-2 5.3.0",
+   "license": "SIL Open Font License 1.1 (LICENSE-Baloo2-OFL.txt)",
+   "bytes": 19436
+  },
+  {
+   "path": "assets/ui/fonts/baloo-2-latin-800-normal.woff2",
+   "origin": "third-party",
+   "generator": "npm @fontsource/baloo-2 5.3.0",
+   "license": "SIL Open Font License 1.1 (LICENSE-Baloo2-OFL.txt)",
+   "bytes": 18632
+  },
+  {
+   "path": "assets/ui/fonts/nunito-latin-700-normal.woff2",
+   "origin": "third-party",
+   "generator": "npm @fontsource/nunito 5.3.0",
+   "license": "SIL Open Font License 1.1 (LICENSE-Nunito-OFL.txt)",
+   "bytes": 16228
+  },
+  {
+   "path": "assets/ui/fonts/nunito-latin-800-normal.woff2",
+   "origin": "third-party",
+   "generator": "npm @fontsource/nunito 5.3.0",
+   "license": "SIL Open Font License 1.1 (LICENSE-Nunito-OFL.txt)",
+   "bytes": 16520
+  },
+  {
+   "path": "assets/ui/icon.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 523
+  },
+  {
+   "path": "assets/ui/icons/arrow.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 225
+  },
+  {
+   "path": "assets/ui/icons/clock.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 298
+  },
+  {
+   "path": "assets/ui/icons/coin.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 475
+  },
+  {
+   "path": "assets/ui/icons/controller.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 423
+  },
+  {
+   "path": "assets/ui/icons/crystal.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 434
+  },
+  {
+   "path": "assets/ui/icons/heart.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 231
+  },
+  {
+   "path": "assets/ui/icons/item_balao_chave.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 430
+  },
+  {
+   "path": "assets/ui/icons/item_bussola.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 361
+  },
+  {
+   "path": "assets/ui/icons/item_dado_duplo.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 479
+  },
+  {
+   "path": "assets/ui/icons/item_dado_triplo.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 513
+  },
+  {
+   "path": "assets/ui/icons/item_escudo.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 300
+  },
+  {
+   "path": "assets/ui/icons/item_ima.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 475
+  },
+  {
+   "path": "assets/ui/icons/item_mini_dado.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 265
+  },
+  {
+   "path": "assets/ui/icons/item_portal.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 334
+  },
+  {
+   "path": "assets/ui/icons/item_sino.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 358
+  },
+  {
+   "path": "assets/ui/icons/lock.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 378
+  },
+  {
+   "path": "assets/ui/icons/space_blue.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 252
+  },
+  {
+   "path": "assets/ui/icons/space_duel.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 252
+  },
+  {
+   "path": "assets/ui/icons/space_event.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 252
+  },
+  {
+   "path": "assets/ui/icons/space_item.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 252
+  },
+  {
+   "path": "assets/ui/icons/space_lucky.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 252
+  },
+  {
+   "path": "assets/ui/icons/space_red.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 252
+  },
+  {
+   "path": "assets/ui/icons/space_unlucky.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 252
+  },
+  {
+   "path": "assets/ui/icons/star.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 243
+  },
+  {
+   "path": "assets/ui/icons/trophy.svg",
+   "origin": "authored-script",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto (SVG escrito à mão)",
+   "bytes": 595
+  },
+  {
+   "path": "assets/vfx/textures/bolt.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 863
+  },
+  {
+   "path": "assets/vfx/textures/confetti.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 516
+  },
+  {
+   "path": "assets/vfx/textures/drop.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 2483
+  },
+  {
+   "path": "assets/vfx/textures/heart.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 908
+  },
+  {
+   "path": "assets/vfx/textures/note.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 671
+  },
+  {
+   "path": "assets/vfx/textures/puff.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 4014
+  },
+  {
+   "path": "assets/vfx/textures/ring.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 3677
+  },
+  {
+   "path": "assets/vfx/textures/sky_gradient.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 220
+  },
+  {
+   "path": "assets/vfx/textures/snowflake.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 1332
+  },
+  {
+   "path": "assets/vfx/textures/soft_circle.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 4500
+  },
+  {
+   "path": "assets/vfx/textures/sparkle.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 1891
+  },
+  {
+   "path": "assets/vfx/textures/star.png",
+   "origin": "generated",
+   "generator": "tools/make_2d_assets.py",
+   "license": "Original do projeto",
+   "bytes": 955
+  }
+ ]
+}

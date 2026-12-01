@@ -13,7 +13,7 @@ func test_save_ida_e_volta() -> void:
 	Game.unlocks["boards"] = []
 	Save.match_snapshot = {}
 	t.check(Save.load_all(), "leu")
-	t.eq(snappedf(float(Game.settings["music_vol"]), 0.01), 0.35)
+	t.check(is_equal_approx(float(Game.settings["music_vol"]), 0.35), "volume restaurado")
 	t.check("cidadela_barao" in Game.unlocks["boards"], "desbloqueio restaurado")
 	t.eq(int(Save.match_snapshot.get("round", 0)), 4)
 	Save.clear_match()
@@ -96,7 +96,7 @@ func test_ia_escolhe_caminho_valido() -> void:
 	Engine.get_main_loop().root.add_child(s)
 	s.crystal_spot = str(s.graph.crystal_spots[0])
 	for k in s.graph.nodes:
-		var ex := s.graph.node(k).get("next", [])
+		var ex: Array = s.graph.node(k).get("next", [])
 		if ex.size() > 1:
 			for lvl in 3:
 				Game.players[0].ai_level = lvl
