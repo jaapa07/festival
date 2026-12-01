@@ -1,12 +1,12 @@
 class_name BaronSession
 extends BoardSession
 ## Fuja do Barao: um jogador controla o Barao Breu e persegue os outros tres no tabuleiro.
-## O trio divide 8 coracoes. O Barao anda com dado 1-10 +2 depois do trio; se passar por um
+## O trio divide 6 coracoes. O Barao anda com dado 1-10 +3 depois do trio; se passar por um
 ## fugitivo ou parar na mesma casa, o trio perde um coracao. Minigames sao sempre 1 contra 3
-## (Barao solo): se o Barao vence, o trio perde 1 coracao; se o trio vence, recupera 1 (max 8).
+## (Barao solo): se o Barao vence, o trio perde 1 coracao; se o trio vence, recupera 1 quando restam 2 ou menos.
 ## O trio vence se sobreviver a todas as rodadas; o Barao vence se os coracoes acabarem.
 
-const MAX_HEARTS := 8
+const MAX_HEARTS := 6
 
 var baron_idx := 3
 var hearts := MAX_HEARTS
@@ -78,7 +78,7 @@ func _baron_turn() -> void:
 	cam_rig.follow(pawns[baron_idx])
 	await hud.banner("Vez do Barão!", Color("#B07CFF"), 0.6)
 	var steps := await roll(b, {"faces": range(1, 11), "count": 1})
-	steps += 2
+	steps += 3
 	var caught: Array = []
 	var remaining := steps
 	var guard := 0
@@ -156,9 +156,11 @@ func minigame_phase() -> void:
 		hearts -= 1
 		await hud.say("barao", "Vitória do Barão no minigame! O trio perde um coração.", 0.8)
 	else:
-		if hearts < MAX_HEARTS:
+		if hearts <= 2:
 			hearts += 1
-		await hud.say("confete", "O trio venceu o minigame e recuperou um coração!", 0.8)
+			await hud.say("confete", "O trio venceu o minigame e recuperou um coração!", 0.8)
+		else:
+			await hud.say("confete", "O trio venceu o minigame! O Barão fica atordoado e perde o próximo bônus de passos.", 0.8)
 	_update_hearts()
 	await apply_minigame_result("1v3", res, teams)
 

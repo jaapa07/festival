@@ -29,7 +29,7 @@ def house(name, loc, w=1.2, d=1.0, h=1.0, wall="#FFF1DC", roof="#FF6B5A", door="
     return o
 
 
-def tree(name, loc, kind="round", h=1.4, leaf="#5DCB4A", trunk="#8A5A35", s=1.0):
+def tree(name, loc, kind="round", h=1.4, leaf="#5DCB4A", trunk="#8A5A35", s=1.0, spots=False):
     x, y, z = loc
     parts = [cyl(name + "_trunk", (x, y, z + h * 0.3 * s), 0.09 * s, h * 0.6 * s, mat("trunk_" + trunk, trunk, 0.8), 10)]
     lm = mat("leaf_" + leaf, leaf, 0.6)
@@ -50,7 +50,7 @@ def tree(name, loc, kind="round", h=1.4, leaf="#5DCB4A", trunk="#8A5A35", s=1.0)
     elif kind == "mushroom":
         parts[0] = cyl(name + "_stem", (x, y, z + 0.3 * s * h), 0.12 * s, 0.6 * s * h, mat("stem", "#FFF1DC", 0.7), 12)
         parts.append(sphere(name + "_cap", (x, y, z + 0.65 * s * h), 0.42 * s, (1, 1, 0.5), mat("cap_" + leaf, leaf, 0.4), 18, 10))
-        for k in range(4):
+        for k in (range(4) if spots else []):
             a = k * math.pi / 2 + 0.4
             parts.append(sphere(name + "_dot%d" % k, (x + math.cos(a) * 0.22 * s, y + math.sin(a) * 0.22 * s, z + 0.78 * s * h), 0.06 * s, (1, 1, 0.4), mat("cap_dot", "#FFFFFF"), 8, 6))
     return join(parts, name)

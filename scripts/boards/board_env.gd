@@ -118,9 +118,10 @@ func _scan(root: Node) -> void:
 		if nm.begins_with("water_"):
 			_apply_water(node)
 		var kind := ""
-		for k in ["spin_", "bob_", "sway_", "drift_", "glow_"]:
+		for k in ["spin_cw_", "spin_", "bob_", "sway_", "drift_", "glow_"]:
 			if nm.begins_with(k):
 				kind = k.trim_suffix("_")
+				break
 		if kind != "":
 			_anim.append({"n": node, "kind": kind, "base_pos": node.position, "base_rot": node.rotation, "phase": randf() * TAU, "center": _center(node)})
 
@@ -170,6 +171,8 @@ func _process(delta: float) -> void:
 			continue
 		var ph: float = a["phase"]
 		match a["kind"]:
+			"spin_cw":
+				n.rotate_object_local(Vector3(0, 0, 1) if String(n.name).contains("blade") else Vector3.UP, -delta * 1.2)
 			"spin":
 				n.rotate_object_local(Vector3(0, 0, 1) if String(n.name).contains("blade") else Vector3.UP, delta * 1.2)
 			"bob":

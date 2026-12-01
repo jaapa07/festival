@@ -757,7 +757,10 @@ func pass_node(p: PlayerState, nid: String) -> bool:
 		await _crystal_offer(p)
 	match t:
 		"shop":
-			await shop(p)
+			if rules.shop_open(p, nid):
+				await shop(p)
+			else:
+				await hud.say("confete", "A loja está fechada agora!", 0.5)
 		"crystal_spot", "start", "junction":
 			pass
 		_:

@@ -53,7 +53,7 @@ static func choose_exit(s: BoardSession, p: PlayerState, from: String, exits: Ar
 				acc += space_value(s, p, str(l))
 			if not land.is_empty():
 				sc += acc / land.size()
-			if s.graph.type_of(e) == "shop" and p.coins >= 8 and p.items.size() < 3:
+			if (s.graph.type_of(e) == "shop" or s.graph.has_tag(e, "shop")) and p.coins >= 8 and p.items.size() < 3:
 				sc += 1.5
 		if lvl == 2:
 			# 2-3 turnos: distancia ao cristal pesa mais e a proxima posicao do cristal e considerada

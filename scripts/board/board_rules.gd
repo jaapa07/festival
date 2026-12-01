@@ -34,6 +34,11 @@ func on_pass(_p: PlayerState, _nid: String) -> bool:
 	return false
 
 
+## A loja deste no esta aberta? (mapas podem fechar lojas, ex.: noite na Floresta)
+func shop_open(_p: PlayerState, _nid: String) -> bool:
+	return true
+
+
 ## Caiu numa casa; retorna true se o mapa tratou a casa (substitui o efeito padrao).
 func on_land(_p: PlayerState, _nid: String) -> bool:
 	return false
