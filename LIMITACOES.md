@@ -10,7 +10,7 @@
 - **Online**: não implementado (previsto como etapa posterior no próprio documento).
 - **iOS**: preset configurado, mas compilar exige macOS + Xcode.
 - **Festa em Duplas**: moedas individuais, cristais somados por dupla e minigames sempre 2×2; a variante "andar 2 casas por vez em grade" não foi feita.
-- **48 minigames**: entregues os 24 obrigatórios (o documento pede 24 e sugere expandir até 48 se possível).
+- **48 minigames**: entregues 28 (os 24 obrigatórios + 4 extras) (o documento pede 24 e sugere expandir até 48 se possível).
 - **Personagens bloqueados**: Quartzo e Sálvia são liberados pela Campanha (progressão), por design.
 - **Áudio**: composto e sintetizado por código (FluidR3 GM); nunca foi ouvido por uma pessoa — a mixagem pode precisar de ajuste de ouvido. Músicas recomprimidas em Vorbis q3 para caber no GitHub.
 - **Assets de terceiros**: só fontes OFL e 14 modelos CC0 (pacote de Natal da Polygonal Mind) na Estação Aurora. Repositórios sugeridos (tópicos sprite-animation, assets, animation-3d) foram avaliados: eram ferramentas 2D/código, índices sem arquivos, hospedados em sites bloqueados, ou com licença incerta/temática inadequada.

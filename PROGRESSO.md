@@ -9,7 +9,7 @@ Legenda: ✅ feito e validado · 🔶 feito, validação parcial · ❌ não fei
 ## Conteúdo
 - ✅ 8 personagens jogáveis + Madame Confete + Barão Breu — rig articulado, 22 animações cada, retratos
 - ✅ 7 tabuleiros autorados com mecânica própria e castelo temático (100 partidas simuladas cada, 0 erros)
-- ✅ 24 minigames (12 livres, 6 duplas, 4 de 1×3, 2 duelos) — 24/24 com 4 CPUs
+- ✅ 28 minigames (14 livres, 7 duplas, 5 de 1×3, 2 duelos) — todos executados com 4 CPUs
 - ✅ 9 itens com modelo 3D, ícone e efeito; loja, banco, duelo, sorte/azar, bônus finais, Reta Final
 - ✅ Castelo do Festival (fundo dos menus) e abertura cinematográfica (~53 s, pulável)
 - ✅ Áudio original: 25 músicas, 67 efeitos, 44 vozes

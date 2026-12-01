@@ -191,6 +191,38 @@
    "controls": "A: força · B: respirar",
    "music": "minigame_tenso",
    "scene": "res://scenes/minigames/m24/m24.tscn"
+  },
+  "m25": {
+   "name": "Chuva de Moedas",
+   "type": "ffa",
+   "desc": "Moedas e gemas caem do céu sobre a praça: a sombra mostra onde. Fuja das bombas de confete (anel vermelho) ou você fica tonto e derruba moedas!",
+   "controls": "Analógico: mover · A: arrancada (empurra)",
+   "music": "minigame_calmo",
+   "scene": "res://scenes/minigames/m25/m25.tscn"
+  },
+  "m26": {
+   "name": "Pula-Corda Gigante",
+   "type": "ffa",
+   "desc": "Dois robôs gigantes giram uma corda enorme que fica cada vez mais rápida. Pule na hora certa: quem for atingido está fora. O último em pé vence!",
+   "controls": "A: pular · Analógico: andar no tapete",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m26/m26.tscn"
+  },
+  "m27": {
+   "name": "Rei do Morro Giratório",
+   "type": "2v2",
+   "desc": "O morro gira e balança! Fique na coroa do topo para marcar tempo para sua dupla e empurre os rivais morro abaixo.",
+   "controls": "Analógico: mover · A: empurrão",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m27/m27.tscn"
+  },
+  "m28": {
+   "name": "Canhão de Confete",
+   "type": "1v3",
+   "desc": "O trio atravessa o carrossel, pega as bandeiras e as traz de volta: 3 entregas vencem. O solo gira o canhão central e dispara rajadas com mira visível!",
+   "controls": "Canhão: analógico gira · A rajada · B leque · Trio: analógico",
+   "music": "minigame_tenso",
+   "scene": "res://scenes/minigames/m28/m28.tscn"
   }
  },
  "order": [
@@ -217,6 +249,10 @@
   "m21",
   "m22",
   "m23",
-  "m24"
+  "m24",
+  "m25",
+  "m26",
+  "m27",
+  "m28"
  ]
 }

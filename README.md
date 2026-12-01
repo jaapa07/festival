@@ -5,7 +5,7 @@ Quatro exploradores viajam por mundos-tabuleiro disputando **Cristais de Festiva
 
 - 8 personagens jogáveis + Madame Confete (anfitriã) + Barão Breu (antagonista), modelados, rigados e animados (13 animações cada)
 - 7 tabuleiros autorados com mecânicas próprias (Porto das Nuvens, Floresta dos Relógios, Mercado Flutuante, Vulcão de Vidro, Estação Aurora, Arquipélago de Coral, Cidadela do Barão)
-- 24 minigames (12 livres, 6 em duplas, 4 de 1 contra 3, 2 duelos), cada um com cenário 3D próprio
+- 28 minigames (14 livres, 7 em duplas, 5 de 1 contra 3, 2 duelos), cada um com cenário 3D próprio
 - Modos: Festa Clássica, Arena de Minigames (com torneio), Festa em Duplas, Caravana do Festival, Fuja do Barão e Campanha
 - IA em 3 níveis, itens, loja, banco, duelos, bônus finais, Reta Final, salvamento e retomada de partida, opções de acessibilidade e remapeamento de teclas
 
