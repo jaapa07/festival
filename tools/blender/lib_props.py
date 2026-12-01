@@ -211,7 +211,7 @@ def bridge(name, a, b, width=1.2, col="#B87A4B", rails=True, arch=0.0):
             parts.append(tube(name + "_rail%d" % side, pts, 0.03, rope))
             for i in (0, n):
                 t = i / n
-                parts.append(cyl(name + "_post%d%d" % (side, i), (ax + (bx - ax) * t + ox, ay + (by - ay) * t + oy, az + 0.25), 0.06, 0.6, wood, 10))
+                parts.append(cyl(name + "_post%d%d" % (side, i), (ax + (bx - ax) * t + ox, ay + (by - ay) * t + oy, az + (bz - az) * t + 0.25), 0.06, 0.6, wood, 10))
     return join(parts, name)
 
 

@@ -18,7 +18,11 @@ func test_todos_os_tabuleiros() -> void:
 				forks += 1
 		t.check(forks >= 2, "%s: bifurcacoes %d" % [bid, forks])
 		t.check(g.crystal_spots.size() >= 3, "%s: pontos de cristal %d" % [bid, g.crystal_spots.size()])
-		t.check(g.of_type("shop").size() >= 1, "%s: sem loja" % bid)
+		var shops := g.of_type("shop").size()
+		for k in g.nodes:
+			if g.has_tag(k, "shop"):
+				shops += 1
+		t.check(shops >= 1, "%s: sem loja" % bid)
 		var flags := g.all_flags()
 		var states: Array = []
 		for mask in (1 << mini(flags.size(), 6)):

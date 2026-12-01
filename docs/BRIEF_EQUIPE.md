@@ -15,7 +15,7 @@ Ferramentas: `godot` (4.3, em /usr/local/bin), `blender` 4.0 (headless, `blender
 Vários agentes trabalham ao mesmo tempo. Nunca rode o Godot direto em `/home/user/festival` (o cache `.godot` é compartilhado). Use uma cópia privada:
 ```bash
 PRIV=/tmp/claude-0/-home-user-Claude/934c1803-ab6c-572e-a2f0-c896ad02ccbe/scratchpad/<seu_nome>/proj
-mkdir -p $PRIV && rsync -a --delete --exclude .godot --exclude .git /home/user/festival/ $PRIV/
+mkdir -p $PRIV && (cd /home/user/festival && tar cf - --exclude=./.godot --exclude=./.git .) | (cd $PRIV && tar xf -)
 cd $PRIV && timeout 600 godot --headless --path . --import >/dev/null 2>&1
 bash tools/check.sh            # erros de parse em todos os scripts ("CHECK DONE bad=0")
 ```

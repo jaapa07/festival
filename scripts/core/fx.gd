@@ -32,9 +32,9 @@ const AMBIENT := {
 	"snow": {"tex": "snowflake", "amount": 220, "life": 8.0, "vel": [0.3, 0.8], "gravity": -0.6, "scale": [0.08, 0.16], "box": [30, 1, 30], "colors": ["#FFFFFF"], "height": 14.0},
 	"fireflies": {"tex": "soft_circle", "amount": 60, "life": 6.0, "vel": [0.1, 0.4], "gravity": 0.05, "scale": [0.03, 0.06], "box": [26, 3, 26], "colors": ["#FFE94A", "#D7F23A"], "emit": 5.0, "height": 1.5},
 	"embers": {"tex": "soft_circle", "amount": 140, "life": 5.0, "vel": [0.4, 1.0], "gravity": 0.4, "scale": [0.05, 0.1], "box": [30, 1, 30], "colors": ["#FF6BB5", "#FFB23F"], "emit": 4.0, "height": 0.0},
-	"bubbles": {"tex": "ring", "amount": 60, "life": 5.0, "vel": [0.3, 0.6], "gravity": 0.4, "scale": [0.08, 0.18], "box": [30, 1, 30], "colors": ["#CFF6FF"], "emit": 1.0, "height": -0.5},
+	"bubbles": {"tex": "ring", "amount": 40, "life": 4.0, "vel": [0.2, 0.4], "gravity": 0.3, "spread": 15.0, "scale": [0.03, 0.07], "box": [30, 1, 30], "colors": ["#CFF6FF"], "emit": 1.0, "height": -0.5},
 	"sparkles": {"tex": "sparkle", "amount": 40, "life": 3.0, "vel": [0.1, 0.3], "gravity": 0.0, "scale": [0.04, 0.09], "box": [28, 4, 28], "colors": ["#FFFFFF", "#9DF3FF"], "emit": 3.0, "height": 2.0},
-	"rain": {"tex": "drop", "amount": 400, "life": 1.2, "vel": [10.0, 12.0], "gravity": -8.0, "scale": [0.05, 0.08], "box": [30, 1, 30], "colors": ["#B0C8FF"], "alpha": 0.6, "height": 12.0},
+	"rain": {"tex": "drop", "amount": 400, "life": 1.2, "vel": [10.0, 12.0], "dir": [0, -1, 0], "spread": 4.0, "gravity": -8.0, "scale": [0.04, 0.06], "box": [30, 1, 30], "colors": ["#B0C8FF"], "alpha": 0.6, "height": 12.0},
 }
 
 
