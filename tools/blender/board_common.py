@@ -104,6 +104,10 @@ class Layout:
 
     def write(self, extra=None):
         os.makedirs(ROOT_DATA, exist_ok=True)
+        # recalcula a partir dos tipos finais (tipos podem mudar depois do add)
+        starts = [k for k in self.order if self.nodes[k]["type"] == "start"]
+        self.start = starts[0] if starts else self.start
+        self.crystal_spots = [k for k in self.order if self.nodes[k]["type"] == "crystal_spot"]
         out = {"id": self.id, "start": self.start, "crystal_spots": self.crystal_spots, "nodes": {}}
         for k in self.order:
             n = dict(self.nodes[k])
