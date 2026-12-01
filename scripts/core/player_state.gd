@@ -18,6 +18,8 @@ var shielded: bool = false
 var key_active: bool = false
 var use_personal_dice: bool = false
 var last_space_type: String = ""
+var animo: int = 10            # Festa Agitada: 0..10
+var dice_penalty: int = 0      # Festa Agitada: desconto no proximo dado (Tambor)
 
 # estatisticas para os bonus finais
 var stats := {
@@ -45,6 +47,7 @@ func to_dict() -> Dictionary:
 		"device": device, "team": team, "coins": coins, "crystals": crystals,
 		"items": Array(items), "space_id": space_id, "prev_space_id": prev_space_id,
 		"shielded": shielded, "stats": stats.duplicate(),
+		"animo": animo, "dice_penalty": dice_penalty,
 	}
 
 
@@ -64,6 +67,8 @@ static func from_dict(d: Dictionary) -> PlayerState:
 	p.space_id = str(d.get("space_id", ""))
 	p.prev_space_id = str(d.get("prev_space_id", ""))
 	p.shielded = bool(d.get("shielded", false))
+	p.animo = clampi(int(d.get("animo", 10)), 0, 10)
+	p.dice_penalty = maxi(0, int(d.get("dice_penalty", 0)))
 	var st: Dictionary = d.get("stats", {})
 	for k in st:
 		p.stats[k] = int(st[k])

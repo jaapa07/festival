@@ -78,8 +78,9 @@ func test_conteudo_completo() -> void:
 	for c in Data.characters:
 		t.check(ResourceLoader.exists("res://assets/characters/%s/%s.glb" % [c, c]), "modelo de " + c)
 		t.check(ResourceLoader.exists("res://assets/characters/%s/portrait.png" % c), "retrato de " + c)
-	t.eq(Data.items.size(), 9, "itens")
-	t.eq(Data.minigame_order.size(), 24, "minigames no catalogo")
+	t.eq(Agitada.item_pool(false).size(), 9, "itens (classico)")
+	t.eq(Data.items.size(), 14, "itens (com os 5 da Festa Agitada)")
+	t.eq(Data.minigame_order.size(), 28, "minigames no catalogo")
 	for id in Data.minigame_order:
 		t.check(ResourceLoader.exists(str(Data.minigames[id]["scene"])), "cena do minigame " + id)
 	t.eq(Data.board_order.size(), 7, "tabuleiros")

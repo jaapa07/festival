@@ -37,6 +37,8 @@ var turn_player: int = -1
 var sim_speed := false
 var _resume: Dictionary = {}
 var board_info: Dictionary = {}
+var agitada: Agitada = null          # regra opcional "Festa Agitada" (null quando desligada)
+var last_placements: Array = []      # colocacao do ultimo minigame da rodada
 
 
 func _ready() -> void:
@@ -89,6 +91,13 @@ func _build() -> void:
 	rules.refresh_visuals(true)
 	cam_rig = CameraRig.new()
 	world.add_child(cam_rig)
+	if Save.has_match() and str(Save.match_snapshot.get("board", "")) == Game.board_id and Game.mode == str(Save.match_snapshot.get("mode", "")) and bool(Save.match_snapshot.get("resume", false)):
+		_resume = Save.match_snapshot
+		Game.rules_agitada = bool(_resume.get("agitada_on", false))
+	if Agitada.is_active():
+		agitada = Agitada.new()
+		world.add_child(agitada)
+		agitada.setup(self)
 	hud = BoardHUD.new()
 	add_child(hud)
 	hud.setup(self)
@@ -115,8 +124,6 @@ func _build() -> void:
 		light.position.y = 1.4
 		crystal_node.add_child(light)
 		crystal_node.visible = false
-	if Save.has_match() and str(Save.match_snapshot.get("board", "")) == Game.board_id and Game.mode == str(Save.match_snapshot.get("mode", "")) and bool(Save.match_snapshot.get("resume", false)):
-		_resume = Save.match_snapshot
 
 
 func _fallback_env() -> Node3D:
@@ -318,6 +325,7 @@ func snapshot() -> Dictionary:
 		"resume": true, "mode": Game.mode, "board": Game.board_id, "round": current_round, "rounds": Game.rounds,
 		"order": order, "players": ps, "crystal": crystal_spot, "bank": bank_pot, "rules": rules.snapshot(),
 		"final": final_stretch, "rng": Rng.get_state(), "bonus": Game.bonus_enabled,
+		"agitada_on": agitada != null, "agitada": agitada.snapshot() if agitada else {},
 	}
 
 
@@ -338,6 +346,8 @@ func _restore(d: Dictionary) -> void:
 	rules.restore(d.get("rules", {}))
 	Rng.set_state(int(d.get("rng", 0)))
 	_place_crystal(str(d.get("crystal", "")), true)
+	if agitada:
+		agitada.restore(d.get("agitada", {}))
 	refresh_pawn_slots()
 	hud.refresh()
 
@@ -364,9 +374,13 @@ func play_round() -> void:
 	if not final_stretch and Game.rounds >= 5 and current_round == Game.rounds - 4:
 		await _final_stretch_event()
 	await rules.on_round_start(current_round)
-	for pi in order:
+	if agitada:
+		await agitada.on_round_start(current_round)
+	for pi in order.duplicate():
 		await turn(Game.players[int(pi)])
 	await minigame_phase()
+	if agitada and current_round < Game.rounds:
+		await agitada.reorder_after_minigame(last_placements)
 	set_state("ROUND_END")
 	hud.refresh()
 
@@ -389,6 +403,8 @@ func _opening() -> void:
 	await hud.say("confete", "Quem tiver mais [b]Cristais de Festival[/b] depois de %d rodadas vence! Cada Cristal custa %d moedas." % [Game.rounds, crystal_price()])
 	await _decide_order()
 	await _place_crystal(Rng.pick(graph.crystal_spots))
+	if agitada:
+		await agitada.on_opening()
 
 
 func _decide_order() -> void:
@@ -539,12 +555,19 @@ func turn(p: PlayerState) -> void:
 				item = p.items[ic]
 			var res := await use_item(p, item)
 			if res.is_empty():
+				if p.is_ai:
+					break   # seguranca: a IA nao insiste num item que nao pode usar
 				continue
 			if res.has("dice"):
 				dice_spec = res["dice"]
 			break
 	set_state("ROLL")
 	var steps := await roll(p, dice_spec)
+	if agitada and p.dice_penalty > 0:
+		var before := steps
+		steps = maxi(1, steps - p.dice_penalty) if steps > 0 else 0
+		await hud.say("confete", "[b]%s[/b] ainda está zonzo do tambor: %d − %d = [b]%d[/b] casas." % [p.display_name(), before, p.dice_penalty, steps], 0.6)
+		p.dice_penalty = 0
 	if steps == 0 and int(dice_spec.get("bonus_zero", 0)) > 0:
 		await hud.say("confete", "Zero! Mas o Tubo rega a sorte: +%d moedas." % int(dice_spec["bonus_zero"]), 0.8)
 		give_coins(p, int(dice_spec["bonus_zero"]))
@@ -730,6 +753,8 @@ func move(p: PlayerState, steps: int) -> void:
 		p.prev_space_id = cur
 		p.space_id = nxt
 		await pw.hop_to(graph.pos(nxt) + Vector3(0, 0.1, 0), 0.26 if not final_stretch else 0.22)
+		if agitada:
+			await agitada.on_step(p, nxt)
 		if graph.counts_step(nxt):
 			remaining -= 1
 			p.stats["spaces_moved"] = int(p.stats["spaces_moved"]) + 1
@@ -862,7 +887,7 @@ func shop(p: PlayerState) -> void:
 	if p.items.size() >= Economy.MAX_ITEMS:
 		await hud.say("confete", "A loja! Mas sua mochila está cheia.", 0.6)
 		return
-	var all_items: Array = Data.items.keys()
+	var all_items: Array = item_pool()
 	var offers: Array = Rng.shuffle(all_items).slice(0, 3)
 	var names: Array = []
 	var dis: Array = []
@@ -902,8 +927,24 @@ func _bank_deposit(p: PlayerState) -> void:
 		await wait(0.3)
 
 
+## Itens que podem sair na loja/sorteio (os de travessura so com a Festa Agitada).
+func item_pool() -> Array:
+	return Agitada.item_pool(agitada != null)
+
+
 # ================================================================ casas
 func land(p: PlayerState) -> void:
+	var nid := p.space_id
+	if agitada:
+		var stop: bool = await agitada.before_land(p)
+		if stop:
+			return
+	await _land_space(p)
+	if agitada and p.space_id == nid:
+		await agitada.after_land(p)
+
+
+func _land_space(p: PlayerState) -> void:
 	var nid := p.space_id
 	var t := graph.type_of(nid)
 	var pw: Pawn = pawns[p.index]
@@ -1043,7 +1084,7 @@ func _give_random_item(p: PlayerState) -> void:
 		await hud.say("confete", "Mochila cheia! Em vez do item, [b]%s[/b] ganha 4 moedas." % p.display_name(), 0.6)
 		give_coins(p, 4)
 		return
-	var keys: Array = Data.items.keys()
+	var keys: Array = item_pool()
 	var weights: Array = []
 	for k in keys:
 		weights.append(maxf(1.0, 24.0 - Data.item_price(k)))
@@ -1128,6 +1169,10 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 			p.key_active = true
 			if not Game.headless_sim:
 				Fx.spawn(world, "sparkle", pw.global_position + Vector3(0, 1.4, 0))
+		"bexiga", "torta", "tambor", "lanche", "mola":
+			if agitada == null:
+				return {}
+			return await agitada.use_item(p, item)
 		"sino":
 			Economy.remove_item(p, item)
 			p.stats["items_used"] = int(p.stats["items_used"]) + 1
@@ -1228,6 +1273,7 @@ func duel(p: PlayerState) -> void:
 # ================================================================ minigames
 func minigame_phase() -> void:
 	set_state("MINIGAME_SELECT")
+	last_placements = []
 	var colors: Array = []
 	for p in Game.players:
 		var c := p.last_space_type
@@ -1264,6 +1310,7 @@ func minigame_phase() -> void:
 
 func apply_minigame_result(kind: String, res: Dictionary, teams: Array) -> void:
 	var placements: Array = res.get("placements", [])
+	last_placements = placements.duplicate()
 	var rewards := Economy.minigame_rewards(kind, placements, teams)
 	for i in Game.players.size():
 		var p: PlayerState = Game.players[i]

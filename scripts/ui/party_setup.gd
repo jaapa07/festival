@@ -18,6 +18,7 @@ var picking_slot := 0
 var board_idx := 0
 var rounds := 10
 var bonus := true
+var agitada := false
 var baron_slot := 3
 var preview_models: Array = []
 
@@ -265,6 +266,19 @@ func _step_rules() -> void:
 	bb.pressed.connect(func() -> void:
 		bonus = not bonus
 		upd2.call())
+	if Game.mode in ["classic", "teams"]:
+		var ab := MenuKit.button(vb, "", func() -> void: pass, 700)
+		var ag_desc := UITheme.label("", 20)
+		ag_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ag_desc.custom_minimum_size = Vector2(700, 0)
+		var upd4 := func() -> void:
+			ab.text = "Festa Agitada: %s" % ("Sim" if agitada else "Não")
+			ag_desc.text = "Ânimo, travessuras (bexigas, tortas, tambor, mola), barracas, casas de perigo, Baú Lendário e ordem pelo minigame." if agitada else "Regras clássicas, sem travessuras."
+		upd4.call()
+		ab.pressed.connect(func() -> void:
+			agitada = not agitada
+			upd4.call())
+		vb.add_child(ag_desc)
 	if Game.mode == "teams":
 		vb.add_child(UITheme.label("Duplas: %s + %s  ×  %s + %s" % [Data.char_name(slots[0]["char"]), Data.char_name(slots[1]["char"]), Data.char_name(slots[2]["char"]), Data.char_name(slots[3]["char"])], 24, UITheme.BLUE, true))
 		vb.add_child(UITheme.label("Moedas individuais, Cristais somados por dupla. Minigames sempre 2 contra 2.", 20))
@@ -296,6 +310,7 @@ func _start() -> void:
 		Game.players.append(p)
 	Game.rounds = rounds
 	Game.bonus_enabled = bonus
+	Game.rules_agitada = agitada and Game.mode in ["classic", "teams"]
 	Game.reset_for_match()
 	Save.clear_match()
 	Rng.reseed(int(Time.get_unix_time_from_system()))

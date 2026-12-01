@@ -19,6 +19,7 @@ var mode: String = "classic"
 var board_id: String = "porto_nuvens"
 var rounds: int = 10
 var bonus_enabled: bool = true
+var rules_agitada: bool = false   # regra opcional "Festa Agitada" (passo Regras da festa)
 var ai_level: int = 1
 var players: Array[PlayerState] = []
 var campaign_stage: Dictionary = {}     # contexto quando a partida vem da campanha
@@ -63,6 +64,8 @@ func reset_for_match() -> void:
 		p.prev_space_id = ""
 		p.shielded = false
 		p.key_active = false
+		p.animo = Economy.MAX_ANIMO
+		p.dice_penalty = 0
 		for k in p.stats:
 			p.stats[k] = 0
 

@@ -1,5 +1,6 @@
 ## Simulacao automatica de partidas completas so com IA (sem renderizacao).
-## Uso: godot --headless --path . res://tests/sim/sim_board.tscn -- <board_id> <partidas> [rodadas]
+## Uso: godot --headless --path . res://tests/sim/sim_board.tscn -- <board_id> <partidas> [rodadas] [modo]
+## modo: classic (padrao), teams, caravan, baron ou agitada (festa classica com a regra "Festa Agitada").
 extends Node
 
 func _ready() -> void:
@@ -21,11 +22,16 @@ func _run() -> void:
 	var n := int(a[1]) if a.size() > 1 else 10
 	var rounds := int(a[2]) if a.size() > 2 else 10
 	var mode: String = a[3] if a.size() > 3 else "classic"
+	var agitada := mode == "agitada"
+	if agitada:
+		mode = "classic"
 	var scene: String = {"caravan": "res://scenes/board/caravan.tscn", "baron": "res://scenes/board/baron.tscn"}.get(mode, "res://scenes/board/board.tscn")
 	var game := root.get_node("Game")
 	var save := root.get_node("Save")
 	save.path_override = "user://sim_save_%s.json" % board
 	game.headless_sim = true
+	game.rules_agitada = agitada
+	var ag_stats := {"desmaios": 0, "barracas": 0, "travessuras": 0, "pilhas_restantes": 0, "violacoes": 0}
 	var wins_char := {}
 	var wins_seat := [0, 0, 0, 0]
 	var errors := 0
@@ -70,12 +76,35 @@ func _run() -> void:
 			game.players[i].team = 0 if i < 2 else 1
 		var b: BoardSession = load(scene).instantiate()
 		root.add_child(b)
+		if agitada and b.agitada == null:
+			errors += 1
+			print("AGITADA FAIL regra nao foi criada")
+		if not agitada and b.agitada != null:
+			errors += 1
+			print("AGITADA FAIL regra criada no modo classico")
+		# invariantes checadas a cada mudanca de estado
+		var bad := [0]
+		b.state_changed.connect(func(_st: String) -> void:
+			for q in game.players:
+				if q.animo < 0 or q.animo > 10 or q.coins < 0 or q.items.size() > 3:
+					bad[0] += 1
+					if bad[0] <= 3:
+						print("INVARIANT FAIL estado=", _st, " ", q.to_dict()))
 		await b.run()
+		errors += int(bad[0])
+		ag_stats["violacoes"] += int(bad[0])
+		if b.agitada:
+			for k in b.agitada.stalls:
+				if int(b.agitada.stalls[k]) >= 0:
+					ag_stats["barracas"] += 1
+			ag_stats["pilhas_restantes"] += b.agitada.piles.size()
+			ag_stats["travessuras"] += b.agitada.mischief_used
+			ag_stats["desmaios"] += b.agitada.faints
 		var res: Dictionary = game.last_results
 		var places: Array = res.get("places", [])
 		for p in game.players:
 			total_crystals += p.crystals
-			if p.coins < 0 or p.items.size() > 3:
+			if p.coins < 0 or p.items.size() > 3 or p.animo < 0 or p.animo > 10:
 				errors += 1
 				print("INVARIANT FAIL ", p.to_dict())
 		for i in places.size():
@@ -85,7 +114,9 @@ func _run() -> void:
 				var seat: int = b.order.find(i)
 				wins_seat[seat] += 1
 		b.free()
-	print("SIM modo=", mode)
+	print("SIM modo=", "agitada" if agitada else mode)
+	if agitada:
+		print("SIM agitada=", ag_stats)
 	print("SIM board=%s partidas=%d tempo=%dms erros=%d cristais_medios=%.2f" % [board, n, Time.get_ticks_msec() - t0, errors, float(total_crystals) / maxf(n * 4, 1)])
 	print("SIM vitorias_por_personagem=", wins_char)
 	print("SIM vitorias_por_ordem_de_turno=", wins_seat)

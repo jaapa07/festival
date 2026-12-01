@@ -10,6 +10,7 @@ var _coin_labels: Array[Label] = []
 var _crystal_labels: Array[Label] = []
 var _place_labels: Array[Label] = []
 var _item_boxes: Array[HBoxContainer] = []
+var _animo_rows: Array = []          # Festa Agitada: [HBoxContainer de coracoes, Label] por jogador
 var _round_label: Label
 var _dialog: PanelContainer
 var _dialog_text: RichTextLabel
@@ -54,9 +55,18 @@ func setup(s: Node) -> void:
 	for i in Game.players.size():
 		_build_panel(i)
 		_shown_coins[i] = Game.players[i].coins
-	Game.coins_changed.connect(func(_p: int, _d: int) -> void: refresh())
-	Game.crystals_changed.connect(func(_p: int, _d: int) -> void: refresh())
-	Game.items_changed.connect(func(_p: int) -> void: refresh())
+	# metodos (e nao lambdas) para o Godot desconectar sozinho quando o HUD for liberado
+	Game.coins_changed.connect(_on_value_changed)
+	Game.crystals_changed.connect(_on_value_changed)
+	Game.items_changed.connect(_on_items_changed)
+	refresh()
+
+
+func _on_value_changed(_p: int, _d: int) -> void:
+	refresh()
+
+
+func _on_items_changed(_p: int) -> void:
 	refresh()
 
 
@@ -72,7 +82,7 @@ func _build_panel(i: int) -> void:
 	pc.position = corners[i]
 	_root.add_child(pc)
 	var anchors := [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]
-	(func() -> void: UITheme.fit(pc, anchors[i], minf(Game.ui_scale(), 1.35))).call_deferred()
+	_fit_later.call_deferred(pc, anchors[i], minf(Game.ui_scale(), 1.35))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
 	pc.add_child(hb)
@@ -101,6 +111,19 @@ func _build_panel(i: int) -> void:
 	var items := HBoxContainer.new()
 	items.add_theme_constant_override("separation", 4)
 	vb.add_child(items)
+	if _agitada_on():
+		# barrinha de Animo: 10 coracoes sorridentes
+		var arow := HBoxContainer.new()
+		arow.add_theme_constant_override("separation", 1)
+		vb.add_child(arow)
+		var hearts := HBoxContainer.new()
+		hearts.add_theme_constant_override("separation", 0)
+		arow.add_child(hearts)
+		for k in Economy.MAX_ANIMO:
+			hearts.add_child(_icon("animo", 19))
+		var al := UITheme.label("10", 20, Color("#E2338C"), true)
+		arow.add_child(al)
+		_animo_rows.append([hearts, al])
 	var place := UITheme.label("1º", 40, Color.WHITE, true, 10)
 	place.position = Vector2(330 if i % 2 == 0 else -10, -18)
 	pc.add_child(place)
@@ -110,6 +133,12 @@ func _build_panel(i: int) -> void:
 	_crystal_labels.append(cl)
 	_place_labels.append(place)
 	_item_boxes.append(items)
+
+
+## Ajuste de escala adiado (metodo, para ser descartado se o HUD for liberado antes).
+func _fit_later(c: Control, anchor: Vector2, sc: float) -> void:
+	if is_instance_valid(c):
+		UITheme.fit(c, anchor, sc)
 
 
 func _icon(name: String, size: int) -> Control:
@@ -164,6 +193,32 @@ func refresh() -> void:
 			_item_boxes[i].add_child(_icon("item_" + it, 30))
 		if p.shielded:
 			_item_boxes[i].add_child(UITheme.label("🛡", 22))
+		if i < _animo_rows.size():
+			_refresh_animo(i, p)
+
+
+func _agitada_on() -> bool:
+	return session != null and session.get("agitada") != null
+
+
+func _refresh_animo(i: int, p: PlayerState) -> void:
+	var hearts: HBoxContainer = _animo_rows[i][0]
+	var al: Label = _animo_rows[i][1]
+	var full := Data.icon("animo")
+	var empty := Data.icon("animo_vazio")
+	for k in hearts.get_child_count():
+		var tr := hearts.get_child(k) as TextureRect
+		tr.texture = full if k < p.animo else empty
+	var txt := "%d" % p.animo
+	if p.dice_penalty > 0:
+		txt += "  zonzo −%d" % p.dice_penalty
+	if al.text != txt and not Game.reduce_motion():
+		al.pivot_offset = al.size / 2
+		var tw := al.create_tween()
+		tw.tween_property(al, "scale", Vector2(1.4, 1.4), 0.08)
+		tw.tween_property(al, "scale", Vector2.ONE, 0.18)
+	al.text = txt
+	al.add_theme_color_override("font_color", Color("#E2338C") if p.animo > 3 else Color("#FF4A5A"))
 
 
 func _animate_coins(i: int, target: int) -> void:
@@ -243,7 +298,7 @@ func _build_round() -> void:
 	_round_label = UITheme.label("Rodada 1/10", 34, Color.WHITE, true)
 	_round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pc.add_child(_round_label)
-	(func() -> void: UITheme.fit(pc, Vector2(0.5, 0.0), minf(Game.ui_scale(), 1.3))).call_deferred()
+	_fit_later.call_deferred(pc, Vector2(0.5, 0.0), minf(Game.ui_scale(), 1.3))
 
 
 func set_round(r: int, total: int, final_stretch: bool = false) -> void:

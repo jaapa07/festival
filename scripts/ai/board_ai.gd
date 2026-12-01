@@ -26,6 +26,8 @@ static func space_value(s: BoardSession, p: PlayerState, nid: String) -> float:
 		"bank": v = float(s.bank_pot) * 0.8
 	if p.shielded and v < 0:
 		v = 0.0
+	if s.agitada:
+		v += s.agitada.ai_space_value(p, nid)
 	return v + s.rules.ai_node_value(p, nid)
 
 
@@ -55,6 +57,9 @@ static func choose_exit(s: BoardSession, p: PlayerState, from: String, exits: Ar
 				sc += acc / land.size()
 			if (s.graph.type_of(e) == "shop" or s.graph.has_tag(e, "shop")) and p.coins >= 8 and p.items.size() < 3:
 				sc += 1.5
+			if s.agitada:
+				# Festa Agitada: pilhas de moedas no caminho
+				sc += s.agitada.ai_path_bonus(p, str(e), remaining)
 		if lvl == 2:
 			# 2-3 turnos: distancia ao cristal pesa mais e a proxima posicao do cristal e considerada
 			sc -= absf(d - remaining) * 0.15
@@ -112,7 +117,97 @@ static func pick_item(s: BoardSession, p: PlayerState) -> String:
 			"balao_chave":
 				if s.has_closed_gate_near(p):
 					return it
+			"bexiga", "torta":
+				if s.agitada and mischief_target(s, p, it) >= 0:
+					return it
+			"tambor":
+				if s.agitada and _drum_worth(s, p):
+					return it
+			"lanche":
+				if s.agitada and p.animo <= (3 if lvl == 0 else 5):
+					return it
+			"mola":
+				if s.agitada and s.agitada.can_trap(p) and (lvl == 0 or _rival_behind(s, p, 10)):
+					return it
 	return ""
+
+
+# ------------------------------------------------------------ Festa Agitada
+## Melhor alvo de travessura ao alcance: mais moedas/cristais; nivel 2 mira quem vai desmaiar.
+static func mischief_target(s: BoardSession, p: PlayerState, item: String) -> int:
+	if s.agitada == null:
+		return -1
+	var dmg := int(Agitada.ITEM_DAMAGE.get(item, 0))
+	var cands: Array = s.agitada.rivals_in_range(p, int(Agitada.ITEM_RANGE.get(item, 0)))
+	var best := -1
+	var best_v := -1.0
+	for i in cands:
+		var o: PlayerState = Game.players[int(i)]
+		if o.shielded and p.ai_level >= 1:
+			continue
+		if Game.mode == "teams" and o.team == p.team:
+			continue
+		var v := float(o.coins) + float(o.crystals) * 12.0
+		if p.ai_level >= 2 and dmg >= o.animo:
+			v += float(o.coins) * 0.5 + 8.0
+		if p.ai_level == 0:
+			v = Rng.range_f(0.0, 10.0)
+		if v > best_v:
+			best_v = v
+			best = int(i)
+	return best
+
+
+static func _drum_worth(s: BoardSession, p: PlayerState) -> bool:
+	for i in s.agitada.rivals_in_range(p, int(Agitada.ITEM_RANGE["tambor"])):
+		var o: PlayerState = Game.players[int(i)]
+		if Game.mode == "teams" and o.team == p.team:
+			continue
+		if not o.shielded or p.ai_level == 0:
+			return true
+	return false
+
+
+## Algum rival vem logo atras (vai passar pela casa da armadilha)?
+static func _rival_behind(s: BoardSession, p: PlayerState, max_d: int) -> bool:
+	var dist: Dictionary = s.graph.distances_to(p.space_id, s.flags_for(p))
+	for o in Game.players:
+		if o.index == p.index or (Game.mode == "teams" and o.team == p.team):
+			continue
+		var d := int(dist.get(o.space_id, 99))
+		if d >= 1 and d <= max_d:
+			return true
+	return false
+
+
+## Compra a barraca?
+static func want_stall(s: BoardSession, p: PlayerState) -> bool:
+	if p.coins < Agitada.STALL_PRICE:
+		return false
+	var left := Game.rounds - s.current_round
+	match p.ai_level:
+		0:
+			return Rng.chance(0.6)
+		1:
+			return p.coins >= Agitada.STALL_PRICE + 4 and left >= 1
+		_:
+			# nao gasta a reserva do Cristal e so compra se ainda faltam rodadas para render
+			var keep := s.crystal_price() if p.coins >= s.crystal_price() else 0
+			return left >= 3 and p.coins - Agitada.STALL_PRICE >= keep
+	return false
+
+
+## Escolha no Bau Lendario.
+static func chest_pick(s: BoardSession, p: PlayerState, offer: Array) -> int:
+	var dist: Dictionary = s.graph.distances_to(s.crystal_spot, s.flags_for(p))
+	var d := float(dist.get(p.space_id, 30))
+	var prefs := ["sino", "dado_triplo", "portal"] if p.coins >= s.crystal_price() and d > 10 else ["dado_triplo", "portal", "sino"]
+	if p.ai_level == 0:
+		return Rng.range_i(0, offer.size() - 1)
+	for it in prefs:
+		if it in offer:
+			return offer.find(it)
+	return 0
 
 
 static func best_portal_target(s: BoardSession, p: PlayerState) -> int:
@@ -148,8 +243,17 @@ static func shop_pick(_s: BoardSession, p: PlayerState, offers: Array) -> String
 		return ""
 	var reserve := 20 if p.ai_level >= 1 else 5
 	var prefs := ["dado_triplo", "sino", "dado_duplo", "escudo", "bussola", "portal", "ima", "balao_chave", "mini_dado"]
+	if s_has_agitada(_s):
+		prefs.append_array(["torta", "bexiga", "tambor", "mola"])
+		if p.animo <= 6:
+			prefs.insert(0, "lanche")
 	if p.ai_level == 0:
 		prefs = Rng.shuffle(prefs)
+	if s_has_agitada(_s):
+		# travessuras sao baratas e divertidas: reserva menor
+		for it in prefs:
+			if it in offers and Agitada.is_mischief(it) and p.coins - Data.item_price(it) >= (6 if p.ai_level >= 1 else 2):
+				return it
 	for it in prefs:
 		if it in offers and p.coins - Data.item_price(it) >= (reserve if it != "sino" else 20):
 			return it
@@ -158,6 +262,10 @@ static func shop_pick(_s: BoardSession, p: PlayerState, offers: Array) -> String
 			if it in offers and p.coins >= Data.item_price(it):
 				return it
 	return ""
+
+
+static func s_has_agitada(s: BoardSession) -> bool:
+	return s != null and s.agitada != null
 
 
 static func duel_target(p: PlayerState) -> int:

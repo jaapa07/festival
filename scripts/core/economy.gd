@@ -4,6 +4,7 @@ extends RefCounted
 
 const START_COINS := 10
 const MAX_ITEMS := 3
+const MAX_ANIMO := 10
 
 
 ## Soma (ou subtrai) moedas. Retorna a variacao real aplicada.
@@ -90,6 +91,13 @@ static func buy_item(p: PlayerState, item_id: String, price: int) -> bool:
 		return false
 	spend(p, price)
 	return add_item(p, item_id)
+
+
+## Festa Agitada: altera o Animo (0..MAX_ANIMO). Retorna a variacao real aplicada.
+static func change_animo(p: PlayerState, amount: int) -> int:
+	var before := p.animo
+	p.animo = clampi(p.animo + amount, 0, MAX_ANIMO)
+	return p.animo - before
 
 
 ## Premiacao de minigame. placements: lugar (1..4) por indice de jogador.
