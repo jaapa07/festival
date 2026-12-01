@@ -23,7 +23,30 @@ static func panel(parent: Control, pos: Vector2, min_size: Vector2 = Vector2.ZER
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	pc.add_child(vb)
+	_animate_in.call_deferred(pc, vb)
 	return vb
+
+
+## Painel entra deslizando e os botoes aparecem em sequencia.
+static func _animate_in(pc: Control, vb: Control) -> void:
+	if not is_instance_valid(pc) or Game.reduce_motion():
+		return
+	var final_pos := pc.position
+	pc.position = final_pos + Vector2(-120, 0)
+	pc.modulate.a = 0.0
+	var tw := pc.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(pc, "position", final_pos, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(pc, "modulate:a", 1.0, 0.2)
+	var k := 0
+	for c in vb.get_children():
+		if c is Control:
+			var cc := c as Control
+			cc.modulate.a = 0.0
+			var t2 := cc.create_tween()
+			t2.tween_interval(0.08 + k * 0.04)
+			t2.tween_property(cc, "modulate:a", 1.0, 0.15)
+			k += 1
 
 
 static func button(parent: Node, text: String, cb: Callable, width: float = 480.0, height: float = 66.0) -> Button:

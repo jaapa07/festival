@@ -290,6 +290,7 @@ func give_coins(p: PlayerState, amount: int, show: bool = true) -> int:
 		if real > 0:
 			Fx.spawn(world, "coin_burst", pw.global_position + Vector3(0, 1.2, 0))
 			Audio.sfx("coin_gain")
+			hud.coin_fly(cam_rig.cam.unproject_position(pw.global_position + Vector3(0, 1.4, 0)), p.index, mini(real, 10))
 			hud.float_text(pw.global_position + Vector3(0, 2.0, 0), "+%d" % real, Color("#FFC83D"), cam_rig.cam)
 		elif real < 0:
 			Fx.spawn(world, "coin_drain", pw.global_position + Vector3(0, 1.2, 0))
@@ -458,7 +459,7 @@ func _place_crystal(nid: String, instant: bool = false) -> void:
 
 
 func _process(delta: float) -> void:
-	if crystal_node and crystal_node.visible:
+	if crystal_node and crystal_node.visible and state != "CRYSTAL":
 		var gem := crystal_node.get_node_or_null("Gem")
 		if gem:
 			gem.rotation.y += delta * 1.2
@@ -499,10 +500,7 @@ func turn(p: PlayerState) -> void:
 	hud.highlight_player(p.index)
 	cam_rig.follow(pw)
 	if not Game.headless_sim:
-		pw.face_camera(cam_rig.cam)
-		hud.banner("Vez de %s!" % p.display_name(), p.color().lightened(0.3), 0.6)
-		Audio.sfx("turn_start")
-		await wait(0.9)
+		await _turn_intro(p, pw)
 	set_state("ITEM_PHASE")
 	var dice_spec := {"faces": range(1, 11), "count": 1, "bonus_zero": 0}
 	while true:
@@ -560,6 +558,67 @@ func turn(p: PlayerState) -> void:
 	refresh_pawn_slots()
 	hud.refresh()
 	await wait(0.4)
+
+
+## Cinematica curta de inicio de turno: camera mergulha do alto ate o jogador, que acena.
+func _turn_intro(p: PlayerState, pw: Pawn) -> void:
+	var target := pw.global_position
+	if not Game.reduce_motion():
+		var high := target + Vector3(0, 13, 6)
+		cam_rig.cam.global_position = cam_rig.cam.global_position.lerp(high, 0.6)
+		var close := target + Vector3(0, 2.6, 4.2)
+		await cam_rig.fly_to(close, target + Vector3(0, 1.0, 0), 0.7)
+	pw.face_camera(cam_rig.cam)
+	pw.model.play_once("wave", "idle")
+	Fx.spawn(world, "sparkle", target + Vector3(0, 0.3, 0), 1.3)
+	hud.banner("Vez de %s!" % p.display_name(), p.color().lightened(0.3), 0.6)
+	Audio.sfx("turn_start")
+	Audio.voice(p.character_id, "fala")
+	await wait(0.8)
+	cam_rig.release()
+	cam_rig.follow(pw)
+	await wait(0.25)
+
+
+## Cinematica da compra do Cristal: o cristal voa em espiral ate o jogador e e absorvido.
+func _crystal_cinematic(p: PlayerState) -> void:
+	var pw: Pawn = pawns[p.index]
+	var gem: Node3D = crystal_node.get_node_or_null("Gem")
+	var target := pw.global_position + Vector3(0, 1.6, 0)
+	Audio.sfx("magic")
+	if not Game.reduce_motion():
+		await cam_rig.fly_to(pw.global_position + Vector3(1.2, 2.0, 3.6), pw.global_position + Vector3(0, 1.2, 0), 0.6)
+	pw.face_camera(cam_rig.cam)
+	pw.model.play("surprised")
+	if gem:
+		var start := gem.global_position
+		var tw := create_tween()
+		tw.tween_method(func(t: float) -> void:
+			var ang := t * TAU * 2.0
+			var r := (1.0 - t) * 1.4
+			var q := start.lerp(target, t) + Vector3(cos(ang) * r, sin(t * PI) * 1.5, sin(ang) * r)
+			gem.global_position = q
+			gem.rotation.y += 0.3, 0.0, 1.0, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await tw.finished
+		var t2 := create_tween()
+		t2.tween_property(gem, "scale", gem.scale * 1.8, 0.15).set_trans(Tween.TRANS_BACK)
+		t2.tween_property(gem, "scale", Vector3.ZERO, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		await t2.finished
+	crystal_node.visible = false
+	if gem:
+		gem.scale = Vector3.ONE * 1.3
+		gem.position = Vector3(0, 0.9, 0)
+	Fx.spawn(world, "crystal_reveal", target, 1.6)
+	Fx.spawn(world, "confetti", pw.global_position + Vector3(0, 1.0, 0))
+	Fx.spawn(world, "firework", pw.global_position + Vector3(0, 4.0, -1.0))
+	cam_rig.shake(0.2)
+	Audio.sfx("fanfare_crystal")
+	Audio.voice(p.character_id, "vitoria")
+	pw.model.play_once("cheer_jump", "victory_pose")
+	await hud.banner("CRISTAL!", Color("#9DF3FF"), 1.0)
+	await wait(0.6)
+	pw.model.play("idle")
+	cam_rig.release()
 
 
 func _personal_dice_better(p: PlayerState) -> bool:
@@ -931,7 +990,8 @@ func _unlucky(p: PlayerState) -> void:
 		Fx.spawn(world, "smoke", baron.global_position + Vector3(0, 0.8, 0))
 		Fx.spawn(world, "lightning", pawns[p.index].global_position + Vector3(0, 2.5, 0))
 		cam_rig.shake(0.25)
-		baron.play("celebrate")
+		baron.play("taunt")
+		pawns[p.index].model.play_once("surprised", "idle")
 		await hud.say("barao", "Hohoho! Bem-vindo à minha [b]Roleta do Azar[/b]!", 1.0)
 	var opts := ["Perder 5 moedas", "Perder 10 moedas", "Trocar de lugar com um rival", "Imposto: todos perdem 3 moedas", "Perder um item"]
 	var r := Rng.range_i(0, opts.size() - 1)
@@ -1090,8 +1150,29 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 	p.stats["items_used"] = int(p.stats["items_used"]) + 1
 	Audio.sfx("item_use")
 	if not Game.headless_sim:
+		_show_item_model(pw, item)
 		await hud.banner(Data.item_name(item) + "!", Color(str(Data.items[item].get("color", "#FFFFFF"))), 0.5)
 	return out
+
+
+func _show_item_model(pw: Pawn, item: String) -> void:
+	var path := "res://assets/props/items/item_%s.glb" % item
+	if not ResourceLoader.exists(path):
+		return
+	var m: Node3D = (load(path) as PackedScene).instantiate()
+	world.add_child(m)
+	Toon.apply(m, true, 0.4)
+	m.global_position = pw.global_position + Vector3(0, 1.6, 0)
+	m.scale = Vector3.ZERO
+	pw.model.play_once("throw" if item in ["portal", "ima"] else "cheer_jump", "idle")
+	var tw := m.create_tween()
+	tw.tween_property(m, "scale", Vector3.ONE * 1.6, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(m, "global_position:y", m.global_position.y + 0.9, 0.5).set_trans(Tween.TRANS_SINE)
+	tw.parallel().tween_property(m, "rotation:y", TAU * 1.5, 1.1)
+	tw.tween_interval(0.3)
+	tw.tween_property(m, "scale", Vector3.ZERO, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tw.tween_callback(m.queue_free)
+	Fx.spawn(world, "sparkle", m.global_position + Vector3(0, 0.9, 0), 1.2)
 
 
 func _place_crystal_at_space(nid: String) -> void:

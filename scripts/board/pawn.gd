@@ -78,11 +78,18 @@ func hop_to(target: Vector3, time: float = 0.28) -> void:
 		return
 	model.play("run", 0.08, 1.4)
 	var start := global_position
+	# antecipacao (agacha), arco com estica, pouso com amassa
+	var base := Vector3.ONE
 	var tw := create_tween()
+	tw.tween_property(model, "scale", base * Vector3(1.15, 0.82, 1.15), time * 0.18)
 	tw.tween_method(func(t: float) -> void:
 		var p := start.lerp(target, t)
-		p.y += sin(t * PI) * 0.45
-		global_position = p, 0.0, 1.0, time)
+		p.y += sin(t * PI) * 0.5
+		global_position = p
+		var st := sin(t * PI)
+		model.scale = base * Vector3(1.0 - st * 0.08, 1.0 + st * 0.14, 1.0 - st * 0.08), 0.0, 1.0, time * 0.82)
+	tw.tween_property(model, "scale", base * Vector3(1.18, 0.8, 1.18), 0.05)
+	tw.tween_property(model, "scale", base, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await tw.finished
 	Audio.sfx("step", randf_range(0.9, 1.15), -6.0)
 	Fx.spawn(get_parent(), "dust_step", global_position + Vector3(0, 0.1, 0), 0.8)

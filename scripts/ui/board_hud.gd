@@ -181,6 +181,41 @@ func _animate_coins(i: int, target: int) -> void:
 	t2.tween_callback(func() -> void: lbl.add_theme_color_override("font_color", UITheme.BROWN))
 
 
+## Moedas voam do ponto da tela ate o painel do jogador.
+func coin_fly(from: Vector2, player_idx: int, n: int) -> void:
+	if Game.headless_sim or player_idx >= panels.size() or Game.reduce_motion():
+		return
+	var to := panels[player_idx].position + Vector2(200, 60)
+	var tex := Data.icon("coin")
+	for i in n:
+		var c := TextureRect.new()
+		c.texture = tex
+		c.custom_minimum_size = Vector2(40, 40)
+		c.size = Vector2(40, 40)
+		c.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		c.position = from + Vector2(randf_range(-30, 30), randf_range(-30, 30))
+		c.pivot_offset = Vector2(20, 20)
+		_root.add_child(c)
+		var mid := (c.position + to) * 0.5 + Vector2(randf_range(-120, 120), -160)
+		var p0 := c.position
+		var tw := c.create_tween()
+		tw.tween_interval(i * 0.05)
+		tw.tween_method(func(t: float) -> void:
+			var a := p0.lerp(mid, t)
+			var b := mid.lerp(to, t)
+			c.position = a.lerp(b, t)
+			c.rotation = t * 6.0
+			c.scale = Vector2.ONE * (1.0 + sin(t * PI) * 0.5), 0.0, 1.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		tw.tween_callback(func() -> void:
+			Audio.sfx("coin_gain", 1.2 + i * 0.03, -10.0)
+			var pn := panels[player_idx]
+			pn.pivot_offset = pn.size / 2
+			var bump := pn.create_tween()
+			bump.tween_property(pn, "scale", Vector2(1.08, 1.08), 0.05)
+			bump.tween_property(pn, "scale", Vector2.ONE, 0.1)
+			c.queue_free())
+
+
 func highlight_player(idx: int) -> void:
 	for i in panels.size():
 		var tw := panels[i].create_tween()
