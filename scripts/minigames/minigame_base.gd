@@ -158,6 +158,9 @@ func _reset_for_real() -> void:
 	eliminated = [false, false, false, false]
 	finish_order.clear()
 	_ending = false
+	ai_input = [{}, {}, {}, {}]
+	_prev_ai = [{}, {}, {}, {}]
+	_ai_timers = [0.0, 0.0, 0.0, 0.0]
 	for c in arena.get_children():
 		c.queue_free()
 	avatars.clear()
