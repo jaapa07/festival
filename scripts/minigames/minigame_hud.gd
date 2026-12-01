@@ -151,6 +151,7 @@ func show_practice(v: bool) -> void:
 
 ## Cartao de introducao. Retorna "play" ou "practice".
 func show_intro(allow_practice: bool) -> String:
+	TouchControls.push_modal()
 	var info: Dictionary = Data.minigame_info(mg.minigame_id)
 	var dim := ColorRect.new()
 	dim.color = Color(0.1, 0.05, 0.15, 0.45)
@@ -221,6 +222,7 @@ func show_intro(allow_practice: bool) -> String:
 		elif all_ai and t > 2.5:
 			result = "play"
 	_picked.disconnect(cb)
+	TouchControls.pop_modal()
 	Audio.ui("ui_confirm")
 	dim.queue_free()
 	pc.queue_free()
@@ -228,6 +230,7 @@ func show_intro(allow_practice: bool) -> String:
 
 
 func show_results(placements: Array) -> void:
+	TouchControls.push_modal()
 	var dim := ColorRect.new()
 	dim.color = Color(0.1, 0.05, 0.15, 0.35)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -297,16 +300,18 @@ func show_results(placements: Array) -> void:
 	while true:
 		await get_tree().process_frame
 		t2 += get_process_delta_time()
-		if t2 > 0.8 and (InputRouter.any_just("a", Game.humans()) or Input.is_action_just_pressed("ui_accept")):
+		if t2 > 0.8 and (InputRouter.any_just("a", Game.humans()) or Input.is_action_just_pressed("ui_accept") or TouchControls.tapped()):
 			break
 		if t2 > 6.0:
 			break
+	TouchControls.pop_modal()
 	Audio.ui("ui_confirm")
 	dim.queue_free()
 	pc.queue_free()
 
 
 func pause_menu() -> String:
+	TouchControls.push_modal()
 	var dim := ColorRect.new()
 	dim.color = Color(0.1, 0.05, 0.15, 0.55)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -359,4 +364,5 @@ func pause_menu() -> String:
 	_picked.disconnect(cb)
 	dim.queue_free()
 	pc.queue_free()
+	TouchControls.pop_modal()
 	return result

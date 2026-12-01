@@ -37,7 +37,41 @@ func _ready() -> void:
 	enabled = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
 
 
+## Menus/dialogos abertos: os controles virtuais saem do caminho para o toque ir direto ao botao.
+var _modal := 0
+var _tap_pos := Vector2(-1, -1)
+var _tap_frame := -10
+
+
+func push_modal() -> void:
+	_modal += 1
+
+
+func pop_modal() -> void:
+	_modal = maxi(0, _modal - 1)
+
+
+## Houve um toque/clique na tela neste quadro (ou no anterior)? Consome o toque.
+func tapped() -> bool:
+	if Engine.get_process_frames() - _tap_frame <= 1:
+		_tap_frame = -10
+		return true
+	return false
+
+
+## Posicao (em coordenadas da tela base 1920x1080) do ultimo toque/clique.
+func tap_pos() -> Vector2:
+	return _tap_pos
+
+
+func _record_tap(pos: Vector2) -> void:
+	_tap_pos = pos
+	_tap_frame = Engine.get_process_frames()
+
+
 func _active() -> bool:
+	if _modal > 0:
+		return false
 	if not (enabled or bool(Game.settings.get("touch_controls", false))):
 		return false
 	var cs := get_tree().current_scene
@@ -51,7 +85,15 @@ func _portrait() -> bool:
 	return ws.y > ws.x * 1.05 and (enabled or OS.has_feature("web"))
 
 
+var _last_scene: Node
+
+
 func _process(d: float) -> void:
+	# troca de cena: nenhum menu antigo continua "aberto"
+	var cs := get_tree().current_scene
+	if cs != _last_scene:
+		_last_scene = cs
+		_modal = 0
 	var p := _portrait()
 	_rotate.visible = p
 	if p:
@@ -75,9 +117,17 @@ func _btn_pos(name: String) -> Vector2:
 
 
 func _input(event: InputEvent) -> void:
+	var s := _screen()
+	# registra toques/cliques "livres" (fora dos controles virtuais) para selecoes por toque
+	if event is InputEventMouseButton and event.pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		if not _root.visible or not _on_virtual_control((event as InputEventMouseButton).position):
+			_record_tap((event as InputEventMouseButton).position)
+	elif event is InputEventScreenTouch and event.pressed:
+		var tp := (event as InputEventScreenTouch).position
+		if not _root.visible or not _on_virtual_control(tp):
+			_record_tap(tp)
 	if not _root.visible:
 		return
-	var s := _screen()
 	if event is InputEventScreenTouch:
 		var t := event as InputEventScreenTouch
 		var pos := t.position * (s / Vector2(get_viewport().get_visible_rect().size))
@@ -106,6 +156,14 @@ func _input(event: InputEvent) -> void:
 			var pos := d.position * (s / Vector2(get_viewport().get_visible_rect().size))
 			_set_stick(((pos - _stick_center) / STICK_RADIUS).limit_length(1.0))
 			get_viewport().set_input_as_handled()
+
+
+func _on_virtual_control(pos: Vector2) -> bool:
+	var s := _screen()
+	for name in BTN:
+		if pos.distance_to(_btn_pos(name)) <= float(BTN[name]["r"]) * 1.25:
+			return true
+	return pos.x < s.x * 0.45 and pos.y > s.y * 0.35
 
 
 func _press(name: String, on: bool) -> void:

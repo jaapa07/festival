@@ -345,6 +345,7 @@ func _build_dialog() -> void:
 func say(char_id: String, text: String, auto_time: float = -1.0) -> void:
 	if Game.headless_sim:
 		return
+	TouchControls.push_modal()
 	_dialog.visible = true
 	_dialog_portrait.texture = Data.portrait(char_id)
 	_dialog_name.text = Data.char_name(char_id)
@@ -375,6 +376,7 @@ func say(char_id: String, text: String, auto_time: float = -1.0) -> void:
 		if t > dur + wait_for or (all_ai and t > dur + 1.2) or (auto_time > 0 and t > dur + auto_time):
 			break
 	_dialog.visible = false
+	TouchControls.pop_modal()
 
 
 # ------------------------------------------------------------ banner
@@ -409,6 +411,7 @@ func choose(player_idx: int, title: String, options: Array, ai_pick: int = 0, al
 	var p: PlayerState = Game.players[player_idx] if player_idx >= 0 else null
 	if Game.headless_sim:
 		return ai_pick
+	TouchControls.push_modal()
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", UITheme.panel(UITheme.CREAM, p.color().darkened(0.35) if p else UITheme.BROWN, 26, 6, 8))
 	_menu_root.add_child(panel)
@@ -489,6 +492,7 @@ func choose(player_idx: int, title: String, options: Array, ai_pick: int = 0, al
 		elif allow_cancel and (InputRouter.any_just("b", humans) or Input.is_action_just_pressed("ui_cancel")):
 			result = -1
 	_menu_done.disconnect(cb)
+	TouchControls.pop_modal()
 	Audio.ui("ui_confirm" if result >= 0 else "ui_cancel")
 	if result >= 0 and result < buttons.size():
 		var b := buttons[result]

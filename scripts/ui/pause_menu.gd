@@ -26,6 +26,7 @@ func _process(_d: float) -> void:
 
 func open() -> void:
 	_open = true
+	TouchControls.push_modal()
 	get_tree().paused = true
 	Audio.ui("ui_confirm")
 	var root := Control.new()
@@ -74,6 +75,7 @@ func _rules(vb: VBoxContainer) -> void:
 
 func close() -> void:
 	_open = false
+	TouchControls.pop_modal()
 	if _panel:
 		_panel.queue_free()
 	get_tree().paused = false

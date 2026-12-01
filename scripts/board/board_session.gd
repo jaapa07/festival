@@ -663,7 +663,7 @@ func _overview(p: PlayerState) -> void:
 	var ov: Array = graph.meta.get("overview", [])
 	if ov.size() >= 2:
 		await cam_rig.fly_to(Vector3(float(ov[0][0]), float(ov[0][1]), float(ov[0][2])), Vector3(float(ov[1][0]), float(ov[1][1]), float(ov[1][2])), 1.0)
-	hud.hint("Visão geral do tabuleiro — aperte A para voltar")
+	hud.hint("Visão geral do tabuleiro — toque ou aperte A para voltar" if Game.is_touch_device() else "Visão geral do tabuleiro — aperte A para voltar")
 	if p.is_ai:
 		await wait(1.5)
 	else:
@@ -671,7 +671,7 @@ func _overview(p: PlayerState) -> void:
 			await get_tree().process_frame
 			if get_tree().paused:
 				continue
-			if InputRouter.just(p.index, "a") or InputRouter.just(p.index, "b") or Input.is_action_just_pressed("ui_accept"):
+			if InputRouter.just(p.index, "a") or InputRouter.just(p.index, "b") or Input.is_action_just_pressed("ui_accept") or TouchControls.tapped():
 				break
 	hud.hint("")
 	cam_rig.release()
@@ -697,12 +697,13 @@ func roll(p: PlayerState, spec: Dictionary) -> int:
 		d.global_position = pw.global_position + Vector3((i - (count - 1) * 0.5) * 0.9, 2.4, 0)
 		d.setup(faces, p.color() if i == 0 else Color("#2F7BFF"))
 		blocks.append(d)
-		hud.hint("" if p.is_ai else "Aperte A para bater o dado!")
+		hud.hint("" if p.is_ai else ("Toque na tela para bater o dado!" if Game.is_touch_device() else "Aperte A para bater o dado!"))
 		if p.is_ai:
 			await wait(BoardAI.think_time() + Rng.range_f(0.0, 0.4))
 		else:
 			await wait(0.25)
-			while not (InputRouter.just(p.index, "a") or Input.is_action_just_pressed("ui_accept")):
+			TouchControls.tapped()
+			while not (InputRouter.just(p.index, "a") or Input.is_action_just_pressed("ui_accept") or TouchControls.tapped()):
 				await get_tree().process_frame
 				if get_tree().paused:
 					continue
@@ -791,7 +792,7 @@ func choose_path(p: PlayerState, cur: String, ex: Array, remaining: int) -> Stri
 		arrows.append(a)
 	var sel := 0
 	var t := 0.0
-	hud.hint("" if p.is_ai else "Escolha o caminho: direcionais + A")
+	hud.hint("" if p.is_ai else ("Toque na seta do caminho" if Game.is_touch_device() else "Escolha o caminho: direcionais + A"))
 	while true:
 		for i in arrows.size():
 			var s := 1.0 + (0.25 + sin(t * 8.0) * 0.1 if i == sel else 0.0)
@@ -810,6 +811,20 @@ func choose_path(p: PlayerState, cur: String, ex: Array, remaining: int) -> Stri
 		var ax := InputRouter.axis(p.index)
 		if InputRouter.just(p.index, "a") or Input.is_action_just_pressed("ui_accept"):
 			break
+		# toque: escolhe a seta mais proxima do dedo (ou confirma se tocar longe de todas)
+		if TouchControls.tapped():
+			var tp := TouchControls.tap_pos()
+			var best_i := -1
+			var best_d := 260.0
+			for i in arrows.size():
+				var sp := cam_rig.cam.unproject_position(arrows[i].global_position)
+				var dd := sp.distance_to(tp)
+				if dd < best_d:
+					best_d = dd
+					best_i = i
+			if best_i >= 0:
+				sel = best_i
+				break
 		if ax.length() > 0.6 and fmod(t, 0.2) < get_process_delta_time() * 1.5:
 			# escolhe a seta mais alinhada com o direcional, relativo a camera
 			var cb := cam_rig.cam.global_transform.basis
