@@ -268,7 +268,7 @@ func _draw_maps() -> void:
 		var col := team_color(t)
 		map_ctl.draw_rect(r.grow(6), col.darkened(0.25))
 		map_ctl.draw_rect(r, Color("#F4E7C8"))
-		map_ctl.draw_string(font, r.position + Vector2(10, 28), "MAPA DO GUIA", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("#5A3A22"))
+		map_ctl.draw_string(font, r.position + Vector2(10, 28), Loc.t("MAPA DO GUIA"), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("#5A3A22"))
 		var inner := Rect2(r.position + Vector2(10, 36), r.size - Vector2(20, 46))
 		map_ctl.draw_rect(inner, Color("#7FB4D8"))
 		var to_map := func(p: Vector3) -> Vector2:
@@ -302,7 +302,7 @@ func _draw_maps() -> void:
 # ------------------------------------------------------------ jogo
 func _on_play_start() -> void:
 	for t in boats.size():
-		Kit.popup(arena, "Guia", (boats[t]["node"] as Node3D).position + Vector3(0, 2.4, -0.6), team_color(t), 56)
+		Kit.popup(arena, Loc.t("Guia"), (boats[t]["node"] as Node3D).position + Vector3(0, 2.4, -0.6), team_color(t), 56)
 
 
 func _play_process(delta: float) -> void:
@@ -596,7 +596,7 @@ func _compute_placements() -> Array:
 		var rc := float(boats[1].get("reach_t", 0.0))
 		if a == 0 or is_equal_approx(ra, rc):
 			return team_places(-1)
-		Kit.popup(arena, "Desempate: chegou primeiro!", cam.global_position + cam.global_transform.basis.z * -8.0, Color("#FFE94A"), 80)
+		Kit.popup(arena, Loc.t("Desempate: chegou primeiro!"), cam.global_position + cam.global_transform.basis.z * -8.0, Color("#FFE94A"), 80)
 		return team_places(0 if ra < rc else 1)
 	return team_places(0 if a > c else 1)
 
@@ -605,5 +605,5 @@ func score_text(i: int) -> String:
 	var t := int(teams[i])
 	if boats.size() < 2 or t > 1:
 		return "0"
-	var role := "Guia" if int(boats[t]["guide"]) == i else "Naveg."
+	var role := Loc.t("Guia") if int(boats[t]["guide"]) == i else Loc.t("Naveg.")
 	return "%s  %d x %d" % [role, int(boats[t]["pts"]), int(boats[1 - t]["pts"])]

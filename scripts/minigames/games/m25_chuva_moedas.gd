@@ -181,7 +181,7 @@ func _play_process(delta: float) -> void:
 		wheel.rotation.z += delta * 0.3
 	if phase == Phase.PLAY and not golden and time_left <= GOLDEN_AT:
 		golden = true
-		hud.big_text("CHUVA DOURADA!", Color("#FFC83D"), 1.0)
+		hud.big_text(Loc.t("CHUVA DOURADA!"), Color("#FFC83D"), 1.0)
 		Audio.sfx("fanfare_short")
 		Fx.spawn(arena, "coin_burst", Vector3(0, 3, 0), 2.0)
 	spawn_t -= delta
@@ -444,5 +444,5 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if stun[i] > 0.0:
-		return "%d moedas  (tonto!)" % int(scores[i])
-	return "%d moedas" % int(scores[i])
+		return Loc.t("%d moedas  (tonto!)") % int(scores[i])
+	return Loc.t("%d moedas") % int(scores[i])

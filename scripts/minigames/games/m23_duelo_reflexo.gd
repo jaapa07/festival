@@ -113,7 +113,7 @@ func _start_round() -> void:
 	bulb_mat.emission_energy_multiplier = 0.0
 	bulb_mat.albedo_color = Color("#8A6A3A")
 	lamp_light.light_energy = 0.0
-	info.text = "Rodada %d" % round_n
+	info.text = Loc.t("Rodada %d") % round_n
 	info.modulate = Color("#FFF6E5")
 	for idx in duel:
 		var av: MinigameAvatar = avatars[idx]
@@ -130,7 +130,7 @@ func _play_process(delta: float) -> void:
 			if stage_t >= 1.2:
 				stage = WAIT
 				stage_t = 0.0
-				info.text = "Esperem..."
+				info.text = Loc.t("Esperem...")
 				info.modulate = Color("#C9A8FF")
 				_tick_t = 0.0
 				for idx in duel:
@@ -145,18 +145,18 @@ func _play_process(delta: float) -> void:
 				if just(idx, "a"):
 					early.append(idx)
 			if early.size() >= duel.size() and duel.size() > 1:
-				_round_result(-1, -1.0, "Os dois queimaram!")
+				_round_result(-1, -1.0, Loc.t("Os dois queimaram!"))
 			elif early.size() == 1:
 				var loser: int = early[0]
 				var other := _opponent(loser)
-				_round_result(other, -1.0, "Falsa largada!", loser)
+				_round_result(other, -1.0, Loc.t("Falsa largada!"), loser)
 			elif stage_t >= wait_time:
 				stage = LIT
 				stage_t = 0.0
 				bulb_mat.emission_energy_multiplier = 6.0
 				bulb_mat.albedo_color = Color("#FFE94A")
 				lamp_light.light_energy = 4.0
-				info.text = "JÁ!"
+				info.text = Loc.t("JÁ!")
 				info.modulate = Color("#FFE94A")
 				Audio.sfx("bell", 1.0)
 				Audio.sfx("ding", 1.2, -4.0)
@@ -167,11 +167,11 @@ func _play_process(delta: float) -> void:
 				if just(idx, "a"):
 					first.append(idx)
 			if first.size() >= 2:
-				_round_result(-1, stage_t, "Empate exato!")
+				_round_result(-1, stage_t, Loc.t("Empate exato!"))
 			elif first.size() == 1:
 				_round_result(int(first[0]), stage_t, "")
 			elif stage_t > 2.5:
-				_round_result(-1, -1.0, "Ninguém sacou!")
+				_round_result(-1, -1.0, Loc.t("Ninguém sacou!"))
 		RESULT:
 			if stage_t >= 2.0:
 				_after_result()
@@ -207,7 +207,7 @@ func _round_result(winner: int, rt: float, msg: String, false_starter: int = -1)
 	if rt >= 0.0 and (float(best_rt[winner]) < 0.0 or rt < float(best_rt[winner])):
 		best_rt[winner] = rt
 	var loser := _opponent(winner)
-	info.text = msg if msg != "" else ("%.2f s" % rt).replace(".", ",")
+	info.text = msg if msg != "" else Loc.dec("%.2f s" % rt)
 	info.modulate = Game.players[winner].color().lightened(0.2)
 	_draw_wand(winner, loser, false_starter < 0)
 
@@ -250,7 +250,7 @@ func _after_result() -> void:
 			_start_round()
 			return
 		stage = OVER
-		info.text = "%s venceu!" % Game.players[top].display_name() if top >= 0 else "Empate!"
+		info.text = Loc.t("%s venceu!") % Game.players[top].display_name() if top >= 0 else Loc.t("Empate!")
 		if top >= 0:
 			Audio.sfx("fanfare_short")
 			Fx.spawn(arena, "firework", avatars[top].global_position + Vector3(0, 2.0, 0))
@@ -305,5 +305,5 @@ func score_text(i: int) -> String:
 	var w := int(wins.get(i, 0))
 	var rt := float(best_rt.get(i, -1.0))
 	if rt > 0.0:
-		return ("Vitórias %d · %.2f s" % [w, rt]).replace(".", ",")
-	return "Vitórias %d" % w
+		return Loc.dec(Loc.t("Vitórias %d · %.2f s") % [w, rt])
+	return Loc.t("Vitórias %d") % w

@@ -4,6 +4,8 @@ extends CanvasLayer
 
 signal _picked(v: String)
 
+var _pick := ""
+
 var mg: Node
 var _root: Control
 var _timer_label: Label
@@ -29,7 +31,7 @@ func _ready() -> void:
 	_big.size = Vector2(1000, 400)
 	_big.visible = false
 	_root.add_child(_big)
-	_practice_label = UITheme.label("TREINO — Start/B para sair", 36, Color.WHITE, true, 12)
+	_practice_label = UITheme.label(Loc.t("TREINO — Start/B para sair"), 36, Color.WHITE, true, 12)
 	_practice_label.position = Vector2(700, 110)
 	_practice_label.visible = false
 	_root.add_child(_practice_label)
@@ -96,7 +98,7 @@ func refresh_scores() -> void:
 		var l: Label = _score_labels[i]
 		var t: String = mg.score_text(i)
 		if mg.eliminated[i]:
-			t = "FORA!"
+			t = Loc.t("FORA!")
 		if l.text != t:
 			l.text = t
 			l.pivot_offset = l.size / 2
@@ -164,7 +166,7 @@ func show_intro(allow_practice: bool) -> String:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 14)
 	pc.add_child(vb)
-	var kind_names := {"ffa": "4 LIVRES", "2v2": "2 CONTRA 2", "1v3": "1 CONTRA 3", "duel": "DUELO"}
+	var kind_names := {"ffa": Loc.t("4 LIVRES"), "2v2": Loc.t("2 CONTRA 2"), "1v3": Loc.t("1 CONTRA 3"), "duel": Loc.t("DUELO")}
 	var tag := UITheme.label(kind_names.get(mg.kind, ""), 28, UITheme.PINK, true)
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(tag)
@@ -188,11 +190,11 @@ func show_intro(allow_practice: bool) -> String:
 	hb.add_theme_constant_override("separation", 30)
 	vb.add_child(hb)
 	var b_play := Button.new()
-	b_play.text = "A: Jogar!"
+	b_play.text = Loc.t("A: Jogar!")
 	b_play.custom_minimum_size = Vector2(320, 72)
 	hb.add_child(b_play)
 	var b_pr := Button.new()
-	b_pr.text = "X: Treinar"
+	b_pr.text = Loc.t("X: Treinar")
 	b_pr.custom_minimum_size = Vector2(320, 72)
 	b_pr.visible = allow_practice
 	hb.add_child(b_pr)
@@ -203,7 +205,9 @@ func show_intro(allow_practice: bool) -> String:
 	UITheme.fit(pc, Vector2(0.5, 0.5))
 	UITheme.pop_in(pc)
 	var result := ""
-	var cb := func(v: String) -> void: result = v
+	_pick = ""
+	# (lambdas do GDScript capturam variaveis locais por copia: grava num membro)
+	var cb := func(v: String) -> void: _pick = v
 	_picked.connect(cb)
 	var t := 0.0
 	var all_ai := true
@@ -211,6 +215,9 @@ func show_intro(allow_practice: bool) -> String:
 		if not Game.players[int(i)].is_ai:
 			all_ai = false
 	while result == "":
+		if _pick != "":
+			result = _pick
+			break
 		await get_tree().process_frame
 		t += get_process_delta_time()
 		if t < 0.4:
@@ -242,7 +249,7 @@ func show_results(placements: Array) -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	pc.add_child(vb)
-	var t := UITheme.label("Resultado", 60, UITheme.PINK, true)
+	var t := UITheme.label(Loc.t("Resultado"), 60, UITheme.PINK, true)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(t)
 	var ids: Array = mg.participants.duplicate()
@@ -260,7 +267,7 @@ func show_results(placements: Array) -> void:
 		row.add_child(hb)
 		var place_txt := "%dº" % int(placements[int(i)])
 		if mg.kind != "ffa":
-			place_txt = "VENCEU" if first else "PERDEU"
+			place_txt = Loc.t("VENCEU") if first else Loc.t("PERDEU")
 		hb.add_child(UITheme.label(place_txt, 40, UITheme.PINK if first else UITheme.BROWN, true))
 		var por := TextureRect.new()
 		por.texture = Data.portrait(p.character_id)
@@ -273,7 +280,7 @@ func show_results(placements: Array) -> void:
 		hb.add_child(nm)
 		hb.add_child(UITheme.label(mg.score_text(int(i)), 30))
 		if mg.context == "board" and rewards[int(i)] > 0:
-			hb.add_child(UITheme.label("+%d moedas" % rewards[int(i)], 32, Color("#C98A00"), true))
+			hb.add_child(UITheme.label(Loc.t("+%d moedas") % rewards[int(i)], 32, Color("#C98A00"), true))
 		vb.add_child(row)
 		rows.append(row)
 	var places_only: Array = []
@@ -283,10 +290,10 @@ func show_results(placements: Array) -> void:
 		if places_only[k] == places_only[k - 1] and mg.kind == "ffa":
 			any_tie = true
 	if any_tie:
-		var tl := UITheme.label("Empate! Jogadores empatados dividem a colocação.", 24, UITheme.PURPLE)
+		var tl := UITheme.label(Loc.t("Empate! Jogadores empatados dividem a colocação."), 24, UITheme.PURPLE)
 		tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(tl)
-	var hint := UITheme.label("A: continuar", 22, Color("#9A8A7A"))
+	var hint := UITheme.label(Loc.t("A: continuar"), 22, Color("#9A8A7A"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(hint)
 	await get_tree().process_frame
@@ -321,7 +328,7 @@ func pause_menu() -> String:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	pc.add_child(vb)
-	var t := UITheme.label("Pausa", 56, UITheme.PURPLE, true)
+	var t := UITheme.label(Loc.t("Pausa"), 56, UITheme.PURPLE, true)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(t)
 	var info: Dictionary = Data.minigame_info(mg.minigame_id)
@@ -329,7 +336,7 @@ func pause_menu() -> String:
 	rl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rl.custom_minimum_size = Vector2(520, 0)
 	vb.add_child(rl)
-	var opts := [["Continuar", "resume"], ["Reiniciar minigame", "restart"], ["Desistir (perde a disputa)", "quit"]]
+	var opts := [[Loc.t("Continuar"), "resume"], [Loc.t("Reiniciar minigame"), "restart"], [Loc.t("Desistir (perde a disputa)"), "quit"]]
 	var btns: Array[Button] = []
 	for o in opts:
 		var b := Button.new()
@@ -344,10 +351,15 @@ func pause_menu() -> String:
 	UITheme.fit(pc, Vector2(0.5, 0.5))
 	btns[0].grab_focus()
 	var result := ""
-	var cb := func(v: String) -> void: result = v
+	_pick = ""
+	# (lambdas do GDScript capturam variaveis locais por copia: grava num membro)
+	var cb := func(v: String) -> void: _pick = v
 	_picked.connect(cb)
 	var sel := 0
 	while result == "":
+		if _pick != "":
+			result = _pick
+			break
 		await get_tree().process_frame
 		if InputRouter.any_just("down", Game.humans()):
 			sel = (sel + 1) % btns.size()

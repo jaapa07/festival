@@ -104,7 +104,7 @@ func _stroke(t: int, side: int) -> void:
 	if power < 0.25:
 		Audio.sfx("bubble", 1.4, -8.0)
 		if av:
-			Kit.popup(arena, "Fraco", av.global_position + Vector3(0, 1.6, 0), Color("#C9D6EA"), 40)
+			Kit.popup(arena, Loc.t("Fraco"), av.global_position + Vector3(0, 1.6, 0), Color("#C9D6EA"), 40)
 		power = maxf(power, 0.1)
 	else:
 		Audio.sfx("row", Rng.range_f(0.95, 1.08), -2.0)
@@ -114,7 +114,7 @@ func _stroke(t: int, side: int) -> void:
 	if absf(_t - float(last[other])) < SYNC_W and power >= 0.5:
 		b["v"] = float(b["v"]) + SYNC_BONUS
 		var bp: Vector3 = b["pos"]
-		Kit.popup(arena, "Sincronia!", bp + Vector3(0, 2.4, 0), team_color(t).lightened(0.35), 56)
+		Kit.popup(arena, Loc.t("Sincronia!"), bp + Vector3(0, 2.4, 0), team_color(t).lightened(0.35), 56)
 		Fx.spawn(arena, "sparkle", bp + Vector3(0, 0.8, 0), 0.6)
 		Audio.sfx("magic", 1.3, -9.0)
 	var yaw := float(b["yaw"])
@@ -280,8 +280,8 @@ func _compute_placements() -> Array:
 func score_text(i: int) -> String:
 	var t := clampi(int(teams[i]), 0, 1)
 	if boats.size() < 2:
-		return "0 m"
+		return Loc.t("0 m")
 	var own := maxf(0.0, -(boats[t]["pos"] as Vector3).z)
 	var riv := maxf(0.0, -(boats[1 - t]["pos"] as Vector3).z)
-	var side := "Esq." if int(boats[t]["left"]) == i else "Dir."
-	return "%s %d x %d m" % [side, int(own), int(riv)]
+	var side := Loc.t("Esq.") if int(boats[t]["left"]) == i else Loc.t("Dir.")
+	return Loc.t("%s %d x %d m") % [side, int(own), int(riv)]

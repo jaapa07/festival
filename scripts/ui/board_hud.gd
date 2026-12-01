@@ -4,6 +4,8 @@ extends CanvasLayer
 
 signal _menu_done(idx: int)
 
+var _menu_pick := -2
+
 var session: Node
 var panels: Array[Control] = []
 var _coin_labels: Array[Label] = []
@@ -93,7 +95,7 @@ func _build_panel(i: int) -> void:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(vb)
 	var top := HBoxContainer.new()
-	var nm := UITheme.label(p.display_name() + ("  (CPU)" if p.is_ai else "  J%d" % (p.index + 1)), 22, p.color().darkened(0.45), true)
+	var nm := UITheme.label(p.display_name() + ("  (CPU)" if p.is_ai else Loc.t("  J%d") % (p.index + 1)), 22, p.color().darkened(0.45), true)
 	top.add_child(nm)
 	vb.add_child(top)
 	var row := HBoxContainer.new()
@@ -192,7 +194,7 @@ func refresh() -> void:
 		for it in p.items:
 			_item_boxes[i].add_child(_icon("item_" + it, 30))
 		if p.shielded:
-			_item_boxes[i].add_child(UITheme.label("Escudo", 18, Color("#2F7BFF"), true))
+			_item_boxes[i].add_child(UITheme.label(Loc.t("Escudo"), 18, Color("#2F7BFF"), true))
 		if i < _animo_rows.size():
 			_refresh_animo(i, p)
 
@@ -211,7 +213,7 @@ func _refresh_animo(i: int, p: PlayerState) -> void:
 		tr.texture = full if k < p.animo else empty
 	var txt := "%d" % p.animo
 	if p.dice_penalty > 0:
-		txt += "  zonzo -%d" % p.dice_penalty
+		txt += Loc.t("  zonzo -%d") % p.dice_penalty
 	if al.text != txt and not Game.reduce_motion():
 		al.pivot_offset = al.size / 2
 		var tw := al.create_tween()
@@ -295,14 +297,14 @@ func _build_round() -> void:
 	pc.position = Vector2(810, 18)
 	pc.custom_minimum_size = Vector2(300, 70)
 	_root.add_child(pc)
-	_round_label = UITheme.label("Rodada 1/10", 34, Color.WHITE, true)
+	_round_label = UITheme.label(Loc.t("Rodada 1/10"), 34, Color.WHITE, true)
 	_round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pc.add_child(_round_label)
 	_fit_later.call_deferred(pc, Vector2(0.5, 0.0), minf(Game.ui_scale(), 1.3))
 
 
 func set_round(r: int, total: int, final_stretch: bool = false) -> void:
-	_round_label.text = ("RETA FINAL  " if final_stretch else "Rodada ") + "%d/%d" % [r, total]
+	_round_label.text = (Loc.t("RETA FINAL  ") if final_stretch else Loc.t("Rodada ")) + "%d/%d" % [r, total]
 	var pc := _round_label.get_parent() as PanelContainer
 	pc.add_theme_stylebox_override("panel", UITheme.panel(UITheme.PINK if final_stretch else UITheme.PURPLE, Color.WHITE, 30, 5, 6))
 
@@ -441,7 +443,7 @@ func choose(player_idx: int, title: String, options: Array, ai_pick: int = 0, al
 		desc_label.custom_minimum_size = Vector2(460, 60)
 		vb.add_child(desc_label)
 	if allow_cancel:
-		vb.add_child(UITheme.label("B: voltar", 20, Color("#9A8A7A")))
+		vb.add_child(UITheme.label(Loc.t("B: voltar"), 20, Color("#9A8A7A")))
 	await get_tree().process_frame
 	panel.position = Vector2(960 - panel.size.x / 2, 540 - panel.size.y / 2 + 60)
 	UITheme.fit(panel, Vector2(0.5, 0.5))
@@ -451,12 +453,17 @@ func choose(player_idx: int, title: String, options: Array, ai_pick: int = 0, al
 		sel += 1
 	sel = mini(sel, buttons.size() - 1)
 	var result := -2
-	var cb := func(i: int) -> void: result = i
+	_menu_pick = -2
+	# (lambdas do GDScript capturam variaveis locais por copia: grava num membro)
+	var cb := func(i: int) -> void: _menu_pick = i
 	_menu_done.connect(cb)
 	var t := 0.0
 	var ai_delay := 0.7 / maxf(float(Game.settings.get("ai_speed", 1.0)), 0.2)
 	var ai_moves: int = 0
 	while result == -2:
+		if _menu_pick != -2:
+			result = _menu_pick
+			break
 		for i in buttons.size():
 			var b := buttons[i]
 			if i == sel:

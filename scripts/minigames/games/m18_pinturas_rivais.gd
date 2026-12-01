@@ -221,7 +221,7 @@ func _bucket_splash(i: int) -> void:
 	Audio.sfx("magic", 1.0, -4.0)
 	Fx.spawn(arena, "confetti", p + Vector3(0, 0.6, 0), 0.5)
 	Fx.spawn(arena, "splash", p, 1.4)
-	Kit.popup(arena, "SPLASH! +%d" % n, p + Vector3(0, 1.8, 0), team_color(t).lightened(0.3), 64)
+	Kit.popup(arena, Loc.t("SPLASH! +%d") % n, p + Vector3(0, 1.8, 0), team_color(t).lightened(0.3), 64)
 	Kit.shake(cam, 0.15)
 	(avatars[i] as MinigameAvatar).model.play_once("celebrate", "run")
 
@@ -286,4 +286,4 @@ func _compute_placements() -> Array:
 func score_text(i: int) -> String:
 	var t := clampi(int(teams[i]), 0, 1)
 	var total := float(COLS * ROWS)
-	return "Área %d%% x %d%%" % [int(round(int(counts[t]) / total * 100.0)), int(round(int(counts[1 - t]) / total * 100.0))]
+	return Loc.t("Área %d%% x %d%%") % [int(round(int(counts[t]) / total * 100.0)), int(round(int(counts[1 - t]) / total * 100.0))]

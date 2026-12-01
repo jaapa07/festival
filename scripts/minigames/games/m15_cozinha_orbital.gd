@@ -246,7 +246,7 @@ func _deliver(i: int, t: int) -> void:
 	var need := _needed(t)
 	if not (k in need):
 		Audio.sfx("wrong")
-		Kit.popup(arena, "Errado!", av.global_position + Vector3(0, 2.2, 0), Color("#FF8A5B"), 60)
+		Kit.popup(arena, Loc.t("Errado!"), av.global_position + Vector3(0, 2.2, 0), Color("#FF8A5B"), 60)
 		av.model.play_once("hit", "idle")
 		_drop_held(i, true)
 		return
@@ -285,7 +285,7 @@ func _complete(t: int) -> void:
 	Audio.sfx("cook")
 	Audio.sfx("coin_gain", 1.1, -4.0)
 	Fx.spawn(arena, "confetti", st + Vector3(0, 1.5, 0), 0.5)
-	Kit.popup(arena, "Pedido pronto!", st + Vector3(0, 3.2, 0), team_color(t).lightened(0.25), 64)
+	Kit.popup(arena, Loc.t("Pedido pronto!"), st + Vector3(0, 3.2, 0), team_color(t).lightened(0.25), 64)
 	Fx.squash(board_labels[t], 0.4, 0.4)
 	var old: Array = order_icons[t]
 	for ic in old:
@@ -370,15 +370,15 @@ func _compute_placements() -> Array:
 		var p0: int = plate[0].size()
 		var p1: int = plate[1].size()
 		if p0 != p1:
-			Kit.popup(arena, "Desempate: pedido mais adiantado!", cam.global_position + cam.global_transform.basis.z * -8.0, Color("#FFE94A"), 80)
+			Kit.popup(arena, Loc.t("Desempate: pedido mais adiantado!"), cam.global_position + cam.global_transform.basis.z * -8.0, Color("#FFE94A"), 80)
 			return team_places(0 if p0 > p1 else 1)
 		if int(team_pts[0]) == 0 or is_equal_approx(float(reach_t[0]), float(reach_t[1])):
 			return team_places(-1)
-		Kit.popup(arena, "Desempate: chegou primeiro!", cam.global_position + cam.global_transform.basis.z * -8.0, Color("#FFE94A"), 80)
+		Kit.popup(arena, Loc.t("Desempate: chegou primeiro!"), cam.global_position + cam.global_transform.basis.z * -8.0, Color("#FFE94A"), 80)
 		return team_places(0 if float(reach_t[0]) < float(reach_t[1]) else 1)
 	return team_places(0 if int(team_pts[0]) > int(team_pts[1]) else 1)
 
 
 func score_text(i: int) -> String:
 	var t := clampi(int(teams[i]), 0, 1)
-	return Kit.versus(int(team_pts[t]), int(team_pts[1 - t]), "Pedidos")
+	return Kit.versus(int(team_pts[t]), int(team_pts[1 - t]), Loc.t("Pedidos"))

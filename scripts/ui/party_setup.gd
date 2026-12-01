@@ -73,7 +73,7 @@ func _clear_panel(title: String, width: float = 760.0) -> VBoxContainer:
 		panel_root.queue_free()
 	var vb := MenuKit.panel(ui, Vector2(60, 50), Vector2(width, 0), UITheme.PURPLE)
 	panel_root = vb.get_parent()
-	MenuKit.title(vb, "%s — %s" % [Game.MODES.get(Game.mode, ""), title], 38)
+	MenuKit.title(vb, Loc.t("%s — %s") % [Loc.t(Game.MODES.get(Game.mode, "")), title], 38)
 	panel_box = vb
 	return vb
 
@@ -109,20 +109,20 @@ func _process(_d: float) -> void:
 
 # ------------------------------------------------------------ passo 0
 func _step_players() -> void:
-	var vb := _clear_panel("Jogadores")
-	vb.add_child(UITheme.label("Escolha quem é humano e o nível de cada CPU.", 24))
+	var vb := _clear_panel(Loc.t("Jogadores"))
+	vb.add_child(UITheme.label(Loc.t("Escolha quem é humano e o nível de cada CPU."), 24))
 	var first: Button
 	for i in 4:
 		var s: Dictionary = slots[i]
-		var txt := "J%d: %s" % [i + 1, "Humano" if s["human"] else "CPU " + LEVELS[s["level"]]]
+		var txt := Loc.t("J%d: %s") % [i + 1, Loc.t("Humano") if s["human"] else "CPU " + Loc.t(LEVELS[s["level"]])]
 		var idx := i
 		var b := MenuKit.button(vb, txt, func() -> void: _cycle_slot(idx), 680)
 		if i == 0:
 			first = b
-	var keys := UITheme.label("Teclado: J1 WASD+Espaço · J2 setas+Enter · J3 IJKL+U · J4 Numpad 8456+0\nControles: o controle N é o jogador N.", 20, Color("#7A6A5A"))
+	var keys := UITheme.label(Loc.t("Teclado: J1 WASD+Espaço · J2 setas+Enter · J3 IJKL+U · J4 Numpad 8456+0\nControles: o controle N é o jogador N."), 20, Color("#7A6A5A"))
 	keys.visible = not Game.is_touch_device()
 	vb.add_child(keys)
-	MenuKit.button(vb, "Próximo »", func() -> void:
+	MenuKit.button(vb, Loc.t("Próximo »"), func() -> void:
 		step = 1
 		picking_slot = 0
 		_show_step(), 680)
@@ -150,7 +150,7 @@ func _any_human() -> void:
 
 # ------------------------------------------------------------ passo 1
 func _step_characters() -> void:
-	var vb := _clear_panel("Personagens", 900)
+	var vb := _clear_panel(Loc.t("Personagens"), 900)
 	# CPUs escolhem automaticamente quando chega a vez delas
 	while picking_slot < 4 and not slots[picking_slot]["human"]:
 		_auto_pick(picking_slot)
@@ -161,7 +161,7 @@ func _step_characters() -> void:
 		_show_step()
 		return
 	_refresh_preview_models()
-	vb.add_child(UITheme.label("Jogador %d, escolha seu personagem!" % (picking_slot + 1), 30, Data.char_color(Data.playable[0]).darkened(0.4), true))
+	vb.add_child(UITheme.label(Loc.t("Jogador %d, escolha seu personagem!") % (picking_slot + 1), 30, Data.char_color(Data.playable[0]).darkened(0.4), true))
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 12)
@@ -187,13 +187,13 @@ func _step_characters() -> void:
 		var locked := not Game.is_char_unlocked(cid)
 		b.disabled = taken or locked
 		if locked:
-			b.text = "Liberar na Campanha"
+			b.text = Loc.t("Liberar na Campanha")
 		var c: String = cid
 		b.pressed.connect(func() -> void: _pick(c))
 		b.focus_entered.connect(func() -> void:
 			Audio.ui("ui_move")
 			var ch: Dictionary = Data.characters[c]
-			desc.text = "%s — %s. Dado pessoal: %s" % [ch["name"], ch["concept"], str(ch["dice"])])
+			desc.text = Loc.t("%s — %s. Dado pessoal: %s") % [ch["name"], ch["concept"], str(ch["dice"])])
 		b.mouse_entered.connect(func() -> void: b.grab_focus())
 		grid.add_child(b)
 		if first == null and not taken:
@@ -225,7 +225,7 @@ func _auto_pick(i: int) -> void:
 
 # ------------------------------------------------------------ passo 2
 func _step_board() -> void:
-	var vb := _clear_panel("Tabuleiro", 760)
+	var vb := _clear_panel(Loc.t("Tabuleiro"), 760)
 	var first: Button
 	var desc := UITheme.label("", 24)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -233,7 +233,7 @@ func _step_board() -> void:
 	for i in Data.board_order.size():
 		var bid: String = Data.board_order[i]
 		var unlocked := Game.is_board_unlocked(bid)
-		var b := MenuKit.button(vb, Data.board_name(bid) if unlocked else "(bloqueado) " + Data.board_name(bid) + " (vença a Campanha)", func() -> void:
+		var b := MenuKit.button(vb, Data.board_name(bid) if unlocked else "(bloqueado) " + Data.board_name(bid) + Loc.t(" (vença a Campanha)"), func() -> void:
 			board_idx = Data.board_order.find(bid)
 			Game.board_id = bid
 			step = 3
@@ -252,17 +252,17 @@ func _step_board() -> void:
 
 # ------------------------------------------------------------ passo 3
 func _step_rules() -> void:
-	var vb := _clear_panel("Regras", 760)
+	var vb := _clear_panel(Loc.t("Regras"), 760)
 	var rb := MenuKit.button(vb, "", func() -> void: pass, 700)
 	var opts := [5, 10, 15, 20]
 	var upd := func() -> void:
-		rb.text = "Rodadas: %d %s" % [rounds, "(Rápido)" if rounds == 5 else ""]
+		rb.text = Loc.t("Rodadas: %d %s") % [rounds, Loc.t("(Rápido)") if rounds == 5 else ""]
 	upd.call()
 	rb.pressed.connect(func() -> void:
 		rounds = opts[(opts.find(rounds) + 1) % opts.size()]
 		upd.call())
 	var bb := MenuKit.button(vb, "", func() -> void: pass, 700)
-	var upd2 := func() -> void: bb.text = "Prêmios bônus: %s" % ("Ligados" if bonus else "Desligados")
+	var upd2 := func() -> void: bb.text = Loc.t("Prêmios bônus: %s") % (Loc.t("Ligados") if bonus else Loc.t("Desligados"))
 	upd2.call()
 	bb.pressed.connect(func() -> void:
 		bonus = not bonus
@@ -273,27 +273,27 @@ func _step_rules() -> void:
 		ag_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ag_desc.custom_minimum_size = Vector2(700, 0)
 		var upd4 := func() -> void:
-			ab.text = "Festa Agitada: %s" % ("Sim" if agitada else "Não")
-			ag_desc.text = "Ânimo, travessuras (bexigas, tortas, tambor, mola), barracas, casas de perigo, Baú Lendário e ordem pelo minigame." if agitada else "Regras clássicas, sem travessuras."
+			ab.text = Loc.t("Festa Agitada: %s") % (Loc.t("Sim") if agitada else Loc.t("Não"))
+			ag_desc.text = Loc.t("Ânimo, travessuras (bexigas, tortas, tambor, mola), barracas, casas de perigo, Baú Lendário e ordem pelo minigame.") if agitada else Loc.t("Regras clássicas, sem travessuras.")
 		upd4.call()
 		ab.pressed.connect(func() -> void:
 			agitada = not agitada
 			upd4.call())
 		vb.add_child(ag_desc)
 	if Game.mode == "teams":
-		vb.add_child(UITheme.label("Duplas: %s + %s  ×  %s + %s" % [Data.char_name(slots[0]["char"]), Data.char_name(slots[1]["char"]), Data.char_name(slots[2]["char"]), Data.char_name(slots[3]["char"])], 24, UITheme.BLUE, true))
-		vb.add_child(UITheme.label("Moedas individuais, Cristais somados por dupla. Minigames sempre 2 contra 2.", 20))
+		vb.add_child(UITheme.label(Loc.t("Duplas: %s + %s  ×  %s + %s") % [Data.char_name(slots[0]["char"]), Data.char_name(slots[1]["char"]), Data.char_name(slots[2]["char"]), Data.char_name(slots[3]["char"])], 24, UITheme.BLUE, true))
+		vb.add_child(UITheme.label(Loc.t("Moedas individuais, Cristais somados por dupla. Minigames sempre 2 contra 2."), 20))
 	if Game.mode == "baron":
 		var brb := MenuKit.button(vb, "", func() -> void: pass, 700)
-		var upd3 := func() -> void: brb.text = "Quem é o Barão: J%d (%s)" % [baron_slot + 1, Data.char_name(slots[baron_slot]["char"])]
+		var upd3 := func() -> void: brb.text = Loc.t("Quem é o Barão: J%d (%s)") % [baron_slot + 1, Data.char_name(slots[baron_slot]["char"])]
 		upd3.call()
 		brb.pressed.connect(func() -> void:
 			baron_slot = (baron_slot + 1) % 4
 			upd3.call())
-		vb.add_child(UITheme.label("O Barão persegue os outros 3. Eles têm 6 corações em conjunto e vencem se sobreviverem.", 20))
+		vb.add_child(UITheme.label(Loc.t("O Barão persegue os outros 3. Eles têm 6 corações em conjunto e vencem se sobreviverem."), 20))
 	if Game.mode == "caravan":
-		vb.add_child(UITheme.label("Todos viajam juntos num balão. O capitão muda a cada rodada. Junte minicristais e vença o chefe no fim!", 20))
-	var go := MenuKit.button(vb, "Começar a festa! »", _start, 700)
+		vb.add_child(UITheme.label(Loc.t("Todos viajam juntos num balão. O capitão muda a cada rodada. Junte minicristais e vença o chefe no fim!"), 20))
+	var go := MenuKit.button(vb, Loc.t("Começar a festa! »"), _start, 700)
 	rb.grab_focus.call_deferred()
 	go.add_theme_color_override("font_color", UITheme.PINK)
 

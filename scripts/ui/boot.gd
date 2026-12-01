@@ -6,22 +6,29 @@ var _done := false
 var _wheel_angle := 0.0
 
 const OPENING := "res://scenes/cutscenes/opening.tscn"
+const LANGUAGE := "res://scenes/menus/language.tscn"
 
 
 func _ready() -> void:
+	# primeira execucao (nenhum idioma escolhido ainda): tela "Escolha o idioma / Choose your language"
+	if not bool(Game.settings.get("language_chosen", false)) and not Game.headless_sim and ResourceLoader.exists(LANGUAGE):
+		_done = true
+		visible = false
+		get_tree().change_scene_to_file.call_deferred(LANGUAGE)
+		return
 	theme = UITheme.build()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = Color("#FFF6E5")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var l := UITheme.label("Estúdio Cata-Vento", 64, UITheme.BROWN, true)
+	var l := UITheme.label(Loc.t("Estúdio Cata-Vento"), 64, UITheme.BROWN, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.position = Vector2(0, 700)
 	l.size = Vector2(1920, 90)
 	l.modulate.a = 0.0
 	add_child(l)
-	var sub := UITheme.label("apresenta", 30, Color("#9A8A7A"))
+	var sub := UITheme.label(Loc.t("apresenta"), 30, Color("#9A8A7A"))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.position = Vector2(0, 790)
 	sub.size = Vector2(1920, 40)

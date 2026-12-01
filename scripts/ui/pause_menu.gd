@@ -39,12 +39,12 @@ func open() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(dim)
 	var vb := MenuKit.panel(root, Vector2(660, 140), Vector2(600, 0), UITheme.PURPLE)
-	MenuKit.title(vb, "Pausa", 56)
-	vb.add_child(UITheme.label("%s · Rodada %d/%d" % [Data.board_name(Game.board_id), session.current_round, Game.rounds], 24))
-	var first := MenuKit.button(vb, "Continuar", close, 560)
-	MenuKit.button(vb, "Regras do tabuleiro", func() -> void: _rules(vb), 560)
+	MenuKit.title(vb, Loc.t("Pausa"), 56)
+	vb.add_child(UITheme.label(Loc.t("%s · Rodada %d/%d") % [Data.board_name(Game.board_id), session.current_round, Game.rounds], 24))
+	var first := MenuKit.button(vb, Loc.t("Continuar"), close, 560)
+	MenuKit.button(vb, Loc.t("Regras do tabuleiro"), func() -> void: _rules(vb), 560)
 	var spd := MenuKit.button(vb, "", func() -> void: pass, 560)
-	var upd := func() -> void: spd.text = "Velocidade da CPU: %s" % {0.7: "Lenta", 1.0: "Normal", 1.6: "Rápida", 2.5: "Turbo"}.get(float(Game.settings["ai_speed"]), "Normal")
+	var upd := func() -> void: spd.text = Loc.t("Velocidade da CPU: %s") % {0.7: Loc.t("Lenta"), 1.0: Loc.t("Normal"), 1.6: Loc.t("Rápida"), 2.5: Loc.t("Turbo")}.get(float(Game.settings["ai_speed"]), Loc.t("Normal"))
 	upd.call()
 	spd.pressed.connect(func() -> void:
 		var vals := [0.7, 1.0, 1.6, 2.5]
@@ -52,7 +52,7 @@ func open() -> void:
 		Game.set_setting("ai_speed", vals[(i + 1) % vals.size()])
 		upd.call())
 	var mus := MenuKit.button(vb, "", func() -> void: pass, 560)
-	var upd2 := func() -> void: mus.text = "Volume da música: %d%%" % int(float(Game.settings["music_vol"]) * 100)
+	var upd2 := func() -> void: mus.text = Loc.t("Volume da música: %d%%") % int(float(Game.settings["music_vol"]) * 100)
 	upd2.call()
 	mus.pressed.connect(func() -> void:
 		var v := float(Game.settings["music_vol"]) - 0.2
@@ -60,14 +60,14 @@ func open() -> void:
 			v = 1.0
 		Game.set_setting("music_vol", snappedf(v, 0.2))
 		upd2.call())
-	MenuKit.button(vb, "Salvar e sair (continua do início da rodada)", func() -> void:
+	MenuKit.button(vb, Loc.t("Salvar e sair (continua do início da rodada)"), func() -> void:
 		get_tree().paused = false
 		Game.goto("res://scenes/menus/main_menu.tscn"), 560)
 	first.grab_focus.call_deferred()
 
 
 func _rules(vb: VBoxContainer) -> void:
-	var l := UITheme.label(session.rules.intro_text().replace("[b]", "").replace("[/b]", "") + "\n\nCristal: %d moedas. Azul +3, vermelha -3 (dobro na Reta Final)." % session.crystal_price(), 22)
+	var l := UITheme.label(session.rules.intro_text().replace("[b]", "").replace("[/b]", "") + Loc.t("\n\nCristal: %d moedas. Azul +3, vermelha -3 (dobro na Reta Final).") % session.crystal_price(), 22)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(560, 0)
 	vb.add_child(l)

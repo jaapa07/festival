@@ -393,5 +393,5 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if i in finish_order:
-		return "%dº lugar!" % (finish_order.find(i) + 1)
-	return "Volta %d%%" % int(100.0 * float(scores[i]) / maxf(1.0, track_len))
+		return Loc.t("%dº lugar!") % (finish_order.find(i) + 1)
+	return Loc.t("Volta %d%%") % int(100.0 * float(scores[i]) / maxf(1.0, track_len))

@@ -141,7 +141,7 @@ static func ring(inner: float, outer: float, col: Color, energy: float = 1.2) ->
 
 
 ## Placar de equipe padrao para score_text: "Equipe 3 x 2" (propria equipe primeiro).
-static func versus(own: int, rival: int, prefix: String = "Equipe") -> String:
+static func versus(own: int, rival: int, prefix: String = Loc.t("Equipe")) -> String:
 	return "%s %d x %d" % [prefix, own, rival]
 
 

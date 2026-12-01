@@ -411,9 +411,9 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if is_solo(i):
-		return "Derrubadas: %d" % falls
+		return Loc.t("Derrubadas: %d") % falls
 	if i in crossed:
-		return "Atravessou!"
+		return Loc.t("Atravessou!")
 	if fall_t[i] > 0.0:
-		return "Caiu!"
-	return "%d / 24 m" % int(clampf(scores[i], 0.0, 24.0))
+		return Loc.t("Caiu!")
+	return Loc.t("%d / 24 m") % int(clampf(scores[i], 0.0, 24.0))

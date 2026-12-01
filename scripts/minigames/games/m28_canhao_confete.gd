@@ -558,9 +558,9 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if is_solo(i):
-		return "Acertos %d · Tiros %d" % [hits, shots]
+		return Loc.t("Acertos %d · Tiros %d") % [hits, shots]
 	if carrying[i]:
-		return "%d/%d · levando!" % [delivered, NEED]
+		return Loc.t("%d/%d · levando!") % [delivered, NEED]
 	if stun[i] > 0.0:
-		return "%d/%d · tonto!" % [delivered, NEED]
-	return "Entregas %d/%d" % [delivered, NEED]
+		return Loc.t("%d/%d · tonto!") % [delivered, NEED]
+	return Loc.t("Entregas %d/%d") % [delivered, NEED]

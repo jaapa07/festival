@@ -125,7 +125,7 @@ func _build_ui() -> void:
 	sub_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub_text.custom_minimum_size = Vector2(1360, 0)
 	vb.add_child(sub_text)
-	skip_hint = UITheme.label("A: pular", 26, Color.WHITE, true, 8)
+	skip_hint = UITheme.label(Loc.t("A: pular"), 26, Color.WHITE, true, 8)
 	skip_hint.position = Vector2(1700, 24)
 	skip_hint.modulate.a = 0.85
 	ui.add_child(skip_hint)
@@ -625,9 +625,9 @@ func _apply_subs() -> void:
 		tw.tween_property(sub_box, "modulate:a", 0.0, 0.2)
 		return
 	var s: Array = SUBS[idx]
-	sub_name.text = str(s[3])
+	sub_name.text = Loc.t(str(s[3]))
 	sub_name.add_theme_color_override("font_color", Color("#B07CFF") if str(s[2]) == "barao" else Color("#FFE94A"))
-	sub_text.text = str(s[4])
+	sub_text.text = Loc.t(str(s[4]))
 	sub_text.visible_ratio = 0.0
 	sub_box.modulate.a = 1.0
 	tw.tween_property(sub_text, "visible_ratio", 1.0, 0.8)

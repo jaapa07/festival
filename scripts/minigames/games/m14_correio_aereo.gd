@@ -253,7 +253,7 @@ func _update_package(k: int, delta: float) -> void:
 		"ground":
 			node.position = node.position.lerp(pos + Vector3(0, FLOOR_Y, 0), 1.0 - exp(-10.0 * delta))
 			var hs := _holders(pk)
-			tag.text = "PRECISA DE 2!" if hs.size() == 1 else ("x2" if bool(pk["gold"]) else "")
+			tag.text = Loc.t("PRECISA DE 2!") if hs.size() == 1 else ("x2" if bool(pk["gold"]) else "")
 			tag.modulate = team_color(int(pk["team"])).lightened(0.3) if int(pk["team"]) >= 0 else Color("#FFE94A")
 			for i in hs:
 				_pin_holder(i, pk, Vector3.ZERO, delta)
@@ -411,7 +411,7 @@ func _compute_placements() -> Array:
 		# desempate: quem chegou primeiro a esse placar (0 x 0 ou mesmo instante = empate)
 		if int(team_pts[0]) == 0 or is_equal_approx(float(reach_t[0]), float(reach_t[1])):
 			return team_places(-1)
-		Kit.popup(arena, "Desempate: chegou primeiro!", cam.global_position + cam.global_transform.basis.z * -8.0, Color("#FFE94A"), 80)
+		Kit.popup(arena, Loc.t("Desempate: chegou primeiro!"), cam.global_position + cam.global_transform.basis.z * -8.0, Color("#FFE94A"), 80)
 		return team_places(0 if float(reach_t[0]) < float(reach_t[1]) else 1)
 	return team_places(0 if int(team_pts[0]) > int(team_pts[1]) else 1)
 

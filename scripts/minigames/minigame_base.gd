@@ -176,7 +176,7 @@ func _countdown() -> void:
 		Audio.sfx("countdown")
 		await hud.big_text(n, Color.WHITE, 0.7)
 	Audio.sfx("countdown_go")
-	hud.big_text("JÁ!", Color("#FFE94A"), 0.6)
+	hud.big_text(Loc.t("JÁ!"), Color("#FFE94A"), 0.6)
 
 
 func _physics_process(delta: float) -> void:
@@ -214,7 +214,7 @@ func _finish() -> void:
 	var prev_scale := Engine.time_scale
 	if not Game.reduce_motion():
 		Engine.time_scale = prev_scale * 0.35
-	await hud.big_text("FIM!", Color("#FF4A5A"), 0.5)
+	await hud.big_text(Loc.t("FIM!"), Color("#FF4A5A"), 0.5)
 	Engine.time_scale = prev_scale
 	var placements := _compute_placements()
 	for i in 4:

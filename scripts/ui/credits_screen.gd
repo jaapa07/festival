@@ -23,7 +23,7 @@ func _ready() -> void:
 	vb.add_theme_constant_override("separation", 14)
 	scroll.add_child(vb)
 	MenuKit.logo(vb, Vector2.ZERO, 90)
-	var text := """[center][b]Festival dos Mundos[/b]
+	var text := Loc.t("""[center][b]Festival dos Mundos[/b]
 Um party game de tabuleiro original.
 
 [b]Direção, design, programação, arte 3D, animação, áudio[/b]
@@ -49,7 +49,7 @@ Instrumentos renderizados com o soundfont FluidR3 GM (licença MIT).
 Todos criados por scripts autorais deste projeto (tools/blender, tools/make_2d_assets.py).
 Lista completa em assets/LICENSES.md e assets/manifest.json.
 
-Obrigado por jogar![/center]"""
+Obrigado por jogar![/center]""")
 	var rt := RichTextLabel.new()
 	rt.bbcode_enabled = true
 	rt.fit_content = true
@@ -61,7 +61,7 @@ Obrigado por jogar![/center]"""
 	rt.add_theme_color_override("default_color", UITheme.BROWN)
 	rt.text = text
 	vb.add_child(rt)
-	var b := MenuKit.button(vb, "Voltar", func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 960)
+	var b := MenuKit.button(vb, Loc.t("Voltar"), func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 960)
 	b.grab_focus.call_deferred()
 	Audio.play_music("results")
 

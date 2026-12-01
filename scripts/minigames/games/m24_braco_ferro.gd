@@ -127,7 +127,7 @@ func _make_bar(pos: Vector3, col: Color) -> Dictionary:
 	l.modulate = col.lightened(0.35)
 	l.pixel_size = 0.004
 	l.position = Vector3(0, 0.17, 0.03)
-	l.text = "ESTAMINA"
+	l.text = Loc.t("ESTAMINA")
 	root.add_child(l)
 	return {"root": root, "fill": fill, "mat": mat, "label": l}
 
@@ -186,7 +186,7 @@ func _update_bar(idx: int) -> void:
 	fill.position.x = -0.44 * (1.0 - s)
 	(b["mat"] as StandardMaterial3D).albedo_color = Color("#FF4A5A").lerp(Color("#2DBE6C"), clampf(s * 1.4, 0.0, 1.0))
 	var l: Label3D = b["label"]
-	l.text = "RESPIRANDO..." if bool(breathing[idx]) else ("CANSADO!" if s < 0.15 else "ESTAMINA")
+	l.text = "RESPIRANDO..." if bool(breathing[idx]) else (Loc.t("CANSADO!") if s < 0.15 else Loc.t("ESTAMINA"))
 
 
 func _declare(w: int) -> void:
@@ -196,7 +196,7 @@ func _declare(w: int) -> void:
 			stamina[idx] = 1.0
 			power[idx] = 0.0
 		Audio.sfx("stomp", 1.0)
-		hud.big_text("De novo!", Color("#FFE94A"), 0.6)
+		hud.big_text(Loc.t("De novo!"), Color("#FFE94A"), 0.6)
 		return
 	winner = w
 	Audio.sfx("stomp", 0.8)
@@ -269,5 +269,5 @@ func _compute_placements() -> Array:
 func score_text(i: int) -> String:
 	var k := duel.find(i)
 	var lean := balance * (1.0 if k == 0 else -1.0)
-	var tag := "Vantagem!" if lean > 0.05 else ("Aperto!" if lean < -0.05 else "Empatado")
+	var tag := Loc.t("Vantagem!") if lean > 0.05 else (Loc.t("Aperto!") if lean < -0.05 else Loc.t("Empatado"))
 	return "%s · %d%%" % [tag, int(round(float(stamina.get(i, 1.0)) * 100.0))]

@@ -31,7 +31,7 @@ func setup(session: BoardSession) -> void:
 
 
 func intro_text() -> String:
-	return "No Arquipélago de Coral a [b]maré[/b] vira a cada 2 rodadas! Na maré baixa surgem [b]bancos de areia[/b] que ligam as ilhas. E cuidado: quando a maré vira, o Cristal que ninguém comprou é levado para [b]outra ilha[/b]!"
+	return Loc.t("No Arquipélago de Coral a [b]maré[/b] vira a cada 2 rodadas! Na maré baixa surgem [b]bancos de areia[/b] que ligam as ilhas. E cuidado: quando a maré vira, o Cristal que ninguém comprou é levado para [b]outra ilha[/b]!")
 
 
 func _total_crystals() -> int:
@@ -50,9 +50,9 @@ func on_round_start(r: int) -> void:
 	var total := _total_crystals()
 	if r > 1 and r % 2 == 0:
 		var low: bool = flags.get("low_tide", false)
-		await s.hud.say("confete", "Atenção! No começo da próxima rodada a maré vai %s! %s Se ninguém comprar o Cristal nesta rodada, ele muda de ilha." % [
-			"[b]subir[/b]" if low else "[b]baixar[/b]",
-			"Os bancos de areia vão sumir de novo." if low else "Bancos de areia vão abrir atalhos entre as ilhas."], 1.0)
+		await s.hud.say("confete", Loc.t("Atenção! No começo da próxima rodada a maré vai %s! %s Se ninguém comprar o Cristal nesta rodada, ele muda de ilha.") % [
+			Loc.t("[b]subir[/b]") if low else Loc.t("[b]baixar[/b]"),
+			Loc.t("Os bancos de areia vão sumir de novo.") if low else Loc.t("Bancos de areia vão abrir atalhos entre as ilhas.")], 1.0)
 	if r > 1 and r % 2 == 1:
 		flags["low_tide"] = not bool(flags.get("low_tide", false))
 		await _announce_tide()
@@ -74,9 +74,9 @@ func _announce_tide() -> void:
 		Fx.spawn(s.world, "splash", Vector3(randf_range(-6, 6), 0.0, randf_range(-6, 6)), 1.4)
 	await s.wait(1.8)
 	if low:
-		await s.hud.say("confete", "A maré [b]baixou[/b]! Os bancos de areia apareceram: dá para cruzar da Praia até a Ilhota e da Ilhota até a escadaria da Cachoeira!", 0.8)
+		await s.hud.say("confete", Loc.t("A maré [b]baixou[/b]! Os bancos de areia apareceram: dá para cruzar da Praia até a Ilhota e da Ilhota até a escadaria da Cachoeira!"), 0.8)
 	else:
-		await s.hud.say("confete", "A maré [b]subiu[/b]! Os bancos de areia afundaram. Só as pontes de corda ligam as ilhas agora.", 0.8)
+		await s.hud.say("confete", Loc.t("A maré [b]subiu[/b]! Os bancos de areia afundaram. Só as pontes de corda ligam as ilhas agora."), 0.8)
 
 
 func _isle_of(nid: String) -> String:
@@ -98,7 +98,7 @@ func _crystal_drifts() -> void:
 	if opts.is_empty():
 		return
 	var nxt: String = Rng.pick(opts)
-	await s.hud.say("confete", "Ninguém comprou o Cristal... e a maré o levou para a [b]%s[/b]!" % ISLE_NAMES.get(_isle_of(nxt), "outra ilha"), 0.8)
+	await s.hud.say("confete", Loc.t("Ninguém comprou o Cristal... e a maré o levou para a [b]%s[/b]!") % Loc.t(ISLE_NAMES.get(_isle_of(nxt), Loc.t("outra ilha"))), 0.8)
 	await s._place_crystal(nxt)
 	if not Game.headless_sim and s.turn_player >= 0:
 		s.cam_rig.follow(s.pawns[s.turn_player])
@@ -108,17 +108,17 @@ func on_event_space(p: PlayerState) -> void:
 	var low: bool = flags.get("low_tide", false)
 	match Rng.range_i(0, 3):
 		0:
-			await s.hud.say("confete", "Uma [b]garrafa com mensagem[/b] encalhou aos pés de %s: \"Bom proveito!\" — e 6 moedas dentro!" % p.display_name(), 1.0)
+			await s.hud.say("confete", Loc.t("Uma [b]garrafa com mensagem[/b] encalhou aos pés de %s: \"Bom proveito!\" — e 6 moedas dentro!") % p.display_name(), 1.0)
 			s.give_coins(p, 6)
 		1:
 			var amt := 8 if low else 4
-			await s.hud.say("confete", "%s achou uma [b]ostra com pérola[/b]! %s" % [p.display_name(), "Com a maré baixa ela estava à vista: +8 moedas!" if low else "+4 moedas (na maré baixa valem mais!)"], 1.0)
+			await s.hud.say("confete", Loc.t("%s achou uma [b]ostra com pérola[/b]! %s") % [p.display_name(), Loc.t("Com a maré baixa ela estava à vista: +8 moedas!") if low else Loc.t("+4 moedas (na maré baixa valem mais!)")], 1.0)
 			s.give_coins(p, amt)
 		2:
-			await s.hud.say("confete", "Um [b]caranguejo espertinho[/b] beliscou a bolsa de %s e fugiu com 4 moedas!" % p.display_name(), 1.0)
+			await s.hud.say("confete", Loc.t("Um [b]caranguejo espertinho[/b] beliscou a bolsa de %s e fugiu com 4 moedas!") % p.display_name(), 1.0)
 			await s.take_coins(p, 4)
 		3:
-			await s.hud.say("confete", "Um [b]cavalo-marinho[/b] oferece carona! %s avança 2 casas." % p.display_name(), 1.0)
+			await s.hud.say("confete", Loc.t("Um [b]cavalo-marinho[/b] oferece carona! %s avança 2 casas.") % p.display_name(), 1.0)
 			if not Game.headless_sim:
 				Audio.sfx("bubble")
 				Fx.spawn(s.world, "splash", s.pawns[p.index].global_position)

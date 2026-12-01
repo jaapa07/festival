@@ -46,7 +46,7 @@ func setup(p: PlayerState) -> void:
 	add_child(_marker)
 	# etiqueta J1..J4 / CPU
 	var l := Label3D.new()
-	l.text = ("J%d" % (p.index + 1)) if not p.is_ai else "CPU"
+	l.text = (Loc.t("J%d") % (p.index + 1)) if not p.is_ai else "CPU"
 	l.font = load("res://assets/ui/fonts/baloo-2-latin-800-normal.woff2")
 	l.font_size = 64
 	l.outline_size = 16

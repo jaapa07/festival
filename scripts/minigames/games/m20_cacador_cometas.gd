@@ -404,5 +404,5 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if is_solo(i):
-		return "Acertos: %d" % hits
-	return "%d estrelas · %d/%d" % [int(scores[i]), team_stars, GOAL]
+		return Loc.t("Acertos: %d") % hits
+	return Loc.t("%d estrelas · %d/%d") % [int(scores[i]), team_stars, GOAL]

@@ -330,5 +330,5 @@ func _compute_placements() -> Array:
 
 func score_text(i: int) -> String:
 	if eliminated[i]:
-		return "Caiu! (%d pulos)" % int(scores[i])
-	return "%d pulos" % int(scores[i])
+		return Loc.t("Caiu! (%d pulos)") % int(scores[i])
+	return Loc.t("%d pulos") % int(scores[i])

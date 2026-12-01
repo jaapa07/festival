@@ -1,0 +1,20 @@
+## Strings que o extrator acharia mas NAO sao texto visivel (nomes de nos, barramentos de audio).
+## Uma por linha, texto exato.
+Agitada
+Arena
+Bolt
+Camera
+Diorama
+Disc
+Dizzy
+Game
+Gem
+Level
+Light
+Master
+Music
+Voice
+Rules
+Spaces
+Spin
+World

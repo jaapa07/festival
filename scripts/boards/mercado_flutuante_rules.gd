@@ -26,7 +26,7 @@ func setup(session: BoardSession) -> void:
 
 
 func intro_text() -> String:
-	return "Bem-vindos ao [b]Mercado Flutuante[/b]! Ao passar por uma das [b]4 bancas[/b] você pode investir moedas. No fim, quem mais investiu em cada banca ganha [b]1 Cristal[/b]! E fiquem de olho: de tempos em tempos a [b]Barcaça Grande[/b] fecha o Canal do Leilão."
+	return Loc.t("Bem-vindos ao [b]Mercado Flutuante[/b]! Ao passar por uma das [b]4 bancas[/b] você pode investir moedas. No fim, quem mais investiu em cada banca ganha [b]1 Cristal[/b]! E fiquem de olho: de tempos em tempos a [b]Barcaça Grande[/b] fecha o Canal do Leilão.")
 
 
 # ------------------------------------------------------------ rodadas e barcaca
@@ -36,9 +36,9 @@ func on_round_start(r: int) -> void:
 		flags["barge"] = want
 		await _announce_barge()
 	elif r % BARGE_EVERY == BARGE_EVERY - 1:
-		await s.hud.say("confete", "Atenção! Na [b]próxima rodada[/b] a Barcaça Grande atravessa o canal e o [b]pontão do Canal do Leilão[/b] vai abrir para ela passar!", 1.0)
+		await s.hud.say("confete", Loc.t("Atenção! Na [b]próxima rodada[/b] a Barcaça Grande atravessa o canal e o [b]pontão do Canal do Leilão[/b] vai abrir para ela passar!"), 1.0)
 	if r == Game.rounds - 1:
-		await s.hud.say("confete", "Últimas rodadas! É a hora de garantir a liderança nas bancas!", 0.8)
+		await s.hud.say("confete", Loc.t("Últimas rodadas! É a hora de garantir a liderança nas bancas!"), 0.8)
 
 
 func _announce_barge() -> void:
@@ -50,9 +50,9 @@ func _announce_barge() -> void:
 	refresh_visuals(false)
 	await s.wait(2.4)
 	if bool(flags["barge"]):
-		await s.hud.say("confete", "Lá vem a [b]Barcaça Grande[/b]! O pontão abriu e o Canal do Leilão fica fechado nesta rodada.", 0.8)
+		await s.hud.say("confete", Loc.t("Lá vem a [b]Barcaça Grande[/b]! O pontão abriu e o Canal do Leilão fica fechado nesta rodada."), 0.8)
 	else:
-		await s.hud.say("confete", "A barcaça seguiu viagem e o [b]Canal do Leilão[/b] está aberto de novo!", 0.8)
+		await s.hud.say("confete", Loc.t("A barcaça seguiu viagem e o [b]Canal do Leilão[/b] está aberto de novo!"), 0.8)
 
 
 # ------------------------------------------------------------ bancas
@@ -90,24 +90,24 @@ func on_pass(p: PlayerState, nid: String) -> bool:
 		if pi != p.index:
 			top_other = maxi(top_other, int(arr[pi]))
 	if p.coins < 5:
-		await s.hud.say("confete", "A [b]%s[/b] aceita investimentos a partir de 5 moedas... quem sabe na próxima!" % STALL_NAMES[i], 0.6)
+		await s.hud.say("confete", Loc.t("A [b]%s[/b] aceita investimentos a partir de 5 moedas... quem sabe na próxima!") % Loc.t(STALL_NAMES[i]), 0.6)
 		return false
 	if not Game.headless_sim:
 		s.cam_rig.look_at_point(s.graph.pos(nid))
-	var opts := ["Investir 5 moedas", "Investir 10 moedas", "Não investir"]
+	var opts := [Loc.t("Investir 5 moedas"), Loc.t("Investir 10 moedas"), Loc.t("Não investir")]
 	var dis: Array = []
 	if p.coins < 10:
 		dis.append(1)
 	var ai := _ai_choice(p, mine, top_other) if p.is_ai else 2
-	var lead_txt := "ninguém"
+	var lead_txt := Loc.t("ninguém")
 	var ld := leaders(i)
 	if not ld.is_empty():
 		var names: Array = []
 		for pi in ld:
 			names.append(Game.players[pi].display_name())
-		lead_txt = "%s (%d)" % [" e ".join(names), int(arr[ld[0]])]
-	var c := await s.hud.choose(p.index, "%s — líder: %s. Você investiu %d." % [STALL_NAMES[i], lead_txt, mine], opts, ai, false, dis,
-		["Some 5 ao seu investimento nesta banca.", "Some 10 ao seu investimento nesta banca.", "Seguir viagem sem investir."])
+		lead_txt = "%s (%d)" % [Loc.t(" e ").join(names), int(arr[ld[0]])]
+	var c := await s.hud.choose(p.index, Loc.t("%s — líder: %s. Você investiu %d.") % [Loc.t(STALL_NAMES[i]), lead_txt, mine], opts, ai, false, dis,
+		[Loc.t("Some 5 ao seu investimento nesta banca."), Loc.t("Some 10 ao seu investimento nesta banca."), Loc.t("Seguir viagem sem investir.")])
 	var amt := 0
 	if c == 0:
 		amt = 5
@@ -123,13 +123,13 @@ func on_pass(p: PlayerState, nid: String) -> bool:
 	var was_leader := (p.index in ld)
 	if not Game.headless_sim:
 		Audio.sfx("purchase")
-		s.hud.float_text(s.pawns[p.index].global_position + Vector3(0, 2.0, 0), "-%d banca" % amt, Color(STALL_COLORS[i]), s.cam_rig.cam)
+		s.hud.float_text(s.pawns[p.index].global_position + Vector3(0, 2.0, 0), Loc.t("-%d banca") % amt, Color(STALL_COLORS[i]), s.cam_rig.cam)
 		s.hud.refresh()
 		refresh_visuals(false)
 		var now := leaders(i)
 		if p.index in now and not was_leader:
 			Fx.spawn(s.world, "confetti", s.graph.pos(nid) + Vector3(0, 1.5, 0))
-			await s.hud.say("confete", "[b]%s[/b] assume a liderança da %s com %d moedas!" % [p.display_name(), STALL_NAMES[i], int(arr[p.index])], 0.6)
+			await s.hud.say("confete", Loc.t("[b]%s[/b] assume a liderança da %s com %d moedas!") % [p.display_name(), Loc.t(STALL_NAMES[i]), int(arr[p.index])], 0.6)
 		s.cam_rig.follow(s.pawns[p.index])
 	return false
 
@@ -177,7 +177,7 @@ func end_bonus() -> void:
 		if not any:
 			any = true
 			Audio.sfx("drumroll")
-			await s.hud.say("confete", "Antes dos bônus: os [b]prêmios das bancas[/b] do Mercado Flutuante!", 1.0)
+			await s.hud.say("confete", Loc.t("Antes dos bônus: os [b]prêmios das bancas[/b] do Mercado Flutuante!"), 1.0)
 		var names: Array = []
 		for pi in ld:
 			var o: PlayerState = Game.players[pi]
@@ -191,7 +191,7 @@ func end_bonus() -> void:
 			Audio.sfx("fanfare_short")
 			s.hud.refresh()
 		var arr: Array = invest[str(i)]
-		await s.hud.say("confete", "%s: [b]%s[/b] investiu mais (%d moedas) e ganha +1 Cristal!" % [STALL_NAMES[i], " e ".join(names), int(arr[ld[0]])], 1.0)
+		await s.hud.say("confete", Loc.t("%s: [b]%s[/b] investiu mais (%d moedas) e ganha +1 Cristal!") % [Loc.t(STALL_NAMES[i]), Loc.t(" e ").join(names), int(arr[ld[0]])], 1.0)
 
 
 func _stall_node(i: int) -> String:
@@ -202,30 +202,30 @@ func _stall_node(i: int) -> String:
 
 
 func on_event_space(p: PlayerState) -> void:
-	var opts := ["Promoção Relâmpago", "Leilão de Item", "Gorjeta dos Barqueiros", "Respingo no Caixa"]
+	var opts := [Loc.t("Promoção Relâmpago"), Loc.t("Leilão de Item"), Loc.t("Gorjeta dos Barqueiros"), Loc.t("Respingo no Caixa")]
 	var r := Rng.range_i(0, opts.size() - 1)
-	await s.hud.roulette("Evento do Mercado!", opts, r, [Color("#FFC83D"), Color("#E2338C"), Color("#2DBE6C"), Color("#2F7BFF")])
+	await s.hud.roulette(Loc.t("Evento do Mercado!"), opts, r, [Color("#FFC83D"), Color("#E2338C"), Color("#2DBE6C"), Color("#2F7BFF")])
 	match r:
 		0:
-			await s.hud.say("confete", "Promoção relâmpago! [b]%s[/b] vende tudo e ganha 6 moedas!" % p.display_name(), 0.8)
+			await s.hud.say("confete", Loc.t("Promoção relâmpago! [b]%s[/b] vende tudo e ganha 6 moedas!") % p.display_name(), 0.8)
 			s.give_coins(p, 6)
 		1:
 			if p.coins >= 5 and p.items.size() < Economy.MAX_ITEMS:
-				var c := await s.hud.choose(p.index, "Leilão: pagar 5 moedas por um item surpresa?", ["Dar o lance!", "Passo"], 0 if p.coins >= 12 else 1)
+				var c := await s.hud.choose(p.index, Loc.t("Leilão: pagar 5 moedas por um item surpresa?"), [Loc.t("Dar o lance!"), Loc.t("Passo")], 0 if p.coins >= 12 else 1)
 				if c == 0:
 					Economy.spend(p, 5)
 					s.hud.refresh()
 					await s._give_random_item(p)
 					return
-			await s.hud.say("confete", "Ninguém deu lance... o leiloeiro dá 2 moedas de consolação!", 0.6)
+			await s.hud.say("confete", Loc.t("Ninguém deu lance... o leiloeiro dá 2 moedas de consolação!"), 0.6)
 			s.give_coins(p, 2)
 		2:
-			await s.hud.say("confete", "Os barqueiros distribuem gorjetas: todos ganham 2 e [b]%s[/b] ganha 5!" % p.display_name(), 0.8)
+			await s.hud.say("confete", Loc.t("Os barqueiros distribuem gorjetas: todos ganham 2 e [b]%s[/b] ganha 5!") % p.display_name(), 0.8)
 			for o in Game.players:
 				s.give_coins(o, 5 if o.index == p.index else 2)
 		3:
 			Audio.sfx("splash")
-			await s.hud.say("confete", "Splash! Uma onda molhou o caixa de [b]%s[/b]: perde 4 moedas!" % p.display_name(), 0.8)
+			await s.hud.say("confete", Loc.t("Splash! Uma onda molhou o caixa de [b]%s[/b]: perde 4 moedas!") % p.display_name(), 0.8)
 			await s.take_coins(p, 4)
 
 
@@ -318,13 +318,13 @@ func _update_label(i: int, ld: Array) -> void:
 		_labels[i] = lb
 	var arr: Array = invest[str(i)]
 	if ld.is_empty():
-		lb.text = STALL_NAMES[i]
+		lb.text = Loc.t(STALL_NAMES[i])
 		lb.modulate = Color("#FFF6E5")
 	elif ld.size() == 1:
-		lb.text = "%s\n%s: %d" % [STALL_NAMES[i], Game.players[ld[0]].display_name(), int(arr[ld[0]])]
+		lb.text = Loc.t("%s\n%s: %d") % [Loc.t(STALL_NAMES[i]), Game.players[ld[0]].display_name(), int(arr[ld[0]])]
 		lb.modulate = Game.players[ld[0]].color().lightened(0.35)
 	else:
-		lb.text = "%s\nempate: %d" % [STALL_NAMES[i], int(arr[ld[0]])]
+		lb.text = Loc.t("%s\nempate: %d") % [Loc.t(STALL_NAMES[i]), int(arr[ld[0]])]
 		lb.modulate = Color("#FFFFFF")
 
 

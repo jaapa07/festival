@@ -471,4 +471,4 @@ func _compute_placements() -> Array:
 
 
 func score_text(i: int) -> String:
-	return "%d pts" % int(scores[i])
+	return Loc.t("%d pts") % int(scores[i])

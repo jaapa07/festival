@@ -15,6 +15,7 @@ const LINES := [
 	{"name": "Expresso Dourado", "order": [1, 3, 2, 4], "cars": ["y", "g", "p"], "aurora": "y", "color": "#FFD45A", "dir": 0},
 ]
 const ST_NAMES := {1: "Estação Sul", 2: "Estação Leste", 3: "Estação Norte", 4: "Estação Oeste"}
+const ST_SHORT := {1: "Sul", 2: "Leste", 3: "Norte", 4: "Oeste"}
 
 var line := 0
 var train_at := ""            # no da estacao onde o trem esta parado
@@ -46,7 +47,7 @@ func setup(session: BoardSession) -> void:
 
 
 func intro_text() -> String:
-	return "Todos a bordo! Ao passar por uma [b]estação[/b], um bilhete de %d moedas leva você até a [b]próxima estação da linha[/b]. A cada 2 rodadas os vagões trocam de ordem e a linha muda — e quando a aurora fica roxa, o gelo do lago amolece e a travessia fecha!" % TICKET
+	return Loc.t("Todos a bordo! Ao passar por uma [b]estação[/b], um bilhete de %d moedas leva você até a [b]próxima estação da linha[/b]. A cada 2 rodadas os vagões trocam de ordem e a linha muda — e quando a aurora fica roxa, o gelo do lago amolece e a travessia fecha!") % TICKET
 
 
 static func line_for_round(r: int) -> int:
@@ -76,16 +77,16 @@ func on_round_start(r: int) -> void:
 	if nxt != line and r + 1 <= Game.rounds:
 		var lake_msg := ""
 		if LINES[nxt]["aurora"] == "p":
-			lake_msg = " A aurora vai ficar roxa: a [b]Travessia do Lago vai fechar[/b]!"
+			lake_msg = Loc.t(" A aurora vai ficar roxa: a [b]Travessia do Lago vai fechar[/b]!")
 		elif LINES[line]["aurora"] == "p":
-			lake_msg = " O gelo do lago vai firmar de novo e a travessia reabre."
-		await _say("Atenção, passageiros! Na próxima rodada os vagões trocam de ordem e entra a [b]%s[/b] (%s).%s" % [LINES[nxt]["name"], _route_text(nxt), lake_msg])
+			lake_msg = Loc.t(" O gelo do lago vai firmar de novo e a travessia reabre.")
+		await _say(Loc.t("Atenção, passageiros! Na próxima rodada os vagões trocam de ordem e entra a [b]%s[/b] (%s).%s") % [Loc.t(LINES[nxt]["name"]), _route_text(nxt), lake_msg])
 
 
 func _route_text(li: int) -> String:
 	var names: Array = []
 	for st in LINES[li]["order"]:
-		names.append(str(ST_NAMES[int(st)]).trim_prefix("Estação "))
+		names.append(Loc.t(ST_SHORT[int(st)]))
 	names.append(names[0])
 	return " > ".join(names)
 
@@ -104,9 +105,9 @@ func _announce_line() -> void:
 	s.cam_rig.look_at_point(_rail_point(_cum_of(train_at)))
 	await s.wait(0.5)
 	refresh_visuals(false)
-	await s.hud.banner(str(LINES[line]["name"]), Color(str(LINES[line]["color"])), 1.0)
-	var lake_msg := " O gelo do lago amoleceu: a travessia está [b]fechada[/b]." if flags["degelo"] else ""
-	await s.hud.say("confete", "Os vagões trocaram de ordem! Agora vale a [b]%s[/b]: %s.%s" % [LINES[line]["name"], _route_text(line), lake_msg], 1.0)
+	await s.hud.banner(Loc.t(LINES[line]["name"]), Color(str(LINES[line]["color"])), 1.0)
+	var lake_msg := Loc.t(" O gelo do lago amoleceu: a travessia está [b]fechada[/b].") if flags["degelo"] else ""
+	await s.hud.say("confete", Loc.t("Os vagões trocaram de ordem! Agora vale a [b]%s[/b]: %s.%s") % [Loc.t(LINES[line]["name"]), _route_text(line), lake_msg], 1.0)
 
 
 # ================================================================ trem
@@ -122,8 +123,8 @@ func on_pass(p: PlayerState, nid: String) -> bool:
 		var gain := float(d.get(nid, 99)) - float(d.get(dest, 99))
 		var reserve := s.crystal_price() if p.ai_level >= 1 else 0
 		want_ai = gain >= 4.0 and (p.coins - TICKET >= reserve or p.ai_level == 0 or gain >= 10.0)
-	var title := "Bilhete de trem (%s) até a %s por %d moedas?" % [LINES[line]["name"], ST_NAMES[int(_st_of[dest])], TICKET]
-	var c: int = await s.hud.choose(p.index, title, ["Sim, embarcar!", "Não, sigo a pé"], 0 if want_ai else 1)
+	var title := Loc.t("Bilhete de trem (%s) até a %s por %d moedas?") % [Loc.t(LINES[line]["name"]), Loc.t(ST_NAMES[int(_st_of[dest])]), TICKET]
+	var c: int = await s.hud.choose(p.index, title, [Loc.t("Sim, embarcar!"), Loc.t("Não, sigo a pé")], 0 if want_ai else 1)
 	if c != 0:
 		return false
 	Economy.spend(p, TICKET)

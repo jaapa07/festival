@@ -312,7 +312,7 @@ func take_coins(p: PlayerState, amount: int, negative_effect: bool = true) -> in
 		Fx.spawn(world, "shield_bubble", pawns[p.index].global_position + Vector3(0, 0.8, 0))
 		Audio.sfx("shield")
 		hud.refresh()
-		await hud.say("confete", "O Escudo de Bolha de [b]%s[/b] estourou e bloqueou o efeito!" % p.display_name(), 1.0)
+		await hud.say("confete", Loc.t("O Escudo de Bolha de [b]%s[/b] estourou e bloqueou o efeito!") % p.display_name(), 1.0)
 		return 0
 	return -give_coins(p, -amount)
 
@@ -358,7 +358,7 @@ func run() -> void:
 	Audio.play_music(str(board_info.get("music", "porto")))
 	if not _resume.is_empty():
 		_restore(_resume)
-		await hud.say("confete", "Bem-vindos de volta! Continuando da rodada %d." % current_round, 1.5)
+		await hud.say("confete", Loc.t("Bem-vindos de volta! Continuando da rodada %d.") % current_round, 1.5)
 	else:
 		await _opening()
 	while current_round <= Game.rounds:
@@ -398,9 +398,9 @@ func _opening() -> void:
 		hud.set_visible_panels(true)
 	cam_rig.release()
 	cam_rig.look_at_point(graph.pos(graph.start))
-	await hud.say("confete", "Olá, olá! Eu sou a [b]Madame Confete[/b] e este é o [b]%s[/b]!" % Data.board_name(Game.board_id))
+	await hud.say("confete", Loc.t("Olá, olá! Eu sou a [b]Madame Confete[/b] e este é o [b]%s[/b]!") % Data.board_name(Game.board_id))
 	await hud.say("confete", rules.intro_text())
-	await hud.say("confete", "Quem tiver mais [b]Cristais de Festival[/b] depois de %d rodadas vence! Cada Cristal custa %d moedas." % [Game.rounds, crystal_price()])
+	await hud.say("confete", Loc.t("Quem tiver mais [b]Cristais de Festival[/b] depois de %d rodadas vence! Cada Cristal custa %d moedas.") % [Game.rounds, crystal_price()])
 	await _decide_order()
 	await _place_crystal(Rng.pick(graph.crystal_spots))
 	if agitada:
@@ -408,7 +408,7 @@ func _opening() -> void:
 
 
 func _decide_order() -> void:
-	await hud.say("confete", "Primeiro, vamos decidir a ordem! Todos batem o dado de 1 a 10 ao mesmo tempo!", 1.0)
+	await hud.say("confete", Loc.t("Primeiro, vamos decidir a ordem! Todos batem o dado de 1 a 10 ao mesmo tempo!"), 1.0)
 	var rolls := {}
 	var used: Array = []
 	var dice: Array = []
@@ -438,7 +438,7 @@ func _decide_order() -> void:
 	var names: Array = []
 	for i in order:
 		names.append(Game.players[i].display_name())
-	await hud.say("confete", "A ordem será: [b]%s[/b]!" % ", ".join(names), 1.5)
+	await hud.say("confete", Loc.t("A ordem será: [b]%s[/b]!") % ", ".join(names), 1.5)
 
 
 func _place_crystal(nid: String, instant: bool = false) -> void:
@@ -456,7 +456,7 @@ func _place_crystal(nid: String, instant: bool = false) -> void:
 			Fx.spawn(world, "crystal_reveal", target + Vector3(0, 1, 0))
 			Audio.sfx("crystal_appear")
 			await wait(0.6)
-			await hud.say("confete", "O Cristal de Festival apareceu! Corram até ele!", 1.0)
+			await hud.say("confete", Loc.t("O Cristal de Festival apareceu! Corram até ele!"), 1.0)
 		return
 	cam_rig.look_at_point(crystal_node.global_position)
 	await wait(0.4)
@@ -486,7 +486,7 @@ func _final_stretch_event() -> void:
 	set_state("FINAL_FIVE")
 	final_stretch = true
 	Audio.sfx("fanfare_short")
-	await hud.banner("RETA FINAL!", Color("#FFE94A"), 1.2)
+	await hud.banner(Loc.t("RETA FINAL!"), Color("#FFE94A"), 1.2)
 	var last: Array = []
 	var min_c := 999
 	for p in Game.players:
@@ -494,9 +494,9 @@ func _final_stretch_event() -> void:
 	for p in Game.players:
 		if p.crystals * 100 + p.coins == min_c:
 			last.append(p)
-	await hud.say("confete", "Faltam só [b]5 rodadas[/b]! A partir de agora as casas vermelhas tiram o [b]dobro[/b] de moedas!")
+	await hud.say("confete", Loc.t("Faltam só [b]5 rodadas[/b]! A partir de agora as casas vermelhas tiram o [b]dobro[/b] de moedas!"))
 	for p in last:
-		await hud.say("confete", "E para animar, [b]%s[/b] ganha 10 moedas de incentivo!" % p.display_name(), 1.0)
+		await hud.say("confete", Loc.t("E para animar, [b]%s[/b] ganha 10 moedas de incentivo!") % p.display_name(), 1.0)
 		give_coins(p, 10)
 	hud.set_round(current_round, Game.rounds, true)
 	var fm := str(board_info.get("music", "porto")) + "_final"
@@ -520,7 +520,7 @@ func turn(p: PlayerState) -> void:
 	set_state("ITEM_PHASE")
 	var dice_spec := {"faces": range(1, 11), "count": 1, "bonus_zero": 0}
 	while true:
-		var opts := ["Bater o dado", "Usar item (%d)" % p.items.size(), "Dado de %s" % p.display_name(), "Ver o mapa"]
+		var opts := [Loc.t("Bater o dado"), Loc.t("Usar item (%d)") % p.items.size(), Loc.t("Dado de %s") % p.display_name(), Loc.t("Ver o mapa")]
 		var dis: Array = []
 		if p.items.is_empty():
 			dis.append(1)
@@ -532,8 +532,8 @@ func turn(p: PlayerState) -> void:
 				ai_pick = 1
 			elif p.ai_level >= 1 and _personal_dice_better(p):
 				ai_pick = 2
-		var choice := await hud.choose(p.index, "%s — o que fazer?" % p.display_name(), opts, ai_pick, false, dis,
-			["Dado comum de 1 a 10.", "Use um item antes de andar.", "Dado pessoal: " + str(Data.char_dice(p.character_id)), "Veja o tabuleiro inteiro."])
+		var choice := await hud.choose(p.index, Loc.t("%s — o que fazer?") % p.display_name(), opts, ai_pick, false, dis,
+			[Loc.t("Dado comum de 1 a 10."), Loc.t("Use um item antes de andar."), Loc.t("Dado pessoal: ") + str(Data.char_dice(p.character_id)), Loc.t("Veja o tabuleiro inteiro.")])
 		if choice == 0:
 			break
 		elif choice == 2:
@@ -548,8 +548,8 @@ func turn(p: PlayerState) -> void:
 				var descs: Array = []
 				for it in p.items:
 					names.append(Data.item_name(it))
-					descs.append(str(Data.items[it].get("desc", "")))
-				var ic := await hud.choose(p.index, "Qual item?", names, 0, true, [], descs)
+					descs.append(Data.item_desc(it))
+				var ic := await hud.choose(p.index, Loc.t("Qual item?"), names, 0, true, [], descs)
 				if ic < 0:
 					continue
 				item = p.items[ic]
@@ -566,10 +566,10 @@ func turn(p: PlayerState) -> void:
 	if agitada and p.dice_penalty > 0:
 		var before := steps
 		steps = maxi(1, steps - p.dice_penalty) if steps > 0 else 0
-		await hud.say("confete", "[b]%s[/b] ainda está zonzo do tambor: %d - %d = [b]%d[/b] casas." % [p.display_name(), before, p.dice_penalty, steps], 0.6)
+		await hud.say("confete", Loc.t("[b]%s[/b] ainda está zonzo do tambor: %d - %d = [b]%d[/b] casas.") % [p.display_name(), before, p.dice_penalty, steps], 0.6)
 		p.dice_penalty = 0
 	if steps == 0 and int(dice_spec.get("bonus_zero", 0)) > 0:
-		await hud.say("confete", "Zero! Mas o Tubo rega a sorte: +%d moedas." % int(dice_spec["bonus_zero"]), 0.8)
+		await hud.say("confete", Loc.t("Zero! Mas o Tubo rega a sorte: +%d moedas.") % int(dice_spec["bonus_zero"]), 0.8)
 		give_coins(p, int(dice_spec["bonus_zero"]))
 	set_state("MOVE")
 	await move(p, steps)
@@ -594,7 +594,7 @@ func _turn_intro(p: PlayerState, pw: Pawn) -> void:
 	pw.face_camera(cam_rig.cam)
 	pw.model.play_once("wave", "idle")
 	Fx.spawn(world, "sparkle", target + Vector3(0, 0.3, 0), 1.3)
-	hud.banner("Vez de %s!" % p.display_name(), p.color().lightened(0.3), 0.6)
+	hud.banner(Loc.t("Vez de %s!") % p.display_name(), p.color().lightened(0.3), 0.6)
 	Audio.sfx("turn_start")
 	Audio.voice(p.character_id, "fala")
 	await wait(0.8)
@@ -638,7 +638,7 @@ func _crystal_cinematic(p: PlayerState) -> void:
 	Audio.sfx("fanfare_crystal")
 	Audio.voice(p.character_id, "vitoria")
 	pw.model.play_once("cheer_jump", "victory_pose")
-	await hud.banner("CRISTAL!", Color("#9DF3FF"), 1.0)
+	await hud.banner(Loc.t("CRISTAL!"), Color("#9DF3FF"), 1.0)
 	await wait(0.6)
 	pw.model.play("idle")
 	cam_rig.release()
@@ -663,7 +663,7 @@ func _overview(p: PlayerState) -> void:
 	var ov: Array = graph.meta.get("overview", [])
 	if ov.size() >= 2:
 		await cam_rig.fly_to(Vector3(float(ov[0][0]), float(ov[0][1]), float(ov[0][2])), Vector3(float(ov[1][0]), float(ov[1][1]), float(ov[1][2])), 1.0)
-	hud.hint("Visão geral do tabuleiro — toque ou aperte A para voltar" if Game.is_touch_device() else "Visão geral do tabuleiro — aperte A para voltar")
+	hud.hint(Loc.t("Visão geral do tabuleiro — toque ou aperte A para voltar") if Game.is_touch_device() else Loc.t("Visão geral do tabuleiro — aperte A para voltar"))
 	if p.is_ai:
 		await wait(1.5)
 	else:
@@ -697,7 +697,7 @@ func roll(p: PlayerState, spec: Dictionary) -> int:
 		d.global_position = pw.global_position + Vector3((i - (count - 1) * 0.5) * 0.9, 2.4, 0)
 		d.setup(faces, p.color() if i == 0 else Color("#2F7BFF"))
 		blocks.append(d)
-		hud.hint("" if p.is_ai else ("Toque na tela para bater o dado!" if Game.is_touch_device() else "Aperte A para bater o dado!"))
+		hud.hint("" if p.is_ai else (Loc.t("Toque na tela para bater o dado!") if Game.is_touch_device() else Loc.t("Aperte A para bater o dado!")))
 		if p.is_ai:
 			await wait(BoardAI.think_time() + Rng.range_f(0.0, 0.4))
 		else:
@@ -792,7 +792,7 @@ func choose_path(p: PlayerState, cur: String, ex: Array, remaining: int) -> Stri
 		arrows.append(a)
 	var sel := 0
 	var t := 0.0
-	hud.hint("" if p.is_ai else ("Toque na seta do caminho" if Game.is_touch_device() else "Escolha o caminho: direcionais + A"))
+	hud.hint("" if p.is_ai else (Loc.t("Toque na seta do caminho") if Game.is_touch_device() else Loc.t("Escolha o caminho: direcionais + A")))
 	while true:
 		for i in arrows.size():
 			var s := 1.0 + (0.25 + sin(t * 8.0) * 0.1 if i == sel else 0.0)
@@ -859,7 +859,7 @@ func pass_node(p: PlayerState, nid: String) -> bool:
 			if rules.shop_open(p, nid):
 				await shop(p)
 			else:
-				await hud.say("confete", "A loja está fechada agora!", 0.5)
+				await hud.say("confete", Loc.t("A loja está fechada agora!"), 0.5)
 		"crystal_spot", "start", "junction":
 			pass
 		_:
@@ -871,11 +871,11 @@ func _crystal_offer(p: PlayerState) -> void:
 	var price := crystal_price()
 	cam_rig.look_at_point(graph.pos(crystal_spot))
 	if p.coins < price:
-		await hud.say("confete", "Ah, [b]%s[/b], o Cristal custa %d moedas e você tem só %d. Na próxima!" % [p.display_name(), price, p.coins], 0.8)
+		await hud.say("confete", Loc.t("Ah, [b]%s[/b], o Cristal custa %d moedas e você tem só %d. Na próxima!") % [p.display_name(), price, p.coins], 0.8)
 		cam_rig.follow(pawns[p.index])
 		return
 	var max_buy := p.coins / price
-	var c := await hud.choose(p.index, "Comprar Cristal por %d moedas?" % price, ["Sim, quero!", "Não, obrigado"], 0)
+	var c := await hud.choose(p.index, Loc.t("Comprar Cristal por %d moedas?") % price, [Loc.t("Sim, quero!"), Loc.t("Não, obrigado")], 0)
 	if c == 0:
 		set_state("CRYSTAL")
 		Economy.spend(p, price)
@@ -888,7 +888,7 @@ func _crystal_offer(p: PlayerState) -> void:
 			Fx.spawn(world, "crystal_reveal", pw.global_position + Vector3(0, 1.5, 0), 1.4)
 			Fx.spawn(world, "confetti", pw.global_position + Vector3(0, 1.0, 0))
 			cam_rig.shake(0.15)
-			await hud.banner("CRISTAL!", Color("#9DF3FF"), 1.0)
+			await hud.banner(Loc.t("CRISTAL!"), Color("#9DF3FF"), 1.0)
 			pw.model.play("idle")
 		hud.refresh()
 		var spots := graph.crystal_spots.duplicate()
@@ -900,7 +900,7 @@ func _crystal_offer(p: PlayerState) -> void:
 
 func shop(p: PlayerState) -> void:
 	if p.items.size() >= Economy.MAX_ITEMS:
-		await hud.say("confete", "A loja! Mas sua mochila está cheia.", 0.6)
+		await hud.say("confete", Loc.t("A loja! Mas sua mochila está cheia."), 0.6)
 		return
 	var all_items: Array = item_pool()
 	var offers: Array = Rng.shuffle(all_items).slice(0, 3)
@@ -909,25 +909,25 @@ func shop(p: PlayerState) -> void:
 	var descs: Array = []
 	for i in offers.size():
 		var it: String = offers[i]
-		names.append("%s — %d moedas" % [Data.item_name(it), Data.item_price(it)])
-		descs.append(str(Data.items[it].get("desc", "")))
+		names.append(Loc.t("%s — %d moedas") % [Data.item_name(it), Data.item_price(it)])
+		descs.append(Data.item_desc(it))
 		if p.coins < Data.item_price(it):
 			dis.append(i)
-	names.append("Sair da loja")
+	names.append(Loc.t("Sair da loja"))
 	descs.append("")
 	var ai_item := BoardAI.shop_pick(self, p, offers) if p.is_ai else ""
 	var ai_pick := offers.find(ai_item) if ai_item != "" else offers.size()
 	if p.is_ai and ai_pick < 0:
 		ai_pick = offers.size()
 	Audio.sfx("shop_bell")
-	var c := await hud.choose(p.index, "Loja do Festival  (você tem %d moedas)" % p.coins, names, ai_pick, true, dis, descs)
+	var c := await hud.choose(p.index, Loc.t("Loja do Festival  (você tem %d moedas)") % p.coins, names, ai_pick, true, dis, descs)
 	if c >= 0 and c < offers.size():
 		var it: String = offers[c]
 		if Economy.buy_item(p, it, Data.item_price(it)):
 			Audio.sfx("purchase")
 			if not Game.headless_sim:
 				Fx.spawn(world, "sparkle", pawns[p.index].global_position + Vector3(0, 1.2, 0))
-			await hud.say("confete", "[b]%s[/b] comprou %s!" % [p.display_name(), Data.item_name(it)], 0.6)
+			await hud.say("confete", Loc.t("[b]%s[/b] comprou %s!") % [p.display_name(), Data.item_name(it)], 0.6)
 
 
 func _bank_deposit(p: PlayerState) -> void:
@@ -938,7 +938,7 @@ func _bank_deposit(p: PlayerState) -> void:
 	bank_pot += amt
 	if not Game.headless_sim:
 		Audio.sfx("coin_lose")
-		hud.float_text(pawns[p.index].global_position + Vector3(0, 2.0, 0), "-%d banco" % amt, Color("#B88A2B"), cam_rig.cam)
+		hud.float_text(pawns[p.index].global_position + Vector3(0, 2.0, 0), Loc.t("-%d banco") % amt, Color("#B88A2B"), cam_rig.cam)
 		await wait(0.3)
 
 
@@ -996,19 +996,19 @@ func _land_space(p: PlayerState) -> void:
 			await duel(p)
 		"bank":
 			if bank_pot > 0:
-				await hud.say("confete", "Na mosca! [b]%s[/b] leva o cofre do banco: %d moedas!" % [p.display_name(), bank_pot], 0.8)
+				await hud.say("confete", Loc.t("Na mosca! [b]%s[/b] leva o cofre do banco: %d moedas!") % [p.display_name(), bank_pot], 0.8)
 				give_coins(p, bank_pot)
 				bank_pot = 0
 				pw.react("happy")
 			else:
-				await hud.say("confete", "O cofre do banco está vazio... por enquanto!", 0.5)
+				await hud.say("confete", Loc.t("O cofre do banco está vazio... por enquanto!"), 0.5)
 
 
 func _lucky(p: PlayerState) -> void:
 	Audio.sfx("space_lucky")
-	var opts := ["Ganhar um item", "Ganhar 5 moedas", "Ganhar 10 moedas", "Trocar moedas com um rival", "Avançar 3 casas"]
+	var opts := [Loc.t("Ganhar um item"), Loc.t("Ganhar 5 moedas"), Loc.t("Ganhar 10 moedas"), Loc.t("Trocar moedas com um rival"), Loc.t("Avançar 3 casas")]
 	var r := Rng.range_i(0, opts.size() - 1)
-	await hud.roulette("Roleta da Sorte!", opts, r, [Color("#FF8A2B"), Color("#FFC83D"), Color("#FFE94A"), Color("#2DBE6C"), Color("#2F7BFF")])
+	await hud.roulette(Loc.t("Roleta da Sorte!"), opts, r, [Color("#FF8A2B"), Color("#FFC83D"), Color("#FFE94A"), Color("#2DBE6C"), Color("#2F7BFF")])
 	match r:
 		0:
 			await _give_random_item(p)
@@ -1021,7 +1021,7 @@ func _lucky(p: PlayerState) -> void:
 		3:
 			var richest := BoardAI.duel_target(p)
 			var o: PlayerState = Game.players[richest]
-			await hud.say("confete", "[b]%s[/b] troca de moedas com [b]%s[/b]! (%d e %d)" % [p.display_name(), o.display_name(), p.coins, o.coins], 1.0)
+			await hud.say("confete", Loc.t("[b]%s[/b] troca de moedas com [b]%s[/b]! (%d e %d)") % [p.display_name(), o.display_name(), p.coins, o.coins], 1.0)
 			var a := p.coins
 			var b := o.coins
 			Economy.add_coins(p, b - a)
@@ -1048,10 +1048,10 @@ func _unlucky(p: PlayerState) -> void:
 		cam_rig.shake(0.25)
 		baron.play("taunt")
 		pawns[p.index].model.play_once("surprised", "idle")
-		await hud.say("barao", "Hohoho! Bem-vindo à minha [b]Roleta do Azar[/b]!", 1.0)
-	var opts := ["Perder 5 moedas", "Perder 10 moedas", "Trocar de lugar com um rival", "Imposto: todos perdem 3 moedas", "Perder um item"]
+		await hud.say("barao", Loc.t("Hohoho! Bem-vindo à minha [b]Roleta do Azar[/b]!"), 1.0)
+	var opts := [Loc.t("Perder 5 moedas"), Loc.t("Perder 10 moedas"), Loc.t("Trocar de lugar com um rival"), Loc.t("Imposto: todos perdem 3 moedas"), Loc.t("Perder um item")]
 	var r := Rng.range_i(0, opts.size() - 1)
-	await hud.roulette("Roleta do Barão Breu", opts, r, [Color("#8A4FFF"), Color("#7A3BFF"), Color("#5A5873"), Color("#B07CFF"), Color("#6A6680")])
+	await hud.roulette(Loc.t("Roleta do Barão Breu"), opts, r, [Color("#8A4FFF"), Color("#7A3BFF"), Color("#5A5873"), Color("#B07CFF"), Color("#6A6680")])
 	match r:
 		0:
 			await take_coins(p, 5)
@@ -1068,13 +1068,13 @@ func _unlucky(p: PlayerState) -> void:
 				await take_coins(o, 3)
 		4:
 			if p.items.is_empty():
-				await hud.say("barao", "Hmpf! Você não tem itens... sorte sua!", 0.8)
+				await hud.say("barao", Loc.t("Hmpf! Você não tem itens... sorte sua!"), 0.8)
 			elif p.shielded:
 				await take_coins(p, 0)
 			else:
 				var it: String = Rng.pick(p.items)
 				Economy.remove_item(p, it)
-				await hud.say("barao", "Esse %s agora é MEU! Hohoho!" % Data.item_name(it), 0.8)
+				await hud.say("barao", Loc.t("Esse %s agora é MEU! Hohoho!") % Data.item_name(it), 0.8)
 	pawns[p.index].react("sad")
 	if baron:
 		Fx.spawn(world, "smoke", baron.global_position + Vector3(0, 0.8, 0))
@@ -1096,7 +1096,7 @@ func _item_space(p: PlayerState) -> void:
 
 func _give_random_item(p: PlayerState) -> void:
 	if p.items.size() >= Economy.MAX_ITEMS:
-		await hud.say("confete", "Mochila cheia! Em vez do item, [b]%s[/b] ganha 4 moedas." % p.display_name(), 0.6)
+		await hud.say("confete", Loc.t("Mochila cheia! Em vez do item, [b]%s[/b] ganha 4 moedas.") % p.display_name(), 0.6)
 		give_coins(p, 4)
 		return
 	var keys: Array = item_pool()
@@ -1109,7 +1109,7 @@ func _give_random_item(p: PlayerState) -> void:
 		Fx.spawn(world, "sparkle", pawns[p.index].global_position + Vector3(0, 1.4, 0))
 		Audio.sfx("item_get")
 		pawns[p.index].react("happy")
-	await hud.say("confete", "[b]%s[/b] ganhou: %s!" % [p.display_name(), Data.item_name(it)], 0.6)
+	await hud.say("confete", Loc.t("[b]%s[/b] ganhou: %s!") % [p.display_name(), Data.item_name(it)], 0.6)
 
 
 func swap_positions(a: PlayerState, b: PlayerState) -> void:
@@ -1126,7 +1126,7 @@ func swap_positions(a: PlayerState, b: PlayerState) -> void:
 	pa.global_position = graph.pos(a.space_id) + Vector3(0, 0.1, 0)
 	pb.global_position = graph.pos(b.space_id) + Vector3(0, 0.1, 0)
 	refresh_pawn_slots()
-	await hud.say("confete", "[b]%s[/b] e [b]%s[/b] trocaram de lugar!" % [a.display_name(), b.display_name()], 0.6)
+	await hud.say("confete", Loc.t("[b]%s[/b] e [b]%s[/b] trocaram de lugar!") % [a.display_name(), b.display_name()], 0.6)
 	cam_rig.follow(pa)
 
 
@@ -1144,7 +1144,7 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 			out = {"dice": {"faces": [1, 2, 3, 4, 5], "count": 1}}
 		"bussola":
 			var v := BoardAI.compass_value(self, p) if p.is_ai else 0
-			var c := await hud.choose(p.index, "Bússola: quantas casas?", ["1", "2", "3", "4", "5", "6"], v - 1 if p.is_ai else 0, true)
+			var c := await hud.choose(p.index, Loc.t("Bússola: quantas casas?"), ["1", "2", "3", "4", "5", "6"], v - 1 if p.is_ai else 0, true)
 			if c < 0:
 				return {}
 			out = {"dice": {"fixed": c + 1}}
@@ -1154,7 +1154,7 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 				Fx.spawn(world, "shield_bubble", pw.global_position + Vector3(0, 0.8, 0))
 		"portal":
 			var tgt := BoardAI.best_portal_target(self, p) if p.is_ai else -1
-			var idx := await _pick_rival(p, "Trocar de lugar com quem?", tgt)
+			var idx := await _pick_rival(p, Loc.t("Trocar de lugar com quem?"), tgt)
 			if idx < 0:
 				return {}
 			Economy.remove_item(p, item)
@@ -1163,14 +1163,14 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 			return out
 		"ima":
 			var tgt2 := BoardAI.best_magnet_target(p) if p.is_ai else -1
-			var idx2 := await _pick_rival(p, "Roubar item de quem?", tgt2)
+			var idx2 := await _pick_rival(p, Loc.t("Roubar item de quem?"), tgt2)
 			if idx2 < 0:
 				return {}
 			var o: PlayerState = Game.players[idx2]
 			Economy.remove_item(p, item)
 			p.stats["items_used"] = int(p.stats["items_used"]) + 1
 			if o.items.is_empty():
-				await hud.say("confete", "%s não tinha nenhum item! O ímã volta vazio." % o.display_name(), 0.6)
+				await hud.say("confete", Loc.t("%s não tinha nenhum item! O ímã volta vazio.") % o.display_name(), 0.6)
 			elif o.shielded:
 				await take_coins(o, 0)
 			else:
@@ -1178,7 +1178,7 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 				Economy.remove_item(o, it)
 				Economy.add_item(p, it)
 				Audio.sfx("magnet")
-				await hud.say("confete", "[b]%s[/b] puxou %s de %s!" % [p.display_name(), Data.item_name(it), o.display_name()], 0.6)
+				await hud.say("confete", Loc.t("[b]%s[/b] puxou %s de %s!") % [p.display_name(), Data.item_name(it), o.display_name()], 0.6)
 			return out
 		"balao_chave":
 			p.key_active = true
@@ -1192,7 +1192,7 @@ func use_item(p: PlayerState, item: String) -> Dictionary:
 			Economy.remove_item(p, item)
 			p.stats["items_used"] = int(p.stats["items_used"]) + 1
 			Audio.sfx("bell")
-			await hud.say("confete", "Dlim-dlom! O Sino chama o Cristal para perto de [b]%s[/b]!" % p.display_name(), 0.6)
+			await hud.say("confete", Loc.t("Dlim-dlom! O Sino chama o Cristal para perto de [b]%s[/b]!") % p.display_name(), 0.6)
 			var cur := p.space_id
 			var n := 0
 			var guard := 0
@@ -1248,7 +1248,7 @@ func _pick_rival(p: PlayerState, title: String, ai_pick: int) -> int:
 	var names: Array = []
 	for i in others:
 		var o: PlayerState = Game.players[i]
-		names.append("%s  (%d moedas, %d itens)" % [o.display_name(), o.coins, o.items.size()])
+		names.append(Loc.t("%s  (%d moedas, %d itens)") % [o.display_name(), o.coins, o.items.size()])
 	var pick := maxi(0, others.find(ai_pick))
 	var c := await hud.choose(p.index, title, names, pick, true)
 	if c < 0:
@@ -1259,14 +1259,14 @@ func _pick_rival(p: PlayerState, title: String, ai_pick: int) -> int:
 # ================================================================ duelo
 func duel(p: PlayerState) -> void:
 	Audio.sfx("duel")
-	await hud.say("confete", "Casa de [b]Duelo[/b]! Escolha um rival para um desafio 1 contra 1!", 0.6)
+	await hud.say("confete", Loc.t("Casa de [b]Duelo[/b]! Escolha um rival para um desafio 1 contra 1!"), 0.6)
 	var tgt := BoardAI.duel_target(p) if p.is_ai else -1
-	var idx := await _pick_rival(p, "Desafiar quem?", tgt)
+	var idx := await _pick_rival(p, Loc.t("Desafiar quem?"), tgt)
 	if idx < 0:
 		idx = BoardAI.duel_target(p)
 	var o: PlayerState = Game.players[idx]
 	var wagers := [5, 10, mini(p.coins, o.coins)]
-	var c := await hud.choose(p.index, "Aposta de quantas moedas?", ["5 moedas", "10 moedas", "Tudo que der (%d)" % wagers[2]], 0 if BoardAI.risk(p) < 0.6 else 1)
+	var c := await hud.choose(p.index, Loc.t("Aposta de quantas moedas?"), [Loc.t("5 moedas"), Loc.t("10 moedas"), Loc.t("Tudo que der (%d)") % wagers[2]], 0 if BoardAI.risk(p) < 0.6 else 1)
 	var wager: int = wagers[maxi(c, 0)]
 	var res := await run_minigame_of_type("duel", [p.index, idx])
 	var pl: Array = res.get("placements", [])
@@ -1277,11 +1277,11 @@ func duel(p: PlayerState) -> void:
 		elif int(pl[idx]) == 1 and int(pl[p.index]) != 1:
 			winner = idx
 	if winner == -1:
-		await hud.say("confete", "Empate no duelo! Ninguém perde moedas.", 0.8)
+		await hud.say("confete", Loc.t("Empate no duelo! Ninguém perde moedas."), 0.8)
 		return
 	var loser := idx if winner == p.index else p.index
 	var real := Economy.transfer(Game.players[loser], Game.players[winner], wager)
-	await hud.say("confete", "[b]%s[/b] venceu o duelo e levou %d moedas!" % [Game.players[winner].display_name(), real], 0.8)
+	await hud.say("confete", Loc.t("[b]%s[/b] venceu o duelo e levou %d moedas!") % [Game.players[winner].display_name(), real], 0.8)
 	pawns[winner].react("happy")
 
 
@@ -1345,7 +1345,7 @@ func run_minigame_of_type(kind: String, teams_or_pair: Array) -> Dictionary:
 	if pool.is_empty():
 		if Game.headless_sim:
 			return _simulate_minigame(kind, teams_or_pair)
-		await hud.say("confete", "Os minigames ainda estão sendo montados... ninguém ganha moedas nesta rodada!", 1.0)
+		await hud.say("confete", Loc.t("Os minigames ainda estão sendo montados... ninguém ganha moedas nesta rodada!"), 1.0)
 		return {}
 	var shown: Array = Rng.shuffle(pool).slice(0, mini(4, pool.size()))
 	var pick := Rng.range_i(0, shown.size() - 1)
@@ -1353,9 +1353,9 @@ func run_minigame_of_type(kind: String, teams_or_pair: Array) -> Dictionary:
 	for id in shown:
 		names.append(str(Data.minigames[id]["name"]))
 	if not Game.headless_sim:
-		var label: String = {"ffa": "4 Livres", "2v2": "2 contra 2", "1v3": "1 contra 3", "duel": "Duelo"}[kind]
-		await hud.banner("Hora do Minigame!", Color("#FFE94A"), 0.6)
-		await hud.roulette("Minigame — %s" % label, names, pick, [Color("#2F7BFF"), Color("#FF4A5A"), Color("#2DBE6C"), Color("#FFC83D")])
+		var label: String = {"ffa": Loc.t("4 Livres"), "2v2": Loc.t("2 contra 2"), "1v3": Loc.t("1 contra 3"), "duel": Loc.t("Duelo")}[kind]
+		await hud.banner(Loc.t("Hora do Minigame!"), Color("#FFE94A"), 0.6)
+		await hud.roulette(Loc.t("Minigame — %s") % label, names, pick, [Color("#2F7BFF"), Color("#FF4A5A"), Color("#2DBE6C"), Color("#FFC83D")])
 	return await run_minigame(str(shown[pick]), kind, teams_or_pair)
 
 
@@ -1424,10 +1424,10 @@ func _finale() -> void:
 	set_state("BONUS")
 	hud.highlight_player(-1)
 	Audio.play_music("tension")
-	await hud.say("confete", "E acabou! Que festa! Mas antes do resultado...")
+	await hud.say("confete", Loc.t("E acabou! Que festa! Mas antes do resultado..."))
 	await rules.end_bonus()
 	if Game.bonus_enabled:
-		await hud.say("confete", "Hora dos [b]Prêmios Bônus[/b]! Três prêmios valem um Cristal cada!")
+		await hud.say("confete", Loc.t("Hora dos [b]Prêmios Bônus[/b]! Três prêmios valem um Cristal cada!"))
 		var keys: Array = Rng.shuffle(BONUSES.keys()).slice(0, 3)
 		for k in keys:
 			var winners := _bonus_winners(str(k))
@@ -1435,7 +1435,7 @@ func _finale() -> void:
 			for w in winners:
 				names.append(Game.players[w].display_name())
 			Audio.sfx("drumroll")
-			await hud.say("confete", "O prêmio [b]%s[/b] vai para...!" % BONUSES[k], 1.0)
+			await hud.say("confete", Loc.t("O prêmio [b]%s[/b] vai para...!") % Loc.t(BONUSES[k]), 1.0)
 			await wait(0.8)
 			for w in winners:
 				Economy.add_crystals(Game.players[w], 1)
@@ -1444,7 +1444,7 @@ func _finale() -> void:
 					pawns[w].react("happy")
 			Audio.sfx("fanfare_short")
 			hud.refresh()
-			await hud.say("confete", "[b]%s[/b]! +1 Cristal!" % " e ".join(names), 1.0)
+			await hud.say("confete", Loc.t("[b]%s[/b]! +1 Cristal!") % Loc.t(" e ").join(names), 1.0)
 	set_state("PODIUM")
 	var places := Economy.final_places(Game.players)
 	if Game.mode == "teams":

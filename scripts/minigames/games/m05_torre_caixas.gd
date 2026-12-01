@@ -114,7 +114,7 @@ func _setup_scene() -> void:
 		rope.material_override = Toon.flat(Color("#3A3550"), 0.5)
 		arena.add_child(rope)
 		ropes[idx] = rope
-		var lbl := Kit.label3d("0,0 m", 64, Game.players[idx].color().lightened(0.35))
+		var lbl := Kit.label3d(Loc.t("0,0 m"), 64, Game.players[idx].color().lightened(0.35))
 		lbl.position = Vector3(lx, 1.25, 0.2)
 		arena.add_child(lbl)
 		height_labels[idx] = lbl
@@ -268,7 +268,7 @@ func _measure(i: int, delta: float) -> void:
 		scores[i] = snappedf(h, 0.1)
 	var lbl: Label3D = height_labels[i]
 	if lbl:
-		lbl.text = ("%.1f m" % h).replace(".", ",")
+		lbl.text = Loc.dec(Loc.t("%.1f m") % h)
 		lbl.position = lbl.position.lerp(Vector3(lx, h + 1.25, 0.2), 1.0 - exp(-6.0 * delta))
 	if h > float(best_h[i]) + 0.45:
 		best_h[i] = h
@@ -285,7 +285,7 @@ func _measure(i: int, delta: float) -> void:
 
 
 func score_text(i: int) -> String:
-	return ("%.1f m" % float(scores[i])).replace(".", ",")
+	return Loc.dec(Loc.t("%.1f m") % float(scores[i]))
 
 
 func _compute_placements() -> Array:
