@@ -171,6 +171,8 @@ func _reset_for_real() -> void:
 
 
 func _countdown() -> void:
+	if hud and hud._timer_panel:
+		hud._timer_panel.visible = time_limit > 0
 	phase = Phase.COUNTDOWN
 	for n in ["3", "2", "1"]:
 		Audio.sfx("countdown")

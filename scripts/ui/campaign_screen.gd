@@ -111,14 +111,14 @@ func _build() -> void:
 			label += ": " + str(Data.minigames.get(REGIONS[region]["games"][s - 1], {}).get("name", "?"))
 		if s == 4:
 			label += " (%s)" % Data.char_name(REGIONS[region]["champion"])
-		var mark := "[feito] " if s < p else ("» " if s == p else "(bloqueado) ")
+		var mark := Loc.t("[feito]") + " " if s < p else ("» " if s == p else Loc.t("(bloqueado)") + " ")
 		var stage := s
 		var b := MenuKit.button(vb, mark + label, func() -> void: _play_stage(stage), 780, 60)
 		b.disabled = not unlocked_region or s > p
 	if not unlocked_region:
-		vb.add_child(UITheme.label(Loc.t("Complete a região anterior para liberar esta."), 22, UITheme.PINK))
+		vb.add_child(UITheme.label(Loc.t("Complete a região anterior para liberar esta."), 26, UITheme.PINK))
 	if REWARDS.has(region):
-		vb.add_child(UITheme.label(Loc.t("Recompensa da região: ") + Loc.t(REWARDS[region]), 22, UITheme.PURPLE, true))
+		vb.add_child(UITheme.label(Loc.t("Recompensa da região: ") + Loc.t(REWARDS[region]), 26, UITheme.PURPLE, true))
 	MenuKit.button(vb, Loc.t("Voltar"), func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 780)
 	hb.grab_focus.call_deferred()
 

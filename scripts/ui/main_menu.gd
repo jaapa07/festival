@@ -35,7 +35,7 @@ func _ready() -> void:
 		MenuKit.button(vb, Loc.t("Sair do jogo"), func() -> void: get_tree().quit())
 	first.grab_focus.call_deferred()
 	Audio.play_music("menu")
-	var tip := UITheme.label(Loc.t("Teclado: setas/WASD + Enter/Espaço · Controle: direcional + A · B/Esc volta"), 22, Color.WHITE, false, 8)
+	var tip := UITheme.label(Loc.t("Teclado: setas/WASD + Enter/Espaço · Controle: direcional + A · B/Esc volta"), 26, Color.WHITE, false, 8)
 	tip.position = Vector2(80, 1030)
 	tip.visible = not Game.is_touch_device()
 	ui.add_child(tip)

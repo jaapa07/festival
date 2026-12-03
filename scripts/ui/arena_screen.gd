@@ -52,12 +52,12 @@ func _build() -> void:
 		_build(), 260)
 	MenuKit.button(vb, Loc.t("Torneio de 5 minigames"), _start_tournament, 780)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(780, 640)
+	sc.custom_minimum_size = Vector2(780, 440 if Game.is_touch_device() else (520 if Game.ui_scale() > 1.05 else 640))
 	vb.add_child(sc)
 	list_box = VBoxContainer.new()
 	list_box.add_theme_constant_override("separation", 8)
 	sc.add_child(list_box)
-	var desc := UITheme.label("", 22)
+	var desc := UITheme.label("", 26)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size = Vector2(780, 70)
 	var kind_names := {"ffa": Loc.t("4 livres"), "2v2": "2×2", "1v3": "1×3", "duel": "duelo"}
@@ -148,7 +148,7 @@ func _show_tournament_table(title: String) -> void:
 	for i in ids:
 		var p: PlayerState = Game.players[i]
 		vb.add_child(UITheme.label(Loc.t("%s — %d pontos") % [p.display_name(), pts[i]], 34, p.color().darkened(0.35), true))
-	vb.add_child(UITheme.label(Loc.t("Minigame %d de %d") % [mini(tournament["round"] + 1, 5), tournament["games"].size()], 24))
+	vb.add_child(UITheme.label(Loc.t("Minigame %d de %d") % [mini(tournament["round"] + 1, 5), tournament["games"].size()], 27))
 
 
 func _process(_d: float) -> void:

@@ -3,6 +3,7 @@ extends Node3D
 
 var ui: Control
 var vb: VBoxContainer
+var _outer: VBoxContainer
 var _waiting_key: Array = []   # [jogador, acao, botao]
 
 
@@ -15,10 +16,20 @@ func _ready() -> void:
 
 
 func _build() -> void:
-	if vb:
-		vb.get_parent().queue_free()
-	vb = MenuKit.panel(ui, Vector2(80, 30), Vector2(900, 0), UITheme.PURPLE)
-	MenuKit.title(vb, Loc.t("Opções"), 46)
+	if _outer:
+		_outer.get_parent().queue_free()
+	# lista com rolagem: as letras nao encolhem mesmo com muitas opcoes (celular)
+	_outer = MenuKit.panel(ui, Vector2(80, 24), Vector2(900, 0), UITheme.PURPLE)
+	MenuKit.title(_outer, Loc.t("Opções"), 46)
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(880, 520 if Game.is_touch_device() else 780)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
+	_outer.add_child(sc)
+	vb = VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 12)
+	vb.custom_minimum_size = Vector2(860, 0)
+	sc.add_child(vb)
 	var first := _slider(Loc.t("Música"), "music_vol")
 	_slider(Loc.t("Efeitos"), "sfx_vol")
 	_slider(Loc.t("Vozes"), "voice_vol")
@@ -34,7 +45,7 @@ func _build() -> void:
 	_cycle(Loc.t("Velocidade da CPU"), "ai_speed", [0.7, 1.0, 1.6, 2.5], [Loc.t("Lenta"), Loc.t("Normal"), Loc.t("Rápida"), Loc.t("Turbo")])
 	var lang_btn := _language_button()
 	MenuKit.button(vb, Loc.t("Remapear teclado »"), _remap_screen, 840)
-	MenuKit.button(vb, Loc.t("Voltar"), func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 840)
+	MenuKit.button(_outer, Loc.t("Voltar"), func() -> void: Game.goto("res://scenes/menus/main_menu.tscn"), 860)
 	if _focus_language:
 		_focus_language = false
 		lang_btn.grab_focus.call_deferred()
@@ -116,8 +127,10 @@ func _closest(values: Array, v: Variant) -> int:
 
 
 func _remap_screen() -> void:
-	vb.get_parent().queue_free()
+	if _outer:
+		_outer.get_parent().queue_free()
 	vb = MenuKit.panel(ui, Vector2(80, 30), Vector2(1200, 0), UITheme.PURPLE)
+	_outer = vb
 	MenuKit.title(vb, Loc.t("Remapear teclado"), 44)
 	vb.add_child(UITheme.label(Loc.t("Escolha uma ação e aperte a nova tecla. Controles de videogame já funcionam automaticamente."), 22))
 	var grid := GridContainer.new()

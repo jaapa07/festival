@@ -73,7 +73,7 @@ func _build_world(places: Array) -> void:
 
 
 func _build_ui(places: Array) -> void:
-	var vb := MenuKit.panel(ui, Vector2(1290, 40), Vector2(590, 0), UITheme.PINK)
+	var vb := MenuKit.panel(ui, Vector2(780 if Game.ui_scale() > 1.05 else 1040, 24), Vector2(840, 0), UITheme.PINK)
 	var winner := ""
 	for p in players:
 		if int(places[p.index]) == 1:
@@ -95,8 +95,8 @@ func _build_ui(places: Array) -> void:
 		var nm := UITheme.label(p.display_name(), 28, UITheme.BROWN, true)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(nm)
-		row.add_child(UITheme.label(Loc.t("%d cristais · %d moedas") % [p.crystals, p.coins], 26))
-	var st := UITheme.label("", 20, Color("#7A6A5A"))
+		row.add_child(UITheme.label(Loc.t("%d cristais · %d moedas") % [p.crystals, p.coins], 28))
+	var st := UITheme.label("", 23, Color("#7A6A5A"))
 	var lines: Array = []
 	for p in players:
 		lines.append(Loc.t("%s: %d casas, %d minigames vencidos, %d itens") % [p.display_name(), int(p.stats["spaces_moved"]), int(p.stats["minigame_wins"]), int(p.stats["items_used"])])

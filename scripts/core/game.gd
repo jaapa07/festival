@@ -155,7 +155,9 @@ func ui_scale() -> float:
 		"enorme": return 1.6
 	if is_touch_device():
 		return 1.5
-	return 1.0
+	# PC: telas menores que 1080p ganham letras/quadros maiores
+	var h := float(DisplayServer.window_get_size().y) if DisplayServer.get_name() != "headless" else 1080.0
+	return 1.25 if h < 900.0 else 1.12
 
 
 func is_touch_device() -> bool:

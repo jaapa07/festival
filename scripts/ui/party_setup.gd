@@ -110,7 +110,7 @@ func _process(_d: float) -> void:
 # ------------------------------------------------------------ passo 0
 func _step_players() -> void:
 	var vb := _clear_panel(Loc.t("Jogadores"))
-	vb.add_child(UITheme.label(Loc.t("Escolha quem é humano e o nível de cada CPU."), 24))
+	vb.add_child(UITheme.label(Loc.t("Escolha quem é humano e o nível de cada CPU."), 27))
 	var first: Button
 	for i in 4:
 		var s: Dictionary = slots[i]
@@ -119,7 +119,7 @@ func _step_players() -> void:
 		var b := MenuKit.button(vb, txt, func() -> void: _cycle_slot(idx), 680)
 		if i == 0:
 			first = b
-	var keys := UITheme.label(Loc.t("Teclado: J1 WASD+Espaço · J2 setas+Enter · J3 IJKL+U · J4 Numpad 8456+0\nControles: o controle N é o jogador N."), 20, Color("#7A6A5A"))
+	var keys := UITheme.label(Loc.t("Teclado: J1 WASD+Espaço · J2 setas+Enter · J3 IJKL+U · J4 Numpad 8456+0\nControles: o controle N é o jogador N."), 24, Color("#7A6A5A"))
 	keys.visible = not Game.is_touch_device()
 	vb.add_child(keys)
 	MenuKit.button(vb, Loc.t("Próximo »"), func() -> void:
@@ -167,7 +167,7 @@ func _step_characters() -> void:
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	vb.add_child(grid)
-	var desc := UITheme.label("", 24)
+	var desc := UITheme.label("", 27)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size = Vector2(860, 70)
 	var first: Button
@@ -227,13 +227,13 @@ func _auto_pick(i: int) -> void:
 func _step_board() -> void:
 	var vb := _clear_panel(Loc.t("Tabuleiro"), 760)
 	var first: Button
-	var desc := UITheme.label("", 24)
+	var desc := UITheme.label("", 27)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size = Vector2(700, 100)
 	for i in Data.board_order.size():
 		var bid: String = Data.board_order[i]
 		var unlocked := Game.is_board_unlocked(bid)
-		var b := MenuKit.button(vb, Data.board_name(bid) if unlocked else "(bloqueado) " + Data.board_name(bid) + Loc.t(" (vença a Campanha)"), func() -> void:
+		var b := MenuKit.button(vb, Data.board_name(bid) if unlocked else Loc.t("(bloqueado)") + " " + Data.board_name(bid) + Loc.t(" (vença a Campanha)"), func() -> void:
 			board_idx = Data.board_order.find(bid)
 			Game.board_id = bid
 			step = 3
@@ -269,7 +269,7 @@ func _step_rules() -> void:
 		upd2.call())
 	if Game.mode in ["classic", "teams"]:
 		var ab := MenuKit.button(vb, "", func() -> void: pass, 700)
-		var ag_desc := UITheme.label("", 20)
+		var ag_desc := UITheme.label("", 24)
 		ag_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ag_desc.custom_minimum_size = Vector2(700, 0)
 		var upd4 := func() -> void:
@@ -281,8 +281,8 @@ func _step_rules() -> void:
 			upd4.call())
 		vb.add_child(ag_desc)
 	if Game.mode == "teams":
-		vb.add_child(UITheme.label(Loc.t("Duplas: %s + %s  ×  %s + %s") % [Data.char_name(slots[0]["char"]), Data.char_name(slots[1]["char"]), Data.char_name(slots[2]["char"]), Data.char_name(slots[3]["char"])], 24, UITheme.BLUE, true))
-		vb.add_child(UITheme.label(Loc.t("Moedas individuais, Cristais somados por dupla. Minigames sempre 2 contra 2."), 20))
+		vb.add_child(UITheme.label(Loc.t("Duplas: %s + %s  ×  %s + %s") % [Data.char_name(slots[0]["char"]), Data.char_name(slots[1]["char"]), Data.char_name(slots[2]["char"]), Data.char_name(slots[3]["char"])], 27, UITheme.BLUE, true))
+		vb.add_child(UITheme.label(Loc.t("Moedas individuais, Cristais somados por dupla. Minigames sempre 2 contra 2."), 24))
 	if Game.mode == "baron":
 		var brb := MenuKit.button(vb, "", func() -> void: pass, 700)
 		var upd3 := func() -> void: brb.text = Loc.t("Quem é o Barão: J%d (%s)") % [baron_slot + 1, Data.char_name(slots[baron_slot]["char"])]
@@ -290,9 +290,9 @@ func _step_rules() -> void:
 		brb.pressed.connect(func() -> void:
 			baron_slot = (baron_slot + 1) % 4
 			upd3.call())
-		vb.add_child(UITheme.label(Loc.t("O Barão persegue os outros 3. Eles têm 6 corações em conjunto e vencem se sobreviverem."), 20))
+		vb.add_child(UITheme.label(Loc.t("O Barão persegue os outros 3. Eles têm 6 corações em conjunto e vencem se sobreviverem."), 24))
 	if Game.mode == "caravan":
-		vb.add_child(UITheme.label(Loc.t("Todos viajam juntos num balão. O capitão muda a cada rodada. Junte minicristais e vença o chefe no fim!"), 20))
+		vb.add_child(UITheme.label(Loc.t("Todos viajam juntos num balão. O capitão muda a cada rodada. Junte minicristais e vença o chefe no fim!"), 24))
 	var go := MenuKit.button(vb, Loc.t("Começar a festa! »"), _start, 700)
 	rb.grab_focus.call_deferred()
 	go.add_theme_color_override("font_color", UITheme.PINK)

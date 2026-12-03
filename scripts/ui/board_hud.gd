@@ -21,6 +21,7 @@ var _dialog_portrait: TextureRect
 var _menu_root: Control
 var _banner: Label
 var _hint: Label
+var _hint_box: PanelContainer
 var _root: Control
 var _shown_coins: Array[int] = [0, 0, 0, 0]
 
@@ -41,11 +42,18 @@ func _ready() -> void:
 	_banner.position = Vector2(160, 380)
 	_banner.visible = false
 	_root.add_child(_banner)
-	_hint = UITheme.label("", int(24 * minf(Game.ui_scale(), 1.4)), UITheme.BROWN)
+	_hint_box = PanelContainer.new()
+	var hs := UITheme.panel(Color(1, 0.97, 0.9, 0.94), UITheme.BROWN, 26, 4, 4)
+	hs.content_margin_top = 6
+	hs.content_margin_bottom = 6
+	hs.content_margin_left = 26
+	hs.content_margin_right = 26
+	_hint_box.add_theme_stylebox_override("panel", hs)
+	_hint_box.visible = false
+	_root.add_child(_hint_box)
+	_hint = UITheme.label("", 32, UITheme.BROWN, true)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.position = Vector2(560, 1010)
-	_hint.size = Vector2(800, 40)
-	_root.add_child(_hint)
+	_hint_box.add_child(_hint)
 	_menu_root = Control.new()
 	_menu_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_menu_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -79,36 +87,39 @@ func _build_panel(i: int) -> void:
 	var st := UITheme.panel(UITheme.CREAM, p.color().darkened(0.35), 26, 6, 6)
 	st.set_content_margin_all(10)
 	pc.add_theme_stylebox_override("panel", st)
-	pc.custom_minimum_size = Vector2(390, 118)
-	var corners := [Vector2(24, 20), Vector2(1506, 20), Vector2(24, 942), Vector2(1506, 942)]
+	pc.custom_minimum_size = Vector2(430, 136)
+	var corners := [Vector2(20, 16), Vector2(1470, 16), Vector2(20, 924), Vector2(1470, 924)]
 	pc.position = corners[i]
 	_root.add_child(pc)
 	var anchors := [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]
+	pc.set_meta("fit_anchor", anchors[i])
+	pc.set_meta("fit_cap", minf(Game.ui_scale(), 1.35))
+	pc.resized.connect(_fit_later.bind(pc, anchors[i], minf(Game.ui_scale(), 1.35)))
 	_fit_later.call_deferred(pc, anchors[i], minf(Game.ui_scale(), 1.35))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
 	pc.add_child(hb)
-	var por := _portrait_widget(p.character_id, 92)
+	var por := _portrait_widget(p.character_id, 104)
 	hb.add_child(por)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", -4)
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(vb)
 	var top := HBoxContainer.new()
-	var nm := UITheme.label(p.display_name() + ("  (CPU)" if p.is_ai else Loc.t("  J%d") % (p.index + 1)), 22, p.color().darkened(0.45), true)
+	var nm := UITheme.label(p.display_name() + ("  (CPU)" if p.is_ai else Loc.t("  J%d") % (p.index + 1)), 28, p.color().darkened(0.45), true)
 	top.add_child(nm)
 	vb.add_child(top)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	vb.add_child(row)
-	row.add_child(_icon("crystal", 40))
-	var cl := UITheme.label("0", 38, UITheme.BROWN, true)
+	row.add_child(_icon("crystal", 48))
+	var cl := UITheme.label("0", 46, UITheme.BROWN, true)
 	row.add_child(cl)
 	var sp := Control.new()
 	sp.custom_minimum_size = Vector2(14, 0)
 	row.add_child(sp)
-	row.add_child(_icon("coin", 36))
-	var co := UITheme.label("10", 38, UITheme.BROWN, true)
+	row.add_child(_icon("coin", 44))
+	var co := UITheme.label("10", 46, UITheme.BROWN, true)
 	row.add_child(co)
 	var items := HBoxContainer.new()
 	items.add_theme_constant_override("separation", 4)
@@ -122,12 +133,12 @@ func _build_panel(i: int) -> void:
 		hearts.add_theme_constant_override("separation", 0)
 		arow.add_child(hearts)
 		for k in Economy.MAX_ANIMO:
-			hearts.add_child(_icon("animo", 19))
-		var al := UITheme.label("10", 20, Color("#E2338C"), true)
+			hearts.add_child(_icon("animo", 23))
+		var al := UITheme.label("10", 24, Color("#E2338C"), true)
 		arow.add_child(al)
 		_animo_rows.append([hearts, al])
-	var place := UITheme.label("1º", 40, Color.WHITE, true, 10)
-	place.position = Vector2(330 if i % 2 == 0 else -10, -18)
+	var place := UITheme.label("1º", 46, Color.WHITE, true, 12)
+	place.position = Vector2(372 if i % 2 == 0 else -14, -22)
 	pc.add_child(place)
 	place.top_level = false
 	panels.append(pc)
@@ -141,6 +152,7 @@ func _build_panel(i: int) -> void:
 func _fit_later(c: Control, anchor: Vector2, sc: float) -> void:
 	if is_instance_valid(c):
 		UITheme.fit(c, anchor, sc)
+		c.set_meta("base_scale", c.scale)
 
 
 func _icon(name: String, size: int) -> Control:
@@ -192,7 +204,7 @@ func refresh() -> void:
 		for c in _item_boxes[i].get_children():
 			c.queue_free()
 		for it in p.items:
-			_item_boxes[i].add_child(_icon("item_" + it, 30))
+			_item_boxes[i].add_child(_icon("item_" + it, 38))
 		if p.shielded:
 			_item_boxes[i].add_child(UITheme.label(Loc.t("Escudo"), 18, Color("#2F7BFF"), true))
 		if i < _animo_rows.size():
@@ -279,9 +291,14 @@ func highlight_player(idx: int) -> void:
 	for i in panels.size():
 		var tw := panels[i].create_tween()
 		tw.tween_property(panels[i], "modulate", Color.WHITE if i == idx or idx < 0 else Color(0.8, 0.8, 0.8, 0.85), 0.2)
-		panels[i].pivot_offset = panels[i].size / 2
+		# destaque relativo a escala ja ajustada a tela (nao desfaz o aumento no celular)
+		if panels[i].has_meta("fit_anchor") and panels[i].size.x > 1.0:
+			panels[i].scale = Vector2.ONE
+			UITheme.fit(panels[i], panels[i].get_meta("fit_anchor"), panels[i].get_meta("fit_cap"))
+			panels[i].set_meta("base_scale", panels[i].scale)
+		var base: Vector2 = panels[i].get_meta("base_scale", Vector2.ONE)
 		var t2 := panels[i].create_tween()
-		t2.tween_property(panels[i], "scale", Vector2(1.06, 1.06) if i == idx else Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
+		t2.tween_property(panels[i], "scale", base * 1.06 if i == idx else base, 0.25).set_trans(Tween.TRANS_BACK)
 
 
 func set_visible_panels(v: bool) -> void:
@@ -300,6 +317,7 @@ func _build_round() -> void:
 	_round_label = UITheme.label(Loc.t("Rodada 1/10"), 34, Color.WHITE, true)
 	_round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pc.add_child(_round_label)
+	pc.resized.connect(_fit_later.bind(pc, Vector2(0.5, 0.0), minf(Game.ui_scale(), 1.3)))
 	_fit_later.call_deferred(pc, Vector2(0.5, 0.0), minf(Game.ui_scale(), 1.3))
 
 
@@ -316,7 +334,7 @@ func _build_dialog() -> void:
 	_dialog.custom_minimum_size = Vector2(1260, 190)
 	_dialog.visible = false
 	_root.add_child(_dialog)
-	_dialog.resized.connect(func() -> void: UITheme.fit(_dialog, Vector2(0.5, 1.0), minf(Game.ui_scale(), 1.4)))
+	_dialog.resized.connect(func() -> void: UITheme.fit(_dialog, Vector2(0.5, 1.0), minf(Game.ui_scale(), 1.35)))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 18)
 	_dialog.add_child(hb)
@@ -328,7 +346,7 @@ func _build_dialog() -> void:
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(vb)
-	_dialog_name = UITheme.label("", 30, UITheme.PINK, true)
+	_dialog_name = UITheme.label("", 34, UITheme.PINK, true)
 	vb.add_child(_dialog_name)
 	_dialog_text = RichTextLabel.new()
 	_dialog_text.bbcode_enabled = true
@@ -336,8 +354,8 @@ func _build_dialog() -> void:
 	_dialog_text.scroll_active = false
 	_dialog_text.add_theme_font_override("normal_font", UITheme.body_font)
 	_dialog_text.add_theme_font_override("bold_font", UITheme.title_font)
-	_dialog_text.add_theme_font_size_override("normal_font_size", 30)
-	_dialog_text.add_theme_font_size_override("bold_font_size", 30)
+	_dialog_text.add_theme_font_size_override("normal_font_size", 36)
+	_dialog_text.add_theme_font_size_override("bold_font_size", 36)
 	_dialog_text.add_theme_color_override("default_color", UITheme.BROWN)
 	_dialog_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_dialog_text)
@@ -353,6 +371,8 @@ func say(char_id: String, text: String, auto_time: float = -1.0) -> void:
 	_dialog_name.text = Data.char_name(char_id)
 	_dialog_text.text = text
 	_dialog_text.visible_ratio = 0.0
+	_dialog.reset_size()
+	UITheme.fit(_dialog, Vector2(0.5, 1.0), minf(Game.ui_scale(), 1.35))
 	UITheme.pop_in(_dialog)
 	Audio.voice(char_id, "fala")
 	var speed := float(Game.settings.get("text_speed", 1.0))
@@ -403,7 +423,15 @@ func banner(text: String, color: Color = Color.WHITE, hold: float = 1.0) -> void
 
 func hint(text: String) -> void:
 	_hint.text = text
-	_hint.visible = text != ""
+	_hint_box.visible = text != ""
+	if text == "":
+		return
+	_hint_box.reset_size()
+	await get_tree().process_frame
+	if not is_instance_valid(_hint_box):
+		return
+	_hint_box.position = Vector2(960 - _hint_box.size.x / 2, 1060 - _hint_box.size.y)
+	UITheme.fit(_hint_box, Vector2(0.5, 1.0), minf(Game.ui_scale(), 1.3))
 
 
 # ------------------------------------------------------------ menus
@@ -438,12 +466,12 @@ func choose(player_idx: int, title: String, options: Array, ai_pick: int = 0, al
 		vb.add_child(b)
 		buttons.append(b)
 	if not descs.is_empty():
-		desc_label = UITheme.label("", 22, UITheme.BROWN)
+		desc_label = UITheme.label("", 27, UITheme.BROWN)
 		desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		desc_label.custom_minimum_size = Vector2(460, 60)
 		vb.add_child(desc_label)
 	if allow_cancel:
-		vb.add_child(UITheme.label(Loc.t("B: voltar"), 20, Color("#9A8A7A")))
+		vb.add_child(UITheme.label(Loc.t("B: voltar"), 24, Color("#9A8A7A")))
 	await get_tree().process_frame
 	panel.position = Vector2(960 - panel.size.x / 2, 540 - panel.size.y / 2 + 60)
 	UITheme.fit(panel, Vector2(0.5, 0.5))

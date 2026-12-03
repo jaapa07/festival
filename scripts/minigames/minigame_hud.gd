@@ -53,8 +53,8 @@ func setup(m: Node) -> void:
 	_timer_panel.add_child(_timer_label)
 	_timer_panel.visible = mg.time_limit > 0
 	(func() -> void: UITheme.fit(_timer_panel, Vector2(0.5, 0.0), minf(Game.ui_scale(), 1.3))).call_deferred()
-	var xs := [24, 1500, 24, 1500]
-	var ys := [18, 18, 960, 960]
+	var xs := [20, 1470, 20, 1470]
+	var ys := [16, 16, 946, 946]
 	var k := 0
 	for i in mg.participants:
 		var p: PlayerState = Game.players[int(i)]
@@ -62,7 +62,7 @@ func setup(m: Node) -> void:
 		var col: Color = p.color() if mg.kind == "ffa" or mg.kind == "duel" else mg.team_color(int(mg.teams[int(i)]))
 		pc.add_theme_stylebox_override("panel", UITheme.panel(UITheme.CREAM, col.darkened(0.2), 24, 6, 4))
 		pc.position = Vector2(xs[k], ys[k])
-		pc.custom_minimum_size = Vector2(396, 96)
+		pc.custom_minimum_size = Vector2(430, 118)
 		_root.add_child(pc)
 		var anc: Vector2 = [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)][k]
 		(func() -> void: UITheme.fit(pc, anc, minf(Game.ui_scale(), 1.3))).call_deferred()
@@ -82,9 +82,9 @@ func setup(m: Node) -> void:
 		if mg.kind == "1v3":
 			tag = "  (SOLO)" if mg.is_solo(int(i)) else "  (TRIO)"
 		elif mg.kind == "2v2":
-			tag = "  (AZUL)" if int(mg.teams[int(i)]) == 0 else "  (VERMELHO)"
-		vb.add_child(UITheme.label(p.display_name() + tag, 22, col.darkened(0.4), true))
-		var sl := UITheme.label("0", 40, UITheme.BROWN, true)
+			tag = "  (" + (Loc.t("AZUL") if int(mg.teams[int(i)]) == 0 else Loc.t("VERMELHO")) + ")"
+		vb.add_child(UITheme.label(p.display_name() + tag, 27, col.darkened(0.4), true))
+		var sl := UITheme.label("0", 46, UITheme.BROWN, true)
 		vb.add_child(sl)
 		_score_labels[int(i)] = sl
 		k += 1
@@ -153,6 +153,8 @@ func show_practice(v: bool) -> void:
 
 ## Cartao de introducao. Retorna "play" ou "practice".
 func show_intro(allow_practice: bool) -> String:
+	if _timer_panel:
+		_timer_panel.visible = false
 	TouchControls.push_modal()
 	var info: Dictionary = Data.minigame_info(mg.minigame_id)
 	var dim := ColorRect.new()
@@ -190,11 +192,11 @@ func show_intro(allow_practice: bool) -> String:
 	hb.add_theme_constant_override("separation", 30)
 	vb.add_child(hb)
 	var b_play := Button.new()
-	b_play.text = Loc.t("A: Jogar!")
+	b_play.text = Loc.t("Jogar!") if Game.is_touch_device() else Loc.t("A: Jogar!")
 	b_play.custom_minimum_size = Vector2(320, 72)
 	hb.add_child(b_play)
 	var b_pr := Button.new()
-	b_pr.text = Loc.t("X: Treinar")
+	b_pr.text = Loc.t("Treinar") if Game.is_touch_device() else Loc.t("X: Treinar")
 	b_pr.custom_minimum_size = Vector2(320, 72)
 	b_pr.visible = allow_practice
 	hb.add_child(b_pr)
@@ -237,6 +239,8 @@ func show_intro(allow_practice: bool) -> String:
 
 
 func show_results(placements: Array) -> void:
+	if _timer_panel:
+		_timer_panel.visible = false
 	TouchControls.push_modal()
 	var dim := ColorRect.new()
 	dim.color = Color(0.1, 0.05, 0.15, 0.35)
@@ -290,10 +294,10 @@ func show_results(placements: Array) -> void:
 		if places_only[k] == places_only[k - 1] and mg.kind == "ffa":
 			any_tie = true
 	if any_tie:
-		var tl := UITheme.label(Loc.t("Empate! Jogadores empatados dividem a colocação."), 24, UITheme.PURPLE)
+		var tl := UITheme.label(Loc.t("Empate! Jogadores empatados dividem a colocação."), 27, UITheme.PURPLE)
 		tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(tl)
-	var hint := UITheme.label(Loc.t("A: continuar"), 22, Color("#9A8A7A"))
+	var hint := UITheme.label(Loc.t("Toque para continuar") if Game.is_touch_device() else Loc.t("A: continuar"), 26, Color("#9A8A7A"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(hint)
 	await get_tree().process_frame

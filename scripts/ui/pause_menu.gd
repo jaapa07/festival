@@ -40,7 +40,7 @@ func open() -> void:
 	root.add_child(dim)
 	var vb := MenuKit.panel(root, Vector2(660, 140), Vector2(600, 0), UITheme.PURPLE)
 	MenuKit.title(vb, Loc.t("Pausa"), 56)
-	vb.add_child(UITheme.label(Loc.t("%s · Rodada %d/%d") % [Data.board_name(Game.board_id), session.current_round, Game.rounds], 24))
+	vb.add_child(UITheme.label(Loc.t("%s · Rodada %d/%d") % [Data.board_name(Game.board_id), session.current_round, Game.rounds], 27))
 	var first := MenuKit.button(vb, Loc.t("Continuar"), close, 560)
 	MenuKit.button(vb, Loc.t("Regras do tabuleiro"), func() -> void: _rules(vb), 560)
 	var spd := MenuKit.button(vb, "", func() -> void: pass, 560)
