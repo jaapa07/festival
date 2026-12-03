@@ -47,7 +47,7 @@ func _tap(pos: Vector2, idx: int = 0) -> void:
 func _button_center(root: Node, text_prefix: String) -> Vector2:
 	for b in root.find_children("*", "Button", true, false):
 		var bt := b as Button
-		if bt.is_visible_in_tree() and bt.text.begins_with(text_prefix):
+		if bt.is_visible_in_tree() and (bt.text.begins_with(text_prefix) or (text_prefix == "A:" and bt.text == Loc.t("Jogar!"))):
 			# centro real na tela (considera escala/pivo dos paineis)
 			return bt.get_global_transform_with_canvas() * (bt.size * 0.5)
 	return Vector2(-1, -1)
