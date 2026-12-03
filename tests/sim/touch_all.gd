@@ -116,6 +116,14 @@ func _test_one(id: String) -> Dictionary:
 	var stick_c := Vector2(230, 1080 - 230)
 	var dirs := [Vector2(0, -1), Vector2(1, 0), Vector2(0, 1), Vector2(-1, 0), Vector2(0.7, -0.7), Vector2(-0.7, -0.7)]
 	var visible_seen := false
+	# estado de mira/entrada do J1 (m11 ret_pos, m04 prev_dir): reage se mudar durante a disputa
+	var watch := ["ret_pos", "prev_dir"]
+	var snap0 := {}
+	for wp in watch:
+		var wv: Variant = mg.get(wp)
+		if wv is Array and wv.size() > 0:
+			snap0[wp] = str(wv[0])
+	var input_changed := false
 	t0 = Time.get_ticks_msec()
 	var step := 0
 	while mg.phase == MinigameBase.Phase.PLAY and Time.get_ticks_msec() - t0 < 14000:
@@ -133,6 +141,10 @@ func _test_one(id: String) -> Dictionary:
 				max_disp = maxf(max_disp, av.global_position.distance_to(start_pos))
 			if not is_equal_approx(float(mg.scores[0]), start_score):
 				score_changed = true
+			for wp in snap0:
+				var cur := str((mg.get(wp) as Array)[0])
+				if cur != snap0[wp] and cur != "-1":
+					input_changed = true
 		_touch(stick_c, false, 1)
 		# botoes A / B / X (um toque cada, em rodizio; A mais vezes)
 		var bname: String = ["a", "a", "b", "a", "x"][step % 5]
@@ -155,8 +167,10 @@ func _test_one(id: String) -> Dictionary:
 		how.append("pontuacao mudou")
 	if mg.eliminated[0]:
 		how.append("eliminado")
+	if input_changed:
+		how.append("mira/entrada mudou")
 	# jogos sem avatar (paineis, mira, ritmo): aceita se acoes chegaram e algo mudou/foi consumido
-	res["reacted"] = max_disp > 0.8 or score_changed or mg.eliminated[0] or _custom_reaction(mg)
+	res["reacted"] = max_disp > 0.8 or score_changed or input_changed or mg.eliminated[0] or _custom_reaction(mg)
 	if res["reacted"] and how.is_empty():
 		how.append("estado do jogo mudou")
 	res["how"] = ", ".join(how) if not how.is_empty() else "sem reacao visivel"
