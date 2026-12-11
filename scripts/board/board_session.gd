@@ -381,8 +381,31 @@ func play_round() -> void:
 	await minigame_phase()
 	if agitada and current_round < Game.rounds:
 		await agitada.reorder_after_minigame(last_placements)
+	elif current_round < Game.rounds:
+		await _winner_first(last_placements)
 	set_state("ROUND_END")
 	hud.refresh()
+
+
+## Quem venceu o minigame da rodada comeca a proxima batendo o dado; os demais mantem a ordem.
+func _winner_first(placements: Array) -> void:
+	if placements.size() < Game.players.size():
+		return
+	var prev: Array = order.duplicate()
+	var winners: Array = prev.filter(func(i: Variant) -> bool: return int(placements[int(i)]) == 1)
+	if winners.is_empty() or winners.size() == prev.size():
+		return
+	var nw: Array = winners.duplicate()
+	for i in prev:
+		if not (i in winners):
+			nw.append(i)
+	order = nw
+	if Game.headless_sim or nw == prev:
+		return
+	var names: Array = []
+	for i in winners:
+		names.append(Game.players[int(i)].display_name())
+	await hud.say("confete", Loc.t("Quem venceu o minigame começa a próxima rodada: [b]%s[/b]!") % ", ".join(names), 0.9)
 
 
 func _opening() -> void:
