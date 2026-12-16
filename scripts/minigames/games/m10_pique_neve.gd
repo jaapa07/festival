@@ -208,6 +208,7 @@ func _bump(a: int, b: int) -> void:
 	Audio.sfx("bonk" if strong else "snow_hit", Rng.range_f(0.9, 1.1), 0.0 if strong else -4.0)
 	Fx.spawn(arena, "sparkle", (pa.global_position + pb.global_position) * 0.5 + Vector3(0, 0.8, 0))
 	if strong:
+		impact((pa.global_position + pb.global_position) * 0.5 + Vector3(0, 0.8, 0), 1.0)
 		var lighter := pb if ma >= mb else pa
 		var li := b if ma >= mb else a
 		lighter.model.play("hit", 0.05)

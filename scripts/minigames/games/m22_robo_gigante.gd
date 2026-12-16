@@ -402,6 +402,7 @@ func _hit(idx: int, push: Vector3) -> void:
 		av.model.play("defeat")
 		av.model.visible = true
 		Audio.sfx("crash", 1.1)
+		impact(av.global_position + Vector3(0, 0.8, 0), 1.0)
 		Fx.spawn(arena, "smoke", av.global_position + Vector3(0, 0.4, 0), 0.7)
 		var p: MinigameAvatar = avatars.get(pilot)
 		if p:

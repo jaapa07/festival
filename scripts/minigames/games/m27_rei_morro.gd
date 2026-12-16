@@ -313,6 +313,7 @@ func _shove(att: int, vic: int, n: Vector3) -> void:
 	Audio.sfx("bonk", Rng.range_f(0.9, 1.1))
 	Audio.sfx("boing", 0.9, -6.0)
 	Fx.spawn(arena, "sparkle", av.global_position + Vector3(0, 1.0, 0), 0.5)
+	impact(av.global_position + Vector3(0, 1.0, 0), 0.7)
 
 
 func _on_crown(idx: int) -> bool:

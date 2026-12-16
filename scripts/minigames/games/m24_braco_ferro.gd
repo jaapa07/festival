@@ -204,7 +204,7 @@ func _declare(w: int) -> void:
 	Audio.sfx("cheer")
 	Fx.spawn(arena, "landing_puff", Vector3(0, 0.85, 0.58 * signf(-grip.rotation.x if grip else 0.0)), 1.2)
 	Fx.spawn(arena, "confetti", avatars[w].global_position + Vector3(0, 1.2, 0), 0.6)
-	_shake(0.08)
+	impact(Vector3(0, 0.9, 0), 1.0)
 	end_game()
 
 

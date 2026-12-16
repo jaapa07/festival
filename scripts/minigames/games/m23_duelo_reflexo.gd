@@ -228,6 +228,7 @@ func _draw_wand(winner: int, loser: int, hit_loser: bool) -> void:
 	Fx.spawn(arena, "sparkle", av.global_position + fd * 1.0 + Vector3(0, 0.9, 0), 1.2)
 	var lav: MinigameAvatar = avatars[loser]
 	if hit_loser:
+		impact(lav.global_position + Vector3(0, 0.9, 0), 1.0)
 		Fx.spawn(arena, "hearts", lav.global_position + Vector3(0, 0.9, 0), 1.6)
 		Fx.spawn(arena, "confetti", lav.global_position + Vector3(0, 0.6, 0), 0.5)
 		lav.model.play_once("hit", "sad")

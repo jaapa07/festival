@@ -411,6 +411,7 @@ func _hit(idx: int) -> void:
 	anim_t[idx] = STUN_T
 	Audio.sfx("bonk", Rng.range_f(0.9, 1.1))
 	Fx.spawn(arena, "sparkle", av.global_position + Vector3(0, 1.0, 0), 0.8)
+	impact(av.global_position + Vector3(0, 1.0, 0), 0.7)
 	if carrying[idx]:
 		carrying[idx] = false
 		var f: Node3D = carried_flags[idx]

@@ -16,6 +16,8 @@ signal finished(result: Dictionary)
 
 enum Phase { INTRO, PRACTICE, COUNTDOWN, PLAY, FINISH, RESULTS, DONE }
 
+const _Kit := preload("res://scripts/minigames/games/duo_kit.gd")
+
 var minigame_id: String = ""
 var kind: String = "ffa"            # ffa | 2v2 | 1v3 | duel
 var context: String = "arena"       # board | arena | campaign
@@ -42,6 +44,11 @@ var _paused := false
 var _ai_timers: Array = [0.0, 0.0, 0.0, 0.0]
 var _prev_ai: Array = [{}, {}, {}, {}]
 var arena: Node3D                   # raiz do cenario
+var dressing: ArenaDressing         # plateia/horizonte (so em arenas configuradas)
+var _last_scores: Array = [0.0, 0.0, 0.0, 0.0]
+var _last_elim: Array = [false, false, false, false]
+var _hitstop := false
+var _hitstop_prev := 1.0
 
 
 func configure(id: String, k: String, teams_or_pair: Array, ctx: String = "arena") -> void:
@@ -88,6 +95,7 @@ func _ready() -> void:
 	hud = MinigameHUD.new()
 	add_child(hud)
 	_setup_scene()
+	dressing = ArenaDressing.apply(self, minigame_id)
 	hud.setup(self)
 	Audio.play_music(str(Data.minigame_info(minigame_id).get("music", "minigame_calmo")))
 	if Game.headless_sim:
@@ -193,6 +201,8 @@ func _physics_process(delta: float) -> void:
 			_prev_ai[idx] = ai_input[idx].duplicate()
 			_ai_think(idx, delta)
 	_play_process(delta)
+	if dressing and phase == Phase.PLAY:
+		_crowd_watch()
 	if phase == Phase.PLAY:
 		if time_limit > 0.0:
 			time_left -= delta
@@ -200,6 +210,64 @@ func _physics_process(delta: float) -> void:
 				time_left = 0.0
 				end_game()
 		hud.update_timer(time_left, time_limit)
+
+
+## Plateia reage a pontos e eliminacoes.
+func _crowd_watch() -> void:
+	var big := false
+	var any := false
+	for i in participants:
+		var idx := int(i)
+		var d := float(scores[idx]) - float(_last_scores[idx])
+		if absf(d) >= 1.0:
+			any = true
+			_last_scores[idx] = scores[idx]
+		if eliminated[idx] and not _last_elim[idx]:
+			big = true
+			_last_elim[idx] = true
+	if big or any:
+		dressing.cheer(1.0 if big else 0.5)
+
+
+## Golpe/impacto forte: tranco de camera, faiscas, pausa curtissima e plateia vibrando.
+func impact(pos: Vector3, strength: float = 1.0) -> void:
+	if Game.headless_sim or not is_inside_tree():
+		return
+	_Kit.shake(cam, 0.16 * strength, 0.26)
+	Fx.spawn(arena, "sparks", pos, 0.6 + 0.3 * strength)
+	if dressing:
+		dressing.cheer(minf(strength, 1.0))
+	if strength >= 1.0 and not _hitstop and not _ending and not Game.reduce_motion():
+		_hitstop = true
+		_hitstop_prev = Engine.time_scale
+		Engine.time_scale = _hitstop_prev * 0.1
+		await get_tree().create_timer(0.07, true, false, true).timeout
+		if not _ending:
+			Engine.time_scale = _hitstop_prev
+		_hitstop = false
+
+
+## No fim, a camera se aproxima de quem venceu.
+func _focus_winners(placements: Array) -> void:
+	if Game.headless_sim or Game.reduce_motion() or cam == null:
+		return
+	var pts: Array = []
+	for i in participants:
+		if int(placements[int(i)]) == 1 and avatars.has(int(i)):
+			pts.append((avatars[int(i)] as Node3D).global_position)
+	if pts.is_empty():
+		return
+	var target := Vector3.ZERO
+	for p in pts:
+		target += p
+	target = target / pts.size() + Vector3(0, 0.8, 0)
+	var from := cam.global_transform
+	var dist := from.origin.distance_to(target)
+	var pos := from.origin.lerp(target, clampf(1.0 - 5.5 / maxf(dist, 0.1), 0.0, 0.55))
+	var to := Transform3D(Basis.looking_at(target - pos, Vector3.UP), pos)
+	var tw := cam.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_method(func(k: float) -> void:
+		cam.global_transform = from.interpolate_with(to, k), 0.0, 1.0, 1.4)
 
 
 ## Encerra a disputa (pode ser chamado pela subclasse).
@@ -213,7 +281,7 @@ func end_game() -> void:
 
 func _finish() -> void:
 	Audio.sfx("whistle")
-	var prev_scale := Engine.time_scale
+	var prev_scale := _hitstop_prev if _hitstop else Engine.time_scale
 	if not Game.reduce_motion():
 		Engine.time_scale = prev_scale * 0.35
 	await hud.big_text(Loc.t("FIM!"), Color("#FF4A5A"), 0.5)
@@ -223,6 +291,9 @@ func _finish() -> void:
 		if not (i in participants):
 			placements[i] = 0
 	phase = Phase.RESULTS
+	if dressing:
+		dressing.celebrate_all()
+	_focus_winners(placements)
 	for i in participants:
 		var av: MinigameAvatar = avatars.get(int(i))
 		if av:

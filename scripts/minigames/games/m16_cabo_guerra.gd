@@ -216,7 +216,7 @@ func _fall(loser: int) -> void:
 			tw.tween_callback(func() -> void:
 				Fx.spawn(arena, "splash", land + Vector3(0, 0.5, 0), 1.6)
 				Audio.sfx("splash")
-				Kit.shake(cam, 0.25)
+				impact(land + Vector3(0, 0.6, 0), 0.8)
 				av.model.play("sad"))
 		else:
 			av.model.play("celebrate")
